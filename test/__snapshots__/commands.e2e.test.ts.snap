@@ -38135,7 +38135,8 @@ Options:
   -h, --help               Show help
 
 Body:
-  --invoice <value>        Required. The \`inv_\` to pay. It must be finalized.
+  --invoice <value>        Required. The \`inv_\` to pay. It must be finalized or
+                           written off (\`uncollectible\`).
   --payment <value>        Required. The \`pay_\` to apply. It must have
                            succeeded.
   --amount <number>        Minor units of the payment's currency. Leave it out
@@ -40769,7 +40770,13 @@ Body:
   --amount <number>              Required. What was paid, in minor units of
                                  \`currency\`.
   --currency <value>             Required. Lowercase ISO 4217 currency code,
-                                 e.g. \`usd\`. Must be enabled on your account.
+                                 e.g. \`usd\`. One of your account's currencies,
+                                 or one the customer has an unpaid invoice in
+                                 (finalized or written off, unpaid or partly
+                                 paid), even if it is no longer on your
+                                 account's list. The invoices of every customer
+                                 under the same top-level parent count, as they
+                                 do for \`allocations\`.
   --customer <value>             Required. The customer who paid: its \`cus_\` ID,
                                  your \`externalId\`, or one of its aliases.
   --payment-method-type <value>  Required. How the money moved, in the same

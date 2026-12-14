@@ -2074,7 +2074,7 @@ paths:
       x-fern-idempotent: true
   /payment-allocations:
     post:
-      description: Applies a succeeded payment to a finalized invoice of the same customer, in the payment's currency. Leave out `amount` to pay what the invoice still owes, up to what's left of the payment. Paid spreads it across the invoice's open lines, and an invoice paid in full becomes `paid`.
+      description: Applies a succeeded payment to a finalized or written-off (`uncollectible`) invoice of the same customer, in the payment's currency. Leave out `amount` to pay what the invoice still owes, up to what's left of the payment. Paid spreads it across the invoice's open lines, and an invoice paid in full becomes `paid`; a written-off one paid in full is `finalized` again.
       summary: Create a payment allocation
       tags:
         - payment-allocations
@@ -5562,7 +5562,7 @@ components:
             - string
           minLength: 1
           maxLength: 255
-          description: The `inv_` to pay. It must be finalized.
+          description: The `inv_` to pay. It must be finalized or written off (`uncollectible`).
           example: inv_3Sa90Kd
         payment:
           type:
@@ -6202,7 +6202,7 @@ components:
             - string
           minLength: 1
           maxLength: 255
-          description: 'The invoice to pay: its `inv_` ID.'
+          description: 'The invoice to pay: its `inv_` ID. It must be finalized or written off (`uncollectible`).'
           example: inv_3Rk81Pq
         amount:
           type:
@@ -6243,7 +6243,7 @@ components:
           type:
             - string
           pattern: ^[a-z]{3}$
-          description: Lowercase ISO 4217 currency code, e.g. `usd`. Must be enabled on your account.
+          description: Lowercase ISO 4217 currency code, e.g. `usd`. One of your account's currencies, or one the customer has an unpaid invoice in (finalized or written off, unpaid or partly paid), even if it is no longer on your account's list. The invoices of every customer under the same top-level parent count, as they do for `allocations`.
           example: usd
         customer:
           type:
