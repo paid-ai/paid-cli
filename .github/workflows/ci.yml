@@ -1,0 +1,57 @@
+name: CI
+
+# Checks each sync from Paid's monorepo (apps/cli there; this file comes
+# from apps/cli/public/.github/workflows/). The same checks run there before
+# a change merges, so this confirms the mirror builds on its own.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      # Includes the command tree: snapshots/command-tree.txt.
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build
+        run: cargo build --locked --release
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      # Everything the CLI prints and sends, against mock APIs.
+      - name: End-to-end tests
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npx vitest run
+
+      - name: Test install.sh
+        run: |
+          shellcheck install/install.sh
+          install/test-install.sh target/release/paid

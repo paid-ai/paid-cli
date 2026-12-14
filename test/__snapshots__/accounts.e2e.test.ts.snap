@@ -1,0 +1,3012 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the CLI's sign-in and profiles > a request a sign-in that isn't expiring 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_old",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_old",
+      "body": "",
+      "method": "GET",
+      "path": "/api/v2/customers/cus_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "path": "/api/v2/customers/cus_1",
+  "token": "tok_old",
+  "organization": "org_a"
+}
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > a request renews an expiring sign-in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "refresh_token": "refresh_2",
+          "resource": "<origin>/cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "grant_type": "refresh_token",
+        "refresh_token": "refresh_ok",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/v2/customers/cus_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "path": "/api/v2/customers/cus_1",
+  "token": "tok_many",
+  "organization": "org_a"
+}
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > a request with a refresh token that's no good 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_old",
+          "email": "user@example.test",
+          "expires_at": "<just now>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "refresh_token": "refresh_bad",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "grant_type": "refresh_token",
+        "refresh_token": "refresh_bad",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+  ],
+  "stderr": "Error: Your Paid CLI sign-in has expired or was revoked. Run paid login again.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > a request with no refresh token 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_old",
+          "email": "user@example.test",
+          "expires_at": "<just now>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "Error: Your Paid CLI sign-in has expired. Run paid login again.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login --device: approved after waiting 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "resource": "<origin>/cli",
+        "scope": "openid profile email offline_access paid:cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/device-authorization",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "device_code": "dev_1",
+        "grant_type": "urn:ietf:params:oauth:grant-type:device_code",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "device_code": "dev_1",
+        "grant_type": "urn:ietf:params:oauth:grant-type:device_code",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "device_code": "dev_1",
+        "grant_type": "urn:ietf:params:oauth:grant-type:device_code",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Your code     ABCD-2345
+│ Approve at    <origin>/device
+│
+◆ Signed in as user@example.test
+│               2 organizations: paid login list, paid switch
+│
+└ Pick an organization: paid switch
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login --device: no device sign-in offered 1`] = `
+{
+  "callback": undefined,
+  "config": {},
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+  ],
+  "stderr": "Error: <origin> doesn't offer device sign-in. Run paid login without --device.
+",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login --device: no sign-in offered at all 1`] = `
+{
+  "callback": undefined,
+  "config": {},
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+  ],
+  "stderr": "Error: <origin> doesn't offer sign-in for the Paid CLI yet. Use an API key (paid login -i), or pass --legacy-base-url for an API that does.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login -i with --api-key 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "api_key": "paid_sk_new_key_123456",
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Production",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "
+██████╗  █████╗ ██╗██████╗ 
+██╔══██╗██╔══██╗██║██╔══██╗
+██████╔╝███████║██║██║  ██║
+██╔═══╝ ██╔══██║██║██║  ██║
+██║     ██║  ██║██║██████╔╝
+╚═╝     ╚═╝  ╚═╝╚═╝╚═════╝ 
+
+◇ Paid CLI
+│ The monetization platform for AI agents. Design pricing, track costs, and show value.
+│ Environment: sandbox (Production)
+│
+◇ Ready
+│ Run "paid --help" to see available commands.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login -i with the key typed in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "api_key": "paid_sk_typed_123456",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "
+██████╗  █████╗ ██╗██████╗ 
+██╔══██╗██╔══██╗██║██╔══██╗
+██████╔╝███████║██║██║  ██║
+██╔═══╝ ██╔══██║██║██║  ██║
+██║     ██║  ██║██║██████╔╝
+╚═╝     ╚═╝  ╚═╝╚═╝╚═════╝ 
+
+◇ Paid CLI
+│ The monetization platform for AI agents. Design pricing, track costs, and show value.
+│ Environment: sandbox (Sandbox)
+│
+◇ API key
+│ API keys: https://app.paid.ai/developers/api-keys
+│ No key? "paid login" without -i signs you in as yourself, for all your organizations.
+● Paste your Paid API key: │
+◇ Ready
+│ Run "paid --help" to see available commands.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser keeps the organization the profile had 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_b",
+          "organization_name": "Globex Industries",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_many",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│ Organization  Globex Industries  org_b
+│               2 organizations: paid login list, paid switch
+│
+└ See what you can do: paid --help
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser, back with the wrong state 1`] = `
+{
+  "callback": {
+    "body": "",
+    "location": "https://app.example.test/done?result=failed",
+    "status": 302,
+  },
+  "config": {},
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+  ],
+  "stderr": "Error: The sign-in came back without a valid code.
+",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser, cancelled there 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">The Paid CLI wasn't signed in. You can close this tab.</p></body>",
+    "location": null,
+    "status": 400,
+  },
+  "config": {},
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+  ],
+  "stderr": "Error: Sign-in was cancelled.
+",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: --org by name 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_b",
+          "organization_name": "Globex Industries",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_many",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│ Organization  Globex Industries  org_b
+│               2 organizations: paid login list, paid switch
+│
+└ See what you can do: paid --help
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: --org that isn't theirs 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {},
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_many",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: You aren't in an organization "nope". Yours:
+  Acme  org_a  (admin)
+  Globex Industries  org_b  (member)
+",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: a token exchange that fails 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">The Paid CLI couldn't sign in. Go back to your terminal.</p></body>",
+    "location": null,
+    "status": 400,
+  },
+  "config": {},
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_bad",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+  ],
+  "stderr": "Error: invalid_grant
+",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: no CLI config published 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_many",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│               2 organizations: paid login list, paid switch
+│
+└ Pick an organization: paid switch
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: no organization 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_none",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_none",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_none",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│
+└ You aren't in any organization yet. Ask an admin to invite you.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: one organization 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_one",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "organization_name": "Acme",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_one",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_one",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as usr_1
+│ Organization  Acme  org_a
+│
+└ See what you can do: paid --help
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: the app's own landing page 1`] = `
+{
+  "callback": {
+    "body": "",
+    "location": "https://app.example.test/cli/signed-in?x=1",
+    "status": 302,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_many",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│               2 organizations: paid login list, paid switch
+│
+└ Pick an organization: paid switch
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login in the browser: two organizations, none chosen 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_many",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│               2 organizations: paid login list, paid switch
+│
+└ Pick an organization: paid switch
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login list: a live organization and its sandbox 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_sandbox",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_test",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_sandbox",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "  Paid  admin   live     org_live
+● Paid  admin   sandbox  org_test
+  Solo  member  sandbox  org_x
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login list: a revoked sign-in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_expired",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_expired",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: Your Paid CLI sign-in has expired or was revoked. Run paid login again.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login list: none 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_none",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_none",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "You aren't in any organization yet.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login list: one chosen 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_b",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "  Acme               admin   org_a
+● Globex Industries  member  org_b
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login list: two organizations 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "  Acme               admin   org_a
+  Globex Industries  member  org_b
+
+Pick one with paid switch, or pass --org <id>.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login with --api-key alone 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "staging",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+      "staging": {
+        "api_key": "paid_sk_new_key_123456",
+        "name": "staging",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "
+██████╗  █████╗ ██╗██████╗ 
+██╔══██╗██╔══██╗██║██╔══██╗
+██████╔╝███████║██║██║  ██║
+██╔═══╝ ██╔══██║██║██║  ██║
+██║     ██║  ██║██║██████╔╝
+╚═╝     ╚═╝  ╚═╝╚═╝╚═════╝ 
+
+◇ Paid CLI
+│ The monetization platform for AI agents. Design pricing, track costs, and show value.
+│ Environment: staging (Sandbox)
+│
+◇ Ready
+│ Run "paid --help" to see available commands.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > login with PAID_OAUTH_RESOURCE 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_one",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "organization_name": "Acme",
+          "refresh_token": "refresh_ok",
+          "resource": "https://other.example.test/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_one",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "https://other.example.test/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_one",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · <host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as usr_1
+│ Organization  Acme  org_a
+│
+└ See what you can do: paid --help
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > logout: a token already revoked 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "token": "refresh_revoked",
+        "token_type_hint": "refresh_token",
+      },
+      "method": "POST",
+      "path": "/oauth2/revoke",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Signed out user@example.test
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > logout: no revocation endpoint 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Signed out user@example.test
+  Couldn't reach Paid to end the sign-in there; it expires on its own.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > logout: not signed in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Not signed in.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > logout: signed in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "token": "refresh_ok",
+        "token_type_hint": "refresh_token",
+      },
+      "method": "POST",
+      "path": "/oauth2/revoke",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Signed out user@example.test
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > profile switch: an unknown profile 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "Error: Unknown Paid environment profile "nope". Run "paid profile" to see saved profiles.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > profile switch: switches 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "production",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Active profile: production (Production)
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch by id 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "organization_name": "Acme",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Switched to Acme  org_a
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch by name 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_b",
+          "organization_name": "Globex Industries",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Switched to Globex Industries  org_b
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch to a name a sandbox shares 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_sandbox",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_sandbox",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: Several organizations are named "paid". Use the id, or "Paid (sandbox)" for the sandbox:
+  Paid  org_live  (admin)
+  Paid (sandbox)  org_test  (admin)
+  Solo (sandbox)  org_x  (member)
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch to a name two share 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_dupe",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_dupe",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: Several organizations are named "ACME". Use the id:
+  Acme  org_a  (admin)
+  acme  org_c  (viewer)
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch to a sandbox by id 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_sandbox",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_x",
+          "organization_name": "Solo",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_sandbox",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Switched to Solo (sandbox)  org_x
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch to one they aren't in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: You aren't in an organization "Initech". Yours:
+  Acme  org_a  (admin)
+  Globex Industries  org_b  (member)
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch to the sandbox by its label 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_sandbox",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_test",
+          "organization_name": "Paid",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_sandbox",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Switched to Paid (sandbox)  org_test
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch when not signed in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "Error: Not signed in. Run 'paid login'.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > switch without a name, not at a terminal 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: Name the organization: paid switch <name|id>. paid login list shows them.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > the hidden init 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "api_key": "paid_sk_new_key_123456",
+        "datedEndpoint": "https://v1.example.test",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "
+██████╗  █████╗ ██╗██████╗ 
+██╔══██╗██╔══██╗██║██╔══██╗
+██████╔╝███████║██║██║  ██║
+██╔═══╝ ██╔══██║██║██║  ██║
+██║     ██║  ██║██║██████╔╝
+╚═╝     ╚═╝  ╚═╝╚═╝╚═════╝ 
+
+◇ Paid CLI
+│ The monetization platform for AI agents. Design pricing, track costs, and show value.
+│ Environment: sandbox (Sandbox)
+│
+◇ Ready
+│ Run "paid --help" to see available commands.
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > two regions > lists both regions' organizations, tagged 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "login": {
+          "access_token": "tok_eu",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<eu-origin>",
+          "organization_id": "org_eu",
+          "refresh_token": "refresh_ok",
+          "resource": "<eu-origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "logins": {
+          "us": {
+            "access_token": "tok_many",
+            "email": "user@example.test",
+            "expires_at": "<in an hour>",
+            "issuer": "<origin>",
+            "organization_id": "org_a",
+            "refresh_token": "refresh_ok",
+            "resource": "<origin>/cli",
+            "scope": "openid profile email offline_access paid:cli",
+          },
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_eu",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "● EU  Acme EU            admin   org_eu
+  US  Acme               admin   org_a
+  US  Globex Industries  member  org_b
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > two regions > logout --region signs out of that region only 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_a",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "token": "refresh_ok",
+        "token_type_hint": "refresh_token",
+      },
+      "method": "POST",
+      "path": "/oauth2/revoke",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Signed out user@example.test of EU
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > two regions > signs in to the EU and stays signed in to the US 1`] = `
+{
+  "callback": {
+    "body": "<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Paid CLI</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:#fafafa;color:#111"><p style="max-width:28rem;padding:24px;text-align:center">You're signed in to the Paid CLI. You can close this tab.</p></body>",
+    "location": null,
+    "status": 200,
+  },
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "login": {
+          "access_token": "tok_eu",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<eu-origin>",
+          "organization_id": "org_eu",
+          "organization_name": "Acme EU",
+          "refresh_token": "refresh_ok",
+          "resource": "<eu-origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "logins": {
+          "us": {
+            "access_token": "tok_many",
+            "email": "user@example.test",
+            "expires_at": "<in an hour>",
+            "issuer": "<origin>",
+            "refresh_token": "refresh_ok",
+            "resource": "<origin>/cli",
+            "scope": "openid profile email offline_access paid:cli",
+          },
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/.well-known/oauth-authorization-server",
+    },
+    {
+      "authorization": undefined,
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/config",
+    },
+    {
+      "authorization": undefined,
+      "body": {
+        "client_id": "paid-cli",
+        "code": "code_eu",
+        "code_verifier": "<random>",
+        "grant_type": "authorization_code",
+        "redirect_uri": "http://127.0.0.1:<port>/callback",
+        "resource": "<eu-origin>/cli",
+      },
+      "method": "POST",
+      "path": "/oauth2/token",
+    },
+    {
+      "authorization": "Bearer tok_eu",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "◇ Sign in to Paid  sandbox · EU · <eu-host>
+│
+│ Pairing code  <pairing>
+│ Allow it in the browser only if it shows this same code.
+│
+│ Open this link to sign in:
+│ <authorize-url>
+│
+◆ Signed in as user@example.test
+│ Organization  Acme EU  org_eu
+│               Still signed in to US too: paid switch moves between them
+│
+└ See what you can do: paid --help
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > two regions > switches to a US organization, and requests go to the US 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_b",
+          "organization_name": "Globex Industries",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "logins": {
+          "eu": {
+            "access_token": "tok_eu",
+            "email": "user@example.test",
+            "expires_at": "<in an hour>",
+            "issuer": "<eu-origin>",
+            "organization_id": "org_eu",
+            "refresh_token": "refresh_ok",
+            "resource": "<eu-origin>/cli",
+            "scope": "openid profile email offline_access paid:cli",
+          },
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_eu",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "✓ Switched to Globex Industries in US  org_b
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > two regions > whoami says the region and its URLs 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "sandbox": {
+        "login": {
+          "access_token": "tok_eu",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<eu-origin>",
+          "organization_id": "org_eu",
+          "refresh_token": "refresh_ok",
+          "resource": "<eu-origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "logins": {
+          "us": {
+            "access_token": "tok_many",
+            "email": "user@example.test",
+            "expires_at": "<in an hour>",
+            "issuer": "<origin>",
+            "organization_id": "org_a",
+            "refresh_token": "refresh_ok",
+            "resource": "<origin>/cli",
+            "scope": "openid profile email offline_access paid:cli",
+          },
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_eu",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "Account       user@example.test
+Organization  Acme EU  admin · org_eu
+Profile       sandbox  Sandbox
+Region        EU
+API           <eu-origin>/v1
+Legacy API    <eu-origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with PAID_ORG 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "Account       user@example.test
+Organization  Acme  admin · org_a
+Profile       sandbox  Sandbox
+API           <origin>/v1
+Legacy API    <origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with a revoked sign-in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_expired",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_expired",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "Error: Your Paid CLI sign-in has expired or was revoked. Run paid login again.
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with a sandbox in use 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_sandbox",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_test",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_sandbox",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "Account       user@example.test
+Organization  Paid  admin · sandbox · org_test
+Profile       sandbox  Sandbox
+API           <origin>/v1
+Legacy API    <origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with a sign-in saved without its issuer 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "Error: Failed to parse URL from undefined/api/identity/cli/account
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with a sign-in with an organization 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "organization_id": "org_b",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "Account       user@example.test
+Organization  Globex Industries  member · org_b
+Profile       sandbox  Sandbox
+API           <origin>/v1
+Legacy API    <origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with a sign-in without one 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [
+    {
+      "authorization": "Bearer tok_many",
+      "body": "",
+      "method": "GET",
+      "path": "/api/identity/cli/account",
+    },
+  ],
+  "stderr": "",
+  "stdout": "Account       user@example.test
+Organization  none chosen: paid switch
+Profile       sandbox  Sandbox
+API           <origin>/v1
+Legacy API    <origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with an API key 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "api_key": "paid_sk_test_abcdef123456",
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Credential    API key paid_sk_…3456  (one organization)
+Profile       sandbox  Sandbox
+API           <origin>/v1
+Legacy API    <origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with an API key and a sign-in 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "api_key": "short",
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "login": {
+          "access_token": "tok_many",
+          "email": "user@example.test",
+          "expires_at": "<in an hour>",
+          "issuer": "<origin>",
+          "refresh_token": "refresh_ok",
+          "resource": "<origin>/cli",
+          "scope": "openid profile email offline_access paid:cli",
+        },
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 0,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Credential    API key …  (one organization)
+              Also signed in as user@example.test; the API key is used first.
+Profile       sandbox  Sandbox
+API           <origin>/v1
+Legacy API    <origin>/api/v2
+",
+}
+`;
+
+exports[`the CLI's sign-in and profiles > whoami with nothing 1`] = `
+{
+  "callback": undefined,
+  "config": {
+    "active_environment": "sandbox",
+    "environments": {
+      "production": {
+        "endpoint": "https://api.example.test/api/v2",
+        "name": "production",
+        "type": "Production",
+      },
+      "sandbox": {
+        "datedEndpoint": "<origin>",
+        "endpoint": "<origin>/api/v2",
+        "name": "sandbox",
+        "type": "Sandbox",
+      },
+    },
+    "someKeyOnlyTheTsCliKnows": {
+      "kept": true,
+    },
+  },
+  "exit": 1,
+  "lockLeft": false,
+  "requests": [],
+  "stderr": "",
+  "stdout": "✗ Not signed in
+→ paid login, or paid login -i to use an API key
+",
+}
+`;

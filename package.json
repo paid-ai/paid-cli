@@ -1,0 +1,15 @@
+{
+  "name": "@gargantua/cli",
+  "private": true,
+  "description": "The Paid CLI's end-to-end tests. The CLI is the Rust crate here; .github/workflows/cli-publish.yml publishes it as @paid-ai/cli.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "../../scripts/bin/tsgo --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.2",
+    "typescript": "5.7.3",
+    "vitest": "^3.2.7"
+  }
+}

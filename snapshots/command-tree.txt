@@ -1,0 +1,228 @@
+paid api-version  GET /api-version
+paid api-version update  PATCH /api-version
+paid betas list  GET /betas
+paid contacts archive  POST /contacts/{contact}/archive
+paid contacts create  POST /contacts
+paid contacts list  GET /contacts
+paid contacts retrieve  GET /contacts/{contact}
+paid contacts update  PATCH /contacts/{contact}
+paid credit-currencies archive  POST /credit-currencies/{creditCurrency}/archive
+paid credit-currencies create  POST /credit-currencies
+paid credit-currencies list  GET /credit-currencies
+paid credit-currencies retrieve  GET /credit-currencies/{creditCurrency}
+paid credit-currencies unarchive  POST /credit-currencies/{creditCurrency}/unarchive
+paid credit-currencies update  PATCH /credit-currencies/{creditCurrency}
+paid customers archive  POST /customers/{customer}/archive
+paid customers create  POST /customers
+paid customers list  GET /customers
+paid customers retrieve  GET /customers/{customer}
+paid customers update  PATCH /customers/{customer}
+paid payment-allocations create  POST /payment-allocations
+paid payment-allocations list  GET /payment-allocations
+paid payment-allocations retrieve  GET /payment-allocations/{paymentAllocation}
+paid payment-allocations update  PATCH /payment-allocations/{paymentAllocation}
+paid payment-allocations void  POST /payment-allocations/{paymentAllocation}/void
+paid payment-method-setups cancel  POST /payment-method-setups/{paymentMethodSetup}/cancel
+paid payment-method-setups create  POST /payment-method-setups
+paid payment-method-setups retrieve  GET /payment-method-setups/{paymentMethodSetup}
+paid payment-methods archive  POST /payment-methods/{paymentMethod}/archive
+paid payment-methods create  POST /payment-methods
+paid payment-methods list  GET /payment-methods
+paid payment-methods retrieve  GET /payment-methods/{paymentMethod}
+paid payments create  POST /payments
+paid payments list  GET /payments
+paid payments retrieve  GET /payments/{payment}
+paid payments update  PATCH /payments/{payment}
+paid payments void  POST /payments/{payment}/void
+paid products archive  POST /products/{product}/archive
+paid products create  POST /products
+paid products list  GET /products
+paid products retrieve  GET /products/{product}
+paid products update  PATCH /products/{product}
+paid request-logs list  GET /request-logs
+paid request-logs retrieve  GET /request-logs/{requestLog}
+paid legacy amendment cancel-scheduled  POST /orders/{orderId}/amendments/{amendmentId}/cancel
+paid legacy amendment execute  POST /orders/{orderId}/amendments
+paid legacy amendment options  GET /orders/{orderId}/amendments/options
+paid legacy amendment preview  POST /orders/{orderId}/amendments/preview
+paid legacy amendment scheduled  GET /orders/{orderId}/amendments/scheduled
+paid legacy analytics query  POST /analytics/query
+paid legacy analytics schema  GET /analytics/schema
+paid legacy analytics signals-metadata  GET /analytics/signals/metadata
+paid legacy analytics-experimental query  POST /experimental/analytics/query
+paid legacy analytics-experimental schema  GET /experimental/analytics/schema
+paid legacy analytics-experimental signals-metadata  GET /experimental/analytics/signals/metadata
+paid legacy checkout archive  DELETE /checkouts/{id}
+paid legacy checkout create  POST /checkouts/
+paid legacy checkout get  GET /checkouts/{id}
+paid legacy checkout list  GET /checkouts/
+paid legacy checkout-session get  GET /checkout-sessions/{id}
+paid legacy checkout-session list  GET /checkout-sessions/
+paid legacy contact create  POST /contacts/
+paid legacy contact delete  DELETE /contacts/{id}
+paid legacy contact delete-external  DELETE /contacts/external/{externalId}
+paid legacy contact get  GET /contacts/{id}
+paid legacy contact get-external  GET /contacts/external/{externalId}
+paid legacy contact list  GET /contacts/
+paid legacy contact update  PUT /contacts/{id}
+paid legacy contact update-external  PUT /contacts/external/{externalId}
+paid legacy cost create-bulk  POST /costs/bulk
+paid legacy credit create-currency  POST /credits/currencies
+paid legacy credit currencies  GET /credits/currencies
+paid legacy credit transaction-summary  GET /credits/transactions/summary
+paid legacy credit transactions  GET /credits/transactions
+paid legacy credit update-currency  PUT /credits/currencies/{id}
+paid legacy custom-view-experimental custom-view-embed-token  GET /experimental/views/{displayId}/embed-token
+paid legacy custom-views-experimental authoring  GET /experimental/views/{displayId}/authoring
+paid legacy custom-views-experimental authoring-guide  GET /experimental/views/authoring-guide
+paid legacy custom-views-experimental create  POST /experimental/views/
+paid legacy custom-views-experimental customer-units  GET /experimental/views/{displayId}/customer-units
+paid legacy custom-views-experimental data  GET /experimental/views/{displayId}/data
+paid legacy custom-views-experimental get  GET /experimental/views/{displayId}
+paid legacy custom-views-experimental list  GET /experimental/views/
+paid legacy custom-views-experimental preview-harness  POST /experimental/views/preview-harness
+paid legacy custom-views-experimental publish  POST /experimental/views/{displayId}/publish
+paid legacy custom-views-experimental update  PATCH /experimental/views/{displayId}
+paid legacy custom-views-experimental update-period  PATCH /experimental/views/{displayId}/period
+paid legacy custom-views-experimental validate  POST /experimental/views/validate
+paid legacy customer aliases  GET /customers/{id}/aliases
+paid legacy customer aliases-external  GET /customers/external/{externalId}/aliases
+paid legacy customer create  POST /customers/
+paid legacy customer create-alias  POST /customers/{id}/aliases
+paid legacy customer create-alias-external  POST /customers/external/{externalId}/aliases
+paid legacy customer create-funding-instructions  POST /customers/{id}/funding-instructions
+paid legacy customer create-funding-instructions-external  POST /customers/external/{externalId}/funding-instructions
+paid legacy customer credit-balances  GET /customers/{id}/credits/balances
+paid legacy customer credit-balances-external  GET /customers/external/{externalId}/credits/balances
+paid legacy customer delete  DELETE /customers/{id}
+paid legacy customer delete-alias  DELETE /customers/{id}/aliases/{alias}
+paid legacy customer delete-alias-external  DELETE /customers/external/{externalId}/aliases/{alias}
+paid legacy customer delete-external  DELETE /customers/external/{externalId}
+paid legacy customer funding-instructions  GET /customers/{id}/funding-instructions
+paid legacy customer funding-instructions-external  GET /customers/external/{externalId}/funding-instructions
+paid legacy customer get  GET /customers/{id}
+paid legacy customer get-external  GET /customers/external/{externalId}
+paid legacy customer grant-credits  POST /customers/{id}/credits/grants
+paid legacy customer grant-credits-external  POST /customers/external/{externalId}/credits/grants
+paid legacy customer list  GET /customers/
+paid legacy customer pending-credit-consumption  GET /customers/{id}/credits/pending-consumption
+paid legacy customer pending-credit-consumption-external  GET /customers/external/{externalId}/credits/pending-consumption
+paid legacy customer state  GET /customers/{id}/state
+paid legacy customer state-external  GET /customers/external/{externalId}/state
+paid legacy customer update  PUT /customers/{id}
+paid legacy customer update-external  PUT /customers/external/{externalId}
+paid legacy customer upsert-user  PUT /customers/{customerExternalId}/users/{userExternalId}
+paid legacy customer-api-key create  POST /customers/{id}/api-keys
+paid legacy customer-api-key create-external  POST /customers/external/{externalId}/api-keys
+paid legacy customer-api-key list  GET /customers/{id}/api-keys
+paid legacy customer-api-key list-external  GET /customers/external/{externalId}/api-keys
+paid legacy customer-api-key revoke  DELETE /customers/{id}/api-keys/{apiKeyId}
+paid legacy customer-api-key revoke-external  DELETE /customers/external/{externalId}/api-keys/{apiKeyId}
+paid legacy customer-portal create  POST /customer-portals/
+paid legacy customer-unit aliases  GET /customers/{id}/customer-units/{externalCustomerUnitId}/aliases
+paid legacy customer-unit aliases-by-key  GET /customer-units/external/{externalCustomerUnitId}/aliases
+paid legacy customer-unit aliases-external  GET /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/aliases
+paid legacy customer-unit create  POST /customers/{id}/customer-units
+paid legacy customer-unit create-alias  POST /customers/{id}/customer-units/{externalCustomerUnitId}/aliases
+paid legacy customer-unit create-alias-by-key  POST /customer-units/external/{externalCustomerUnitId}/aliases
+paid legacy customer-unit create-alias-external  POST /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/aliases
+paid legacy customer-unit create-external  POST /customers/external/{externalId}/customer-units
+paid legacy customer-unit create-under-parent  POST /customer-units/
+paid legacy customer-unit delete  DELETE /customers/{id}/customer-units/{externalCustomerUnitId}
+paid legacy customer-unit delete-alias  DELETE /customers/{id}/customer-units/{externalCustomerUnitId}/aliases/{alias}
+paid legacy customer-unit delete-alias-by-key  DELETE /customer-units/external/{externalCustomerUnitId}/aliases/{alias}
+paid legacy customer-unit delete-alias-external  DELETE /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/aliases/{alias}
+paid legacy customer-unit delete-external  DELETE /customers/external/{externalId}/customer-units/{externalCustomerUnitId}
+paid legacy customer-unit get  GET /customers/{id}/customer-units/{externalCustomerUnitId}
+paid legacy customer-unit get-by-key  GET /customer-units/external/{externalCustomerUnitId}
+paid legacy customer-unit get-external  GET /customers/external/{externalId}/customer-units/{externalCustomerUnitId}
+paid legacy customer-unit list  GET /customers/{id}/customer-units
+paid legacy customer-unit list-external  GET /customers/external/{externalId}/customer-units
+paid legacy customer-unit update  PATCH /customers/{id}/customer-units/{externalCustomerUnitId}
+paid legacy customer-unit update-external  PATCH /customers/external/{externalId}/customer-units/{externalCustomerUnitId}
+paid legacy customer-unit-cap end  DELETE /customers/{id}/customer-units/{externalCustomerUnitId}/cap
+paid legacy customer-unit-cap end-external  DELETE /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/cap
+paid legacy customer-unit-cap get  GET /customers/{id}/customer-units/{externalCustomerUnitId}/cap
+paid legacy customer-unit-cap get-external  GET /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/cap
+paid legacy customer-unit-cap set  PUT /customers/{id}/customer-units/{externalCustomerUnitId}/cap
+paid legacy customer-unit-cap set-external  PUT /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/cap
+paid legacy customer-unit-spend get  GET /customers/{id}/customer-units/{externalCustomerUnitId}/spend
+paid legacy customer-unit-spend get-external  GET /customers/external/{externalId}/customer-units/{externalCustomerUnitId}/spend
+paid legacy delivered-value get  GET /delivered-value/
+paid legacy delivered-value summary  GET /delivered-value/summary
+paid legacy invoice get  GET /invoices/{id}
+paid legacy invoice lines  GET /invoices/{id}/lines
+paid legacy invoice list  GET /invoices/
+paid legacy invoice update  PUT /invoices/{id}
+paid legacy order activate  POST /orders/{id}/activate
+paid legacy order batch-seat-assignments  POST /orders/{id}/seat-assignments
+paid legacy order create  POST /orders/
+paid legacy order delete  DELETE /orders/{id}
+paid legacy order get  GET /orders/{id}
+paid legacy order lines  GET /orders/{id}/lines
+paid legacy order list  GET /orders/
+paid legacy order seats  GET /orders/{id}/seats
+paid legacy order update  PUT /orders/{id}
+paid legacy order update-seat-assignment  PUT /orders/{id}/seats/{seatId}
+paid legacy order upsert  POST /provision/
+paid legacy payment create  POST /payments/
+paid legacy payment get  GET /payments/{id}
+paid legacy payment list  GET /payments/
+paid legacy payment-allocation create  POST /payment-allocations/
+paid legacy payment-allocation list  GET /payment-allocations/
+paid legacy payment-method create  POST /payment-methods/
+paid legacy payment-method delete  DELETE /payment-methods/{id}
+paid legacy payment-method get  GET /payment-methods/{id}
+paid legacy payment-method list  GET /payment-methods/
+paid legacy payment-method set-default  POST /payment-methods/{id}/set-default
+paid legacy plan create  POST /plans/
+paid legacy plan get  GET /plans/{id}
+paid legacy plan get-external  GET /plans/external/{externalId}
+paid legacy plan list  GET /plans/
+paid legacy plan update  PUT /plans/{id}
+paid legacy plan update-external  PUT /plans/external/{externalId}
+paid legacy plan update-upgrade-path  PUT /plans/upgrade-path
+paid legacy pricing get  GET /pricing/{productAttributeId}
+paid legacy pricing list  GET /pricing/
+paid legacy pricing update  PUT /pricing/{productAttributeId}
+paid legacy product create  POST /products/
+paid legacy product get  GET /products/{id}
+paid legacy product get-external  GET /products/external/{externalId}
+paid legacy product list  GET /products/
+paid legacy product update  PUT /products/{id}
+paid legacy product update-external  PUT /products/external/{externalId}
+paid legacy signal create-bulk  POST /signals/bulk
+paid legacy signal create-summary-export  POST /signals/summary/batch/
+paid legacy signal get  GET /signals/{id}
+paid legacy signal list  GET /signals/
+paid legacy signal lookup  POST /signals/lookup
+paid legacy signal summary  GET /signals/summary/
+paid legacy signal summary-export  GET /signals/summary/batch/{id}
+paid legacy signal void  PUT /signals/{id}/void
+paid legacy signal void-by-key  PUT /signals/idempotency-key/{idempotencyKey}/void
+paid legacy value-metric archive  DELETE /value-metrics/{slug}
+paid legacy value-metric create  POST /value-metrics/
+paid legacy value-metric get  GET /value-metrics/{slug}
+paid legacy value-metric list  GET /value-metrics/
+paid legacy value-metric update  PATCH /value-metrics/{slug}
+paid legacy value-metric validate  POST /value-metrics/validate
+paid legacy value-model authoring-guide  GET /value-metrics/authoring-guide
+paid legacy value-model current-value-model  GET /value-models/
+paid legacy value-model refresh-backfill  POST /value-models/backfill
+paid legacy value-model update  PUT /value-models/
+paid legacy value-model version  GET /value-models/versions/{version}
+paid legacy value-model versions  GET /value-models/versions
+paid legacy value-receipt archive  POST /value-receipts/{id}/archive
+paid legacy value-receipt create  POST /value-receipts/
+paid legacy value-receipt get  GET /value-receipts/{id}
+paid legacy value-receipt list  GET /value-receipts/
+paid legacy value-receipt publish  POST /value-receipts/{id}/publish
+paid legacy value-receipt refresh  POST /value-receipts/{id}/refresh
+paid legacy value-receipt seal  POST /value-receipts/{id}/seal
+paid legacy value-receipt sync  POST /value-receipts/sync
+paid legacy value-receipt unarchive  POST /value-receipts/{id}/unarchive
+paid legacy value-receipt unpublish  POST /value-receipts/{id}/unpublish
+paid legacy webhook list  GET /webhooks/
+paid legacy webhook rotate-secret  POST /webhooks/rotate-secret
+paid legacy webhook test  POST /webhooks/{webhookName}/test
+paid legacy webhook update  PATCH /webhooks/{webhookName}

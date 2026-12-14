@@ -1,0 +1,37 @@
+[
+  {
+    "key": "darwin-arm64",
+    "target": "aarch64-apple-darwin",
+    "os": "darwin",
+    "cpu": "arm64",
+    "binary": "paid"
+  },
+  {
+    "key": "darwin-x64",
+    "target": "x86_64-apple-darwin",
+    "os": "darwin",
+    "cpu": "x64",
+    "binary": "paid"
+  },
+  {
+    "key": "linux-x64",
+    "target": "x86_64-unknown-linux-musl",
+    "os": "linux",
+    "cpu": "x64",
+    "binary": "paid"
+  },
+  {
+    "key": "linux-arm64",
+    "target": "aarch64-unknown-linux-musl",
+    "os": "linux",
+    "cpu": "arm64",
+    "binary": "paid"
+  },
+  {
+    "key": "win32-x64",
+    "target": "x86_64-pc-windows-msvc",
+    "os": "win32",
+    "cpu": "x64",
+    "binary": "paid.exe"
+  }
+]

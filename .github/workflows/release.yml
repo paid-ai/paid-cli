@@ -1,0 +1,189 @@
+name: Release
+
+# Releases the Paid CLI:
+# - npm: one @paid-ai/cli-<os>-<cpu> package per platform, each holding its
+#   binary, and @paid-ai/cli, the launcher that installs the right one;
+# - a GitHub Release v<version> with paid-<platform>.tar.gz / .zip and
+#   SHA256SUMS, which https://cli.paid.ai/install.sh and install.ps1 install.
+#
+# This repo mirrors apps/cli in Paid's monorepo; this file comes from
+# apps/cli/public/.github/workflows/ there. Each npm package must name this
+# workflow as its trusted publisher.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The version to release, e.g. 1.3.0"
+        required: true
+        type: string
+      npm_tag:
+        description: "npm dist-tag to publish (latest also marks the GitHub Release latest)"
+        required: true
+        default: "latest"
+        type: choice
+        options:
+          - latest
+          - next
+          - alpha
+          - beta
+      dry_run:
+        description: "Build, test and pack without publishing anything"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            run: true
+          - target: x86_64-apple-darwin
+            os: macos-latest
+            # Built on Apple silicon; no runner here runs it.
+            run: false
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-latest
+            run: true
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-24.04-arm
+            run: true
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            run: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Version must be a semver string, for example 1.3.0 or 1.3.0-alpha.1"
+            exit 1
+          fi
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      # A static musl binary runs on any Linux, glibc or not.
+      - name: Install musl tools
+        if: contains(matrix.target, 'linux-musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Build
+        env:
+          PAID_CLI_VERSION: ${{ inputs.version }}
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Collect the binary
+        run: |
+          mkdir -p artifacts/${{ matrix.target }}
+          cp target/${{ matrix.target }}/release/paid* artifacts/${{ matrix.target }}/
+          rm -f artifacts/${{ matrix.target }}/*.d artifacts/${{ matrix.target }}/*.pdb
+          ls -la artifacts/${{ matrix.target }}
+
+      - name: Set up Node.js
+        if: matrix.run
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Smoke-test the npm packages
+        if: matrix.run
+        run: npm/smoke.sh ${{ matrix.target }} artifacts "${{ inputs.version }}"
+
+      - name: Test install.sh
+        if: matrix.run && !contains(matrix.target, 'windows')
+        run: install/test-install.sh artifacts/${{ matrix.target }}/paid
+
+      - name: Test install.ps1
+        if: contains(matrix.target, 'windows')
+        shell: pwsh
+        run: ./install/test-install.ps1 artifacts/${{ matrix.target }}/paid.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paid-${{ matrix.target }}
+          path: artifacts/${{ matrix.target }}
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Lay out the packages and release assets
+        run: |
+          # Each artifact downloads to artifacts/paid-<target>/.
+          for directory in artifacts/paid-*; do
+            mv "$directory" "artifacts/${directory#artifacts/paid-}"
+          done
+          node npm/prepare.mjs --version "${{ inputs.version }}" --artifacts artifacts --out packages
+          npm/release-assets.sh artifacts release
+
+      # Platform packages first, so the launcher never points at one that
+      # isn't there.
+      - name: Publish to npm
+        env:
+          NPM_TAG: ${{ inputs.npm_tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          publish() {
+            if [ "$DRY_RUN" = "true" ]; then
+              (cd "$1" && npm publish --dry-run --access public --tag "$NPM_TAG")
+            else
+              (cd "$1" && npm publish --access public --provenance --tag "$NPM_TAG")
+            fi
+          }
+          for package in packages/cli-*; do
+            publish "$package"
+          done
+          publish packages/cli
+
+      # What the installers download. Only a latest release is GitHub's
+      # "latest", which install.sh installs by default.
+      - name: Create the GitHub Release
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          NPM_TAG: ${{ inputs.npm_tag }}
+        run: |
+          flags=(--title "v$VERSION" --target "$GITHUB_SHA" --generate-notes)
+          if [ "$NPM_TAG" = latest ]; then flags+=(--latest); else flags+=(--prerelease --latest=false); fi
+          gh release create "v$VERSION" release/* "${flags[@]}"
+
+      - name: Show what would be released
+        if: ${{ inputs.dry_run }}
+        run: ls -la release && cat release/SHA256SUMS
