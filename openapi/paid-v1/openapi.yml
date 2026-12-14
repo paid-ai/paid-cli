@@ -4351,8 +4351,8 @@ components:
           type:
             - string
           pattern: ^[a-z]{3}$
-          description: Lowercase ISO 4217 code. Must be enabled on your account; defaults to the account's currency.
-          example: usd
+          example: eur
+          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports. Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency. Defaults to the account''s default currency.'
         email:
           type:
             - string
@@ -4552,7 +4552,7 @@ components:
         currency:
           type:
             - string
-          description: Lowercase ISO 4217 code the customer is billed in.
+          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports. Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency.'
           example: usd
         email:
           type:
@@ -4746,8 +4746,8 @@ components:
           type:
             - string
           pattern: ^[a-z]{3}$
-          description: Lowercase ISO 4217 code. Cannot change once the customer has an order.
-          example: usd
+          example: eur
+          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports. Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency. Can change at any time: the customer''s existing orders and invoices keep their own currency.'
         defaultPaymentMethod:
           type:
             - string
@@ -6910,7 +6910,6 @@ components:
             - `customer_mismatch`: A resource the request names belongs to a different customer than the one the request is for. `param` names the field.
             - `internal_error`: Something went wrong on Paid's side.
             - `currency_not_supported`: `currency` is not enabled on the account.
-            - `currency_locked`: The customer has an order, so its `currency` cannot change.
             - `customer_has_active_orders`: The customer cannot be archived while it has an activating, active or paused order.
             - `parent_livemode_mismatch`: `parent` names a customer in the other mode: live for a test key, or test for a live key.
             - `parent_has_parent`: Parents are one level deep: the named parent has a parent of its own, or the customer being given a parent has children.

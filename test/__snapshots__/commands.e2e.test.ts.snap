@@ -4662,8 +4662,12 @@ Body:
                                value receipts.
   --address <json>             The contact's postal address. Send null to remove
                                it. JSON, or set its fields with -d.
-  --currency <value>           Lowercase ISO 4217 code. Must be enabled on your
-                               account; defaults to the account's currency.
+  --currency <value>           The customer's preferred currency, as a lowercase
+                               ISO 4217 code: any currency Paid supports. Used
+                               for customer-facing reporting, such as the totals
+                               in the customer portal, never to bill: each order
+                               names its own currency. Defaults to the account's
+                               default currency.
   --email <value>              The customer's email of record: the buyer's email
                                on e-invoices, the checkout prefill, and where
                                payment receipts and value-rate verdicts are
@@ -5395,8 +5399,14 @@ Body:
                                     the change. Repeat it for more.
   --churned-at <value>              When the customer churned, or null to clear
                                     it.
-  --currency <value>                Lowercase ISO 4217 code. Cannot change once
-                                    the customer has an order.
+  --currency <value>                The customer's preferred currency, as a
+                                    lowercase ISO 4217 code: any currency Paid
+                                    supports. Used for customer-facing
+                                    reporting, such as the totals in the
+                                    customer portal, never to bill: each order
+                                    names its own currency. Can change at any
+                                    time: the customer's existing orders and
+                                    invoices keep their own currency.
   --default-payment-method <value>  A \`pm_\` payment method of this customer's to
                                     make the default, or null to clear it, so
                                     nothing is charged. Needs \`Paid-Beta:
