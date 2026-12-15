@@ -1056,7 +1056,7 @@ Resources:
   payment-methods          list · create · archive · retrieve
   payments                 list · create · update · retrieve · void
   products                 list · create · update · archive · retrieve
-  request-logs             list · retrieve
+  request-logs             list · retrieve · tail
 
 Legacy API:
   legacy                   Legacy Paid API commands (api/v2)
@@ -1176,7 +1176,7 @@ Resources:
   payment-methods          list · create · archive · retrieve
   payments                 list · create · update · retrieve · void
   products                 list · create · update · archive · retrieve
-  request-logs             list · retrieve
+  request-logs             list · retrieve · tail
 
 Legacy API:
   legacy                   Legacy Paid API commands (api/v2)

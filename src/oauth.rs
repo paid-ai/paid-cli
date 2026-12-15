@@ -16,6 +16,7 @@ pub type Login = Map<String, Value>;
 #[derive(Debug)]
 pub struct OAuthError {
     pub message: String,
+    pub temporary: bool,
 }
 
 impl std::fmt::Display for OAuthError {
@@ -29,8 +30,23 @@ impl std::error::Error for OAuthError {}
 fn oauth_error(message: impl Into<String>) -> anyhow::Error {
     OAuthError {
         message: message.into(),
+        temporary: false,
     }
     .into()
+}
+
+fn oauth_unreachable(message: impl Into<String>) -> anyhow::Error {
+    OAuthError {
+        message: message.into(),
+        temporary: true,
+    }
+    .into()
+}
+
+pub fn is_temporary(error: &anyhow::Error) -> bool {
+    error
+        .downcast_ref::<OAuthError>()
+        .is_some_and(|failure| failure.temporary)
 }
 
 pub struct Endpoints {
@@ -122,7 +138,7 @@ fn post_form(url: &str, form: &[(&str, &str)]) -> Result<(u16, Map<String, Value
         .header("Content-Type", "application/x-www-form-urlencoded")
         .send(body)
         .map(read_answer)
-        .map_err(|_| anyhow!(fetch_message(url)))?;
+        .map_err(|_| oauth_unreachable(fetch_message(url)))?;
     let body = match answer.body {
         Some(Value::Object(map)) => map,
         _ => Map::new(),
@@ -149,8 +165,9 @@ fn oauth_failure(body: &Map<String, Value>, fallback: &str) -> anyhow::Error {
 
 pub fn discover(issuer: &str) -> Result<Endpoints> {
     let url = format!("{issuer}/.well-known/oauth-authorization-server");
-    let answer = get(&url, None)
-        .map_err(|_| oauth_error(format!("Couldn't reach {issuer}: {}", fetch_message(&url))))?;
+    let answer = get(&url, None).map_err(|_| {
+        oauth_unreachable(format!("Couldn't reach {issuer}: {}", fetch_message(&url)))
+    })?;
     let body = answer.body.as_ref().and_then(Value::as_object);
     let authorization = body.and_then(|b| string_field(b, "authorization_endpoint"));
     let token = body.and_then(|b| string_field(b, "token_endpoint"));
@@ -670,7 +687,11 @@ pub fn refresh_login(login: &Login) -> Result<Login> {
                 "Your Paid CLI sign-in has expired or was revoked. Run paid login again.",
             ));
         }
-        return Err(oauth_failure(&body, "Couldn't renew the sign-in."));
+        let failure = oauth_failure(&body, "Couldn't renew the sign-in.");
+        if status == 429 || status >= 500 {
+            return Err(oauth_unreachable(failure.to_string()));
+        }
+        return Err(failure);
     }
     let fresh = login_from_token_response(issuer, resource, Some(refresh_token), &body)?;
     let mut renewed = login.clone();
@@ -748,6 +769,7 @@ pub fn fetch_account(login: &Login) -> Result<Account> {
     let (Some(user), Some(organizations), true) = (user, organizations, ok(answer.status)) else {
         bail!(OAuthError {
             message: format!("Couldn't read your account ({}).", answer.status),
+            temporary: false,
         });
     };
     let field = |value: &Value, key: &str| {

@@ -14,6 +14,7 @@ mod region;
 mod request;
 mod schema_help;
 mod spec;
+mod tail;
 mod tree;
 mod ui;
 
@@ -251,6 +252,7 @@ fn run(
         Action::Switch => account::switch(globals, first_arg(args).as_deref()),
         Action::Whoami => account::whoami(globals, manifest),
         Action::Logout => account::logout(globals),
+        Action::RequestLogsTail => tail::run(manifest, &leaf, globals),
     }
 }
 
@@ -346,39 +348,19 @@ fn run_operation(
     let invocation = op.invocation_name();
     let words: Vec<&str> = invocation.split(' ').collect();
     *group = Some(words[..words.len() - 1].join(" "));
-    let auth = config::resolve_auth(
-        globals,
-        &manifest.legacy.default_base_url,
-        &manifest.v1.default_base_url,
-    )?;
     let flags = body::field_flags_for(op);
     let body = request::read_request_body(op, &values, &body_args, &flags)?;
-    let base_url = if op.is_v1() {
-        &auth.base_url
-    } else {
-        &auth.legacy_base_url
-    };
     let idempotency_key = values
         .get("idempotencyKey")
         .and_then(OptValue::as_str)
         .map(str::to_string);
-    let dated = request::Dated {
-        path_prefix: &manifest.v1.path_prefix,
-        spec_version: &manifest.v1.version,
-        api_version: globals.api_version.as_deref(),
-        betas: &globals.beta,
-        idempotency_key,
-    };
-    let built = request::build_request(
+    let built = build_operation_request(
+        manifest,
         op,
         &values,
-        &request::RequestAuth {
-            api_key: &auth.api_key,
-            base_url,
-            organization_id: auth.organization_id.as_deref(),
-        },
         body.as_ref(),
-        op.is_v1().then_some(&dated),
+        idempotency_key,
+        globals,
     )?;
     let spinner = ui::Spinner::start(&op.summary);
     let result = request::execute(built, globals.timeout_ms.unwrap_or(30_000));
@@ -408,6 +390,44 @@ fn run_operation(
         other => println!("{}", json::pretty(other, theme.enabled.then_some(&theme))),
     }
     Ok(())
+}
+
+pub(crate) fn build_operation_request(
+    manifest: &OperationManifest,
+    op: &ops::CliOperation,
+    values: &Values,
+    body: Option<&Value>,
+    idempotency_key: Option<String>,
+    globals: &Globals,
+) -> Result<request::BuiltRequest> {
+    let auth = config::resolve_auth(
+        globals,
+        &manifest.legacy.default_base_url,
+        &manifest.v1.default_base_url,
+    )?;
+    let base_url = if op.is_v1() {
+        &auth.base_url
+    } else {
+        &auth.legacy_base_url
+    };
+    let dated = request::Dated {
+        path_prefix: &manifest.v1.path_prefix,
+        spec_version: &manifest.v1.version,
+        api_version: globals.api_version.as_deref(),
+        betas: &globals.beta,
+        idempotency_key,
+    };
+    request::build_request(
+        op,
+        values,
+        &request::RequestAuth {
+            api_key: &auth.api_key,
+            base_url,
+            organization_id: auth.organization_id.as_deref(),
+        },
+        body,
+        op.is_v1().then_some(&dated),
+    )
 }
 
 fn show_profile(manifest: &OperationManifest, globals: &Globals) -> Result<()> {

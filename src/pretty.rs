@@ -674,10 +674,10 @@ fn is_iso_date(text: &str) -> bool {
             .all(|b| b.is_ascii_digit() || b == b':' || b == b'.')
 }
 
-fn parse_date(text: &str) -> Option<i64> {
-    let year: i64 = text[..4].parse().ok()?;
-    let month: i64 = text[5..7].parse().ok()?;
-    let day: i64 = text[8..10].parse().ok()?;
+pub fn parse_date(text: &str) -> Option<i64> {
+    let year: i64 = text.get(..4)?.parse().ok()?;
+    let month: i64 = text.get(5..7)?.parse().ok()?;
+    let day: i64 = text.get(8..10)?.parse().ok()?;
     if !(1..=12).contains(&month) || !(1..=31).contains(&day) {
         return None;
     }
@@ -784,6 +784,31 @@ fn format_timestamp(text: &str) -> String {
         _ => (hour - 12, "PM"),
     };
     format!("{}, {hour12}:{minute:02} {meridiem}", date_text(local))
+}
+
+pub fn iso_timestamp(millis: i64) -> String {
+    let (year, month, day) = civil_from_days(millis.div_euclid(86_400_000));
+    let millis_of_day = millis.rem_euclid(86_400_000);
+    let seconds_of_day = millis_of_day / 1000;
+    format!(
+        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}.{:03}Z",
+        seconds_of_day / 3600,
+        seconds_of_day / 60 % 60,
+        seconds_of_day % 60,
+        millis_of_day % 1000
+    )
+}
+
+pub fn local_clock(text: &str) -> Option<String> {
+    let millis = parse_date(text)?;
+    let local = millis + local_offset_seconds(millis.div_euclid(1000)) * 1000;
+    let seconds_of_day = local.rem_euclid(86_400_000) / 1000;
+    Some(format!(
+        "{:02}:{:02}:{:02}",
+        seconds_of_day / 3600,
+        seconds_of_day / 60 % 60,
+        seconds_of_day % 60
+    ))
 }
 
 #[cfg(unix)]

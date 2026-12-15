@@ -28,6 +28,7 @@ pub enum Action {
     Profile,
     ProfileSwitch,
     Describe,
+    RequestLogsTail,
 }
 
 pub type PaidCmd = Cmd<Action>;
@@ -211,12 +212,39 @@ pub fn build(manifest: &OperationManifest) -> PaidCmd {
     root.commands.push(describe);
 
     register_operation_commands(&mut root, manifest);
+    add_request_logs_tail(&mut root);
     summarize_resources(&mut root);
     root.help_command = Some((
         "Show help for a command".to_string(),
         Some("Account:".to_string()),
     ));
     root
+}
+
+const TAIL_MANAGED_OPTIONS: [&str; 3] = ["--cursor", "--limit", "--created-at[lt]"];
+
+fn add_request_logs_tail(root: &mut PaidCmd) {
+    let Some(group) = root
+        .find_index("request-logs")
+        .map(|index| &mut root.commands[index])
+    else {
+        return;
+    };
+    let Some(list) = group.find_index("list").map(|index| &group.commands[index]) else {
+        return;
+    };
+    let mut tail = command(
+        "tail",
+        "Follow request logs as they arrive, oldest first, until Ctrl-C",
+    );
+    tail.options = list
+        .options
+        .iter()
+        .filter(|option| !TAIL_MANAGED_OPTIONS.contains(&option.long.as_str()))
+        .cloned()
+        .collect();
+    tail.action = Some(Action::RequestLogsTail);
+    group.commands.push(tail);
 }
 
 fn register_operation_commands(root: &mut PaidCmd, manifest: &OperationManifest) {
