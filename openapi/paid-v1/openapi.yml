@@ -156,7 +156,7 @@ paths:
       x-fern-idempotent: true
   /customers:
     post:
-      description: Creates a customer to bill. If an event already created a draft customer with the same `externalId`, the draft is promoted to active and returned instead of a new customer.
+      description: Creates a customer to bill. An `externalId` that a customer already holds, whatever created it, or that is an alias or unit ID, is `resource_exists`; the error's `existingId` is the `cus_` ID of the customer that holds it, as its own ID, an alias, a unit ID or an ID its usage named, so you can update or use it instead.
       summary: Create a customer
       tags:
         - customers
@@ -311,15 +311,6 @@ paths:
               - string
             minLength: 1
             maxLength: 255
-        - name: status
-          in: query
-          description: '`draft`: created automatically when an event named a customer that did not exist yet; its orders can be activated like any customer''s. `active`: created through the API or dashboard, or promoted from a draft by creating it.'
-          schema:
-            type:
-              - string
-            enum:
-              - draft
-              - active
       responses:
         '200':
           description: '200'
@@ -4159,6 +4150,10 @@ components:
           type:
             - string
           description: What went wrong, for a person to read.
+        existingId:
+          type:
+            - string
+          description: On `resource_exists`, the Paid ID of the object that already holds the value.
         param:
           type:
             - string
@@ -4615,13 +4610,6 @@ components:
           description: The keys of the segments the customer is in, sorted by key, up to 20. Archived segments are never listed. Empty when it is in none.
           example:
             - key_accounts
-        status:
-          type:
-            - string
-          enum:
-            - draft
-            - active
-          description: '`draft`: created automatically when an event named a customer that did not exist yet; its orders can be activated like any customer''s. `active`: created through the API or dashboard, or promoted from a draft by creating it.'
         taxExemptStatus:
           type:
             - string
@@ -4677,7 +4665,6 @@ components:
         - parent
         - phone
         - segments
-        - status
         - taxExemptStatus
         - taxIds
         - updatedAt
@@ -6960,9 +6947,7 @@ components:
             - `root_unit_always_billable`: A create or update tried to make the root unit non-billable.
             - `has_active_cap`: The unit can't be archived while it has an active spend cap.
             - `has_active_seat`: The unit can't be archived while it holds an active seat, or the customer is billed per seat, so its units can't be created, changed or archived.
-            - `alias_held_by_draft_customer`: The alias value is a draft customer's external ID: usage sent under it before the alias existed made that draft.
             - `alias_system_managed`: The alias was made by Paid, when a customer's `externalId` changed or from a SalesBricks buyer, so it can't be updated, archived, unarchived or deleted. It has `systemManaged: true`.
-            - `draft_has_billing`: The draft customer to merge has credit grants, pending spends or other billing postings.
             - `price_not_on_order`: `price` isn't on the order.
             - `price_not_seat_based`: `price` isn't a recurring price with `seats`.
             - `customer_unit_not_billable`: The customer unit has `effectiveBillable: false`, so it can't hold a seat.
@@ -7023,6 +7008,9 @@ components:
             - rate_limit_error
             - api_error
           description: The category of error.
+        existingId:
+          type: string
+          description: On `resource_exists`, the Paid ID of the object that already holds the value, when the API can name it.
         param:
           type: string
           description: The request field or header the error relates to, when there is one.

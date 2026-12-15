@@ -4928,7 +4928,7 @@ exports[`the CLI's commands > paid customers list > everything 1`] = `
         "paid-version": "2026-11-01",
       },
       "method": "GET",
-      "url": "/v1/customers?cursor=v_cursor&email=v_email&expand=v_expand&externalId=v_externalId&includeArchived=true&limit=v_limit&parent=v_parent&segment=v_segment&status=draft",
+      "url": "/v1/customers?cursor=v_cursor&email=v_email&expand=v_expand&externalId=v_externalId&includeArchived=true&limit=v_limit&parent=v_parent&segment=v_segment",
     },
   ],
   "stderr": "",
@@ -4974,7 +4974,6 @@ Options:
   --limit <value>             query parameter.
   --parent <value>            query parameter.
   --segment <value>           query parameter.
-  --status <value>            query parameter. One of: draft, active.
   -h, --help                  Show help
 ",
 }
