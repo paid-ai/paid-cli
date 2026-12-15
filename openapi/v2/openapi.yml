@@ -13908,6 +13908,57 @@ components:
           type:
             - string
           description: Product UUID.
+        pricingModel:
+          type:
+            - string
+          description: The pricing model, which says which of the fields below applies.
+        tiers:
+          type:
+            - array
+          items:
+            type:
+              - object
+            properties:
+              lowerBound:
+                type:
+                  - number
+                description: First quantity in the tier.
+              upperBound:
+                type:
+                  - number
+                description: Last quantity in the tier. Absent for the open last tier.
+              unitAmountMinor:
+                type:
+                  - number
+                description: Price per unit in the tier, in cents (minor currency units).
+              unitAmountDecimal:
+                type:
+                  - string
+                description: Price per unit in cents when it is a fraction of a cent.
+              flatAmountMinor:
+                type:
+                  - number
+                description: Flat amount charged for the tier, in cents (minor currency units).
+              flatAmountDecimal:
+                type:
+                  - string
+                description: Flat amount in cents when it is a fraction of a cent.
+            required:
+              - lowerBound
+              - unitAmountMinor
+          description: Price tiers for volume and graduated pricing, in the attribute's currency.
+        percentageValue:
+          type:
+            - number
+          description: Percentage charged, for percent-of-total pricing.
+        costPlusMultiplier:
+          type:
+            - number
+          description: Multiplier applied to cost, for cost-plus pricing (1.2 is a 20% markup).
+        revenueShareRateBasisPoints:
+          type:
+            - number
+          description: Revenue share rate in basis points (100 is 1%).
       required:
         - quantity
       additionalProperties: true
