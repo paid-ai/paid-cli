@@ -1031,8 +1031,8 @@ Options:
   -h, --help               Show help
 
 Get started:
-  login [options]          Sign in with your browser, for all your organizations
-                           (-i for an API key)
+  login [options]          Sign in with your browser, for the organizations you
+                           choose (-i for an API key)
 
 Account:
   switch [name-or-id]      Switch organization; leave out the name to pick from
@@ -1154,8 +1154,8 @@ Options:
   -h, --help               Show help
 
 Get started:
-  login [options]          Sign in with your browser, for all your organizations
-                           (-i for an API key)
+  login [options]          Sign in with your browser, for the organizations you
+                           choose (-i for an API key)
 
 Account:
   switch [name-or-id]      Switch organization; leave out the name to pick from

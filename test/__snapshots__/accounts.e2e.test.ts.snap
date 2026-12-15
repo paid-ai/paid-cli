@@ -459,7 +459,7 @@ exports[`the CLI's sign-in and profiles > login -i with the key typed in 1`] = `
 │
 ◇ API key
 │ API keys: https://app.paid.ai/developers/api-keys
-│ No key? "paid login" without -i signs you in as yourself, for all your organizations.
+│ No key? "paid login" without -i signs you in as yourself, for the organizations you choose.
 ● Paste your Paid API key: │
 ◇ Ready
 │ Run "paid --help" to see available commands.

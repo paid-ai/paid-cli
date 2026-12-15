@@ -137,7 +137,7 @@ pub fn build(manifest: &OperationManifest) -> PaidCmd {
     let mut login = grouped(
         command(
             "login",
-            "Sign in with your browser, for all your organizations (-i for an API key)",
+            "Sign in with your browser, for the organizations you choose (-i for an API key)",
         ),
         "Get started:",
     );

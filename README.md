@@ -25,7 +25,7 @@ Builds: macOS (Apple silicon and Intel), Linux (x64 and arm64, any distribution)
 ## Use
 
 ```bash
-paid login                  # sign in with your browser, for all your organizations
+paid login                  # sign in with your browser, for the organizations you choose
 paid --help                 # every command
 paid legacy customer list -p
 ```

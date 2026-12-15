@@ -108,7 +108,7 @@ pub fn login_with_api_key(
             println!(
                 "{}",
                 rail_line(&paint.muted(
-                    "No key? \"paid login\" without -i signs you in as yourself, for all your organizations."
+                    "No key? \"paid login\" without -i signs you in as yourself, for the organizations you choose."
                 ))
             );
             prompt::open_browser_if_allowed(&api_keys_url);
