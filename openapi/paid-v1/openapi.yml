@@ -6152,7 +6152,7 @@ components:
         addressComplete:
           type:
             - boolean
-          description: 'Whether `address` is complete enough to invoice the customer: `line1`, `city` and `country`, plus `state` where the country needs one. An order needs its payer''s address to be complete.'
+          description: 'Whether `address` is complete enough to invoice the customer: `line1`, `city` and `country`, plus `state` where the country needs one and `postalCode` when the account collects tax. An order needs its payer''s address to be complete.'
           example: true
         archivedAt:
           type:
