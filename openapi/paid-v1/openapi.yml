@@ -4532,6 +4532,11 @@ components:
           description: When the object was created.
         address:
           $ref: '#/components/schemas/Address'
+        addressComplete:
+          type:
+            - boolean
+          description: 'Whether `address` is complete enough to invoice the customer: `line1`, `city` and `country`, plus `state` where the country needs one. An order needs its payer''s address to be complete.'
+          example: true
         archivedAt:
           type:
             - string
@@ -4653,6 +4658,7 @@ components:
         - object
         - createdAt
         - address
+        - addressComplete
         - archivedAt
         - churnedAt
         - currency
@@ -6929,6 +6935,7 @@ components:
             - `usage_billing_behind`: Usage for a past period hasn't been billed yet, so the usage line can't be replaced now.
             - `seats_exceed_quantity`: The new quantity is below the line's active seats.
             - `order_ambiguous`: Several orders share this `externalId`, so it can't name one of them.
+            - `billing_address_missing`: The customer who pays for the order has no complete billing address, so the order can't be created or activated. `param` is `billTo` when the payer isn't the order's customer, and `customer` otherwise.
             - `order_version_mismatch`: The order changed since the `expectedVersion` sent.
             - `preview_stale`: What you reviewed changed before the request applied it: the order changed after the amendment was previewed, or a rate card draft changed after the revision you sent.
             - `preview_not_ready`: The plan of a migration that selects many orders is still being worked out, so there is no preview to read yet.
