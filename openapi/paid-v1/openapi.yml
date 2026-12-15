@@ -634,6 +634,1202 @@ paths:
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
+  /customers/{customer}/units:
+    post:
+      description: 'Creates a unit (a team, department, workspace or environment) under an active unit of the same customer, named in `parent`. A customer created with an `externalId` already has its root; creating a root while the customer has an active one is `root_unit_exists`, so use the root as the `parent`. The `externalId` must be unique across the account, ignoring case, among unit IDs, customer external IDs and aliases; only the root may share its customer''s `externalId`. Units nest at most 16 levels deep, the root included. `billable: false` makes the unit and everything under it non-billable, and needs non-billable units enabled on your account. A customer billed per seat can''t have units. `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{unit}` takes the unit''s `cu_` ID or your unit `externalId`, resolved within that customer; a value starting `cu_` is tried as a Paid ID first.'
+      summary: Create a customer unit
+      tags:
+        - customer-units
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_4Lp9Hd
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_units=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerUnitRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerUnit'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createCustomerUnit
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_units=v1
+      x-fern-sdk-group-name: customer-units
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+    get:
+      description: Lists the customer's units, newest first, the root included. Archived units are left out unless `includeArchived` is `true`. `parent` limits the list to that unit's direct children and `kind` to one level label. `{customer}` takes the customer's `cus_` ID, your `externalId`, or one of its aliases. `{unit}` takes the unit's `cu_` ID or your unit `externalId`, resolved within that customer; a value starting `cu_` is tried as a Paid ID first.
+      summary: List customer units
+      tags:
+        - customer-units
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_4Lp9Hd
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_units=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: includeArchived
+          in: query
+          description: Pass `true` to include archived objects.
+          schema:
+            type:
+              - string
+            enum:
+              - 'true'
+              - 'false'
+        - name: kind
+          in: query
+          description: Only units with this `kind`, matched exactly.
+          schema:
+            type:
+              - string
+            example: environment
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: parent
+          in: query
+          description: 'Only the direct children of this unit of the customer: its `cu_` ID or your `externalId`.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: litigation
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerUnitList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCustomerUnits
+      x-paid-required-scopes:
+        - customers:read
+      x-paid-stability: public-beta
+      x-paid-beta: customer_units=v1
+      x-fern-sdk-group-name: customer-units
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /customers/{customer}/units/{unit}:
+    get:
+      description: 'Returns one unit, archived or not. `effectiveBillable` is `false` when the unit or any unit above it has `billable: false`. `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{unit}` takes the unit''s `cu_` ID or your unit `externalId`, resolved within that customer; a value starting `cu_` is tried as a Paid ID first.'
+      summary: Retrieve a customer unit
+      tags:
+        - customer-units
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_4Lp9Hd
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_units=v1
+        - name: unit
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: litigation
+          description: The unit's `cu_` ID or your `externalId`, within that customer. A value starting `cu_` is tried as a Paid ID first.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerUnit'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveCustomerUnit
+      x-paid-required-scopes:
+        - customers:read
+      x-paid-stability: public-beta
+      x-paid-beta: customer_units=v1
+      x-fern-sdk-group-name: customer-units
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: 'Changes only the fields sent; `externalId` can''t be changed, and an archived unit can''t be changed. Changing `parent` moves the unit with everything under it, and fails for the root or a move under the unit''s own subtree; the unit''s spend in the running period moves with it toward its new ancestors'' spending limits. A change to `billable` applies to usage received afterwards, the root is always billable, and `billable: false` needs non-billable units enabled on your account. `metadata` replaces the whole map, so send every key to keep; it is refused for a unit whose saved metadata holds values other than strings, which a replace would lose. An update that changes nothing returns the unit as it is. `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{unit}` takes the unit''s `cu_` ID or your unit `externalId`, resolved within that customer; a value starting `cu_` is tried as a Paid ID first.'
+      summary: Update a customer unit
+      tags:
+        - customer-units
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_4Lp9Hd
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_units=v1
+        - name: unit
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: litigation
+          description: The unit's `cu_` ID or your `externalId`, within that customer. A value starting `cu_` is tried as a Paid ID first.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerUnitRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerUnit'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateCustomerUnit
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_units=v1
+      x-fern-sdk-group-name: customer-units
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
+  /customers/{customer}/units/{unit}/archive:
+    post:
+      description: Archives the unit. It stays readable and in reports, usage sent to it still lands on it, and its `externalId` stays reserved. Fails while the unit has active units under it (`has_active_children`) or an active spend cap (`has_active_cap`). Archiving an archived unit is `status_conflict`; a retry with the same `Idempotency-Key` replays the first archive's response instead. The root can't be archived (`root_unit_not_archivable`). `{customer}` takes the customer's `cus_` ID, your `externalId`, or one of its aliases. `{unit}` takes the unit's `cu_` ID or your unit `externalId`, resolved within that customer; a value starting `cu_` is tried as a Paid ID first.
+      summary: Archive a customer unit
+      tags:
+        - customer-units
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_4Lp9Hd
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_units=v1
+        - name: unit
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: litigation
+          description: The unit's `cu_` ID or your `externalId`, within that customer. A value starting `cu_` is tried as a Paid ID first.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerUnit'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: archiveCustomerUnit
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_units=v1
+      x-fern-sdk-group-name: customer-units
+      x-fern-sdk-method-name: archive
+      x-fern-idempotent: true
+  /customers/{customer}/aliases:
+    post:
+      description: Adds another of your IDs for the customer, or for one of its active units when `customerUnit` is set; usage sent under the `value` then lands on it, and the `value` names the customer anywhere the Date Versioned API accepts one. The `value` must be unique across the account, ignoring case, among aliases, customer external IDs and unit IDs (`resource_exists`). It can't contain `/`, `\`, `?`, `#`, `%` or a control character, start or end with a space, or start with `als_`. Signals already held under the value are released to the customer. `{customer}` takes the customer's `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.
+      summary: Create a customer alias
+      tags:
+        - customer-aliases
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerAliasRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAlias'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createCustomerAlias
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+    get:
+      description: Lists the customer's aliases, newest first, including those for its units and those Paid made. Archived aliases are left out unless `includeArchived` is `true`. `customerUnit` limits the list to one unit's aliases (the root's include the whole customer's), and `source` to one label. `{customer}` takes the customer's `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.
+      summary: List customer aliases
+      tags:
+        - customer-aliases
+      parameters:
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customerUnit
+          in: query
+          description: 'Only aliases for this unit of the customer: its `cu_` ID or your `externalId`.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: qa
+        - name: includeArchived
+          in: query
+          description: Pass `true` to include archived objects.
+          schema:
+            type:
+              - string
+            enum:
+              - 'true'
+              - 'false'
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: source
+          in: query
+          description: Only aliases with this `source`, matched exactly.
+          schema:
+            type:
+              - string
+            example: platform
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAliasList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCustomerAliases
+      x-paid-required-scopes:
+        - customers:read
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /customers/{customer}/aliases/{alias}:
+    get:
+      description: Returns one alias, archived or not. `{customer}` takes the customer's `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.
+      summary: Retrieve a customer alias
+      tags:
+        - customer-aliases
+      parameters:
+        - name: alias
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: ws_acme_prod
+          description: The alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer. A value starting `als_` is tried as a Paid ID first.
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAlias'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveCustomerAlias
+      x-paid-required-scopes:
+        - customers:read
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: 'Changes only the fields sent, `source` and `metadata`; `value`, `customer` and `customerUnit` never change. `metadata` replaces the whole map. An update that changes nothing returns the alias as it is. An alias with `systemManaged: true` can''t be changed (`alias_system_managed`). `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias''s `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.'
+      summary: Update a customer alias
+      tags:
+        - customer-aliases
+      parameters:
+        - name: alias
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: ws_acme_prod
+          description: The alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer. A value starting `als_` is tried as a Paid ID first.
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerAliasRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAlias'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateCustomerAlias
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
+    delete:
+      description: 'Permanently deletes an alias no usage was ever sent under, and frees its `value`. Paid checks the usage it recorded and the signals it holds at the moment of the call, so it doesn''t wait for `used`, which can be behind: once usage has been sent under the alias it can''t be deleted (`resource_in_use`), and `firstUsedAt` is recorded; archive it instead. An alias with `systemManaged: true` can''t be changed (`alias_system_managed`). `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias''s `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.'
+      summary: Delete a customer alias
+      tags:
+        - customer-aliases
+      parameters:
+        - name: alias
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: ws_acme_prod
+          description: The alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer. A value starting `als_` is tried as a Paid ID first.
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeletedResource'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: deleteCustomerAlias
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: delete
+  /customers/{customer}/aliases/{alias}/archive:
+    post:
+      description: 'Labels the alias archived and leaves it out of the default list. Archiving doesn''t stop the alias: it still names the customer, and usage sent under it still lands there, so usage sent late or backfilled is never lost. Use it for an alias you''ve stopped sending under; a used alias can''t be deleted. Archiving an archived alias is `status_conflict`. An alias with `systemManaged: true` can''t be changed (`alias_system_managed`). `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias''s `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.'
+      summary: Archive a customer alias
+      tags:
+        - customer-aliases
+      parameters:
+        - name: alias
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: ws_acme_prod
+          description: The alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer. A value starting `als_` is tried as a Paid ID first.
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAlias'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: archiveCustomerAlias
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: archive
+      x-fern-idempotent: true
+  /customers/{customer}/aliases/{alias}/unarchive:
+    post:
+      description: 'Removes the archived label, so the alias is in the default list again. Unarchiving an alias that isn''t archived is `status_conflict`. An alias with `systemManaged: true` can''t be changed (`alias_system_managed`). `{customer}` takes the customer''s `cus_` ID, your `externalId`, or one of its aliases. `{alias}` takes the alias''s `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer; a value starting `als_` is tried as a Paid ID first.'
+      summary: Unarchive a customer alias
+      tags:
+        - customer-aliases
+      parameters:
+        - name: alias
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: ws_acme_prod
+          description: The alias's `als_` ID or its `value`, URL-encoded and matched ignoring letter case, within that customer. A value starting `als_` is tried as a Paid ID first.
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_Ac3mE9
+          description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customer_aliases=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAlias'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: unarchiveCustomerAlias
+      x-paid-required-scopes:
+        - customers:write
+      x-paid-stability: public-beta
+      x-paid-beta: customer_aliases=v1
+      x-fern-sdk-group-name: customer-aliases
+      x-fern-sdk-method-name: unarchive
+      x-fern-idempotent: true
   /contacts:
     post:
       description: Adds a person who receives a customer's invoices or billing alerts. `customer` takes the `cus_` ID, your `externalId` or an alias; an archived customer is refused with `resource_archived`. An `externalId` already held by another contact, archived ones included, returns 409 `resource_exists`.
@@ -1553,6 +2749,427 @@ paths:
       x-paid-stability: public-beta
       x-paid-beta: products=v1
       x-fern-sdk-group-name: products
+      x-fern-sdk-method-name: archive
+      x-fern-idempotent: true
+  /segments:
+    post:
+      description: Creates a named set of customers, such as key accounts or EMEA. `key` must be unique in the account, archived segments included, and cannot change. An account has at most 500 segments, archived ones included. Put a customer in it with `segments` when creating the customer, or `addSegments` when updating one.
+      summary: Create a segment
+      tags:
+        - segments
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - segments=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSegmentRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Segment'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createSegment
+      x-paid-required-scopes:
+        - segments:write
+      x-paid-stability: public-beta
+      x-paid-beta: segments=v1
+      x-fern-sdk-group-name: segments
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+    get:
+      description: Lists segments, newest first. Archived segments are left out unless `includeArchived` is `true`.
+      summary: List segments
+      tags:
+        - segments
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - segments=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: includeArchived
+          in: query
+          description: Pass `true` to include archived objects.
+          schema:
+            type:
+              - string
+            enum:
+              - 'true'
+              - 'false'
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SegmentList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listSegments
+      x-paid-required-scopes:
+        - segments:read
+      x-paid-stability: public-beta
+      x-paid-beta: segments=v1
+      x-fern-sdk-group-name: segments
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /segments/{segment}:
+    get:
+      description: Returns one segment, archived or not. `{segment}` takes the segment's `seg_` ID or its `key`. A value starting `seg_` is tried as a Paid ID first.
+      summary: Retrieve a segment
+      tags:
+        - segments
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - segments=v1
+        - name: segment
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: key_accounts
+          description: The segment's `seg_` ID or its `key`.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Segment'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveSegment
+      x-paid-required-scopes:
+        - segments:read
+      x-paid-stability: public-beta
+      x-paid-beta: segments=v1
+      x-fern-sdk-group-name: segments
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: 'Changes only the fields sent: `name`, `description` or `metadata`. `key` cannot change. An archived segment cannot be changed. `{segment}` takes the segment''s `seg_` ID or its `key`. A value starting `seg_` is tried as a Paid ID first.'
+      summary: Update a segment
+      tags:
+        - segments
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - segments=v1
+        - name: segment
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: key_accounts
+          description: The segment's `seg_` ID or its `key`.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSegmentRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Segment'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateSegment
+      x-paid-required-scopes:
+        - segments:write
+      x-paid-stability: public-beta
+      x-paid-beta: segments=v1
+      x-fern-sdk-group-name: segments
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
+  /segments/{segment}/archive:
+    post:
+      description: Archives the segment and removes it from every customer. It stays readable and its `key` stays reserved, and it can't be added to a customer again. Archiving an archived segment is `status_conflict`. `{segment}` takes the segment's `seg_` ID or its `key`. A value starting `seg_` is tried as a Paid ID first.
+      summary: Archive a segment
+      tags:
+        - segments
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - segments=v1
+        - name: segment
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: key_accounts
+          description: The segment's `seg_` ID or its `key`.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Segment'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: archiveSegment
+      x-paid-required-scopes:
+        - segments:write
+      x-paid-stability: public-beta
+      x-paid-beta: segments=v1
+      x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
   /credit-currencies:
@@ -4838,6 +6455,450 @@ components:
       additionalProperties: false
       title: UpdateCustomerRequest
       description: The fields to change. Fields left out are kept.
+    CreateCustomerUnitRequest:
+      type:
+        - object
+      properties:
+        externalId:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Your ID for the unit, unique across your account ignoring letter case, among unit IDs, customer external IDs and aliases. Only the root may share its customer's `externalId`. Can't change. Can't be `.` or `..`.
+          example: halberd-sandbox
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Shown in the dashboard and reports. Never used to look the unit up.
+          example: Sandbox
+        billable:
+          type:
+            - boolean
+          description: Whether usage on the unit is billable. `false` makes the unit, and everything under it, non-billable, and needs non-billable units enabled on your account. The root is always billable, and a change applies to usage received afterwards. Defaults to `true`.
+        kind:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 64
+          description: Your label for the unit's level, such as `team`, `environment` or `user`, or null. Paid gives it no meaning. Defaults to null.
+          example: environment
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        parent:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The active unit of the same customer to create this one under: its `cu_` ID or your `externalId`. Leave it out, or send null, only to create the root of a customer that has none.'
+          example: halberd
+      required:
+        - externalId
+        - name
+      additionalProperties: false
+      title: CreateCustomerUnitRequest
+      description: The unit to create.
+    CustomerUnit:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The unit's ID.
+          example: cu_7Pq2Rn
+        object:
+          type:
+            - string
+          enum:
+            - customerUnit
+          description: The type of object. Always `customerUnit`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        archivedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the unit was archived, or null. An archived unit stays readable and in reports, and its `externalId` stays reserved.
+        billable:
+          type:
+            - boolean
+          description: 'The unit''s own setting: whether usage on it is billable. The root is always billable.'
+        customer:
+          type:
+            - string
+          description: The customer the unit belongs to, by its `cus_` ID.
+          example: cus_4Lp9Hd
+        effectiveBillable:
+          type:
+            - boolean
+          description: 'Whether usage on the unit is billed: `false` when the unit or any unit above it has `billable: false`. Usage on a unit that isn''t billable is recorded and reported, but costs nothing.'
+        externalId:
+          type:
+            - string
+          description: Your ID for the unit, unique across your account ignoring letter case, among unit IDs, customer external IDs and aliases. Only the root may share its customer's `externalId`. Can't change.
+          example: litigation
+        isRoot:
+          type:
+            - boolean
+          description: Whether this is the customer's root unit, which stands for the whole customer. A customer created with an `externalId` gets its root automatically.
+        kind:
+          type:
+            - string
+            - 'null'
+          description: Your label for the unit's level, such as `team`, `environment` or `user`, or null. Paid gives it no meaning.
+          example: practiceGroup
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+          description: String key-value pairs of your own. Values saved before the Date Versioned API that aren't strings, numbers or booleans are left out.
+          example:
+            crmId: 0015g00000XyZ
+        name:
+          type:
+            - string
+          description: Shown in the dashboard and reports. Never used to look the unit up.
+          example: Litigation
+        parent:
+          type:
+            - string
+            - 'null'
+          description: The unit this one sits under, in the same customer. Null for the root. By `cu_` ID.
+          example: cu_2Rr8Wd
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+      required:
+        - id
+        - object
+        - createdAt
+        - archivedAt
+        - billable
+        - customer
+        - effectiveBillable
+        - externalId
+        - isRoot
+        - kind
+        - livemode
+        - metadata
+        - name
+        - parent
+        - updatedAt
+      title: CustomerUnit
+      description: A part of one customer, such as a team, workspace, environment or person. A customer's units form a tree under its root unit.
+    CustomerUnitList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CustomerUnit'
+          description: The customer's units on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: CustomerUnitList
+      description: A page of a list, newest first.
+    UpdateCustomerUnitRequest:
+      type:
+        - object
+      properties:
+        billable:
+          type:
+            - boolean
+          description: Whether usage on the unit is billable. `false` makes the unit, and everything under it, non-billable, and needs non-billable units enabled on your account. The root is always billable, and a change applies to usage received afterwards.
+        kind:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 64
+          description: Your label for the unit's level, such as `team`, `environment` or `user`, or null. Paid gives it no meaning. Null clears it.
+          example: environment
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: Replaces the unit's whole metadata map; keys left out are removed. Refused for a unit whose saved metadata holds values other than strings.
+          example:
+            crmId: 0015g00000XyZ
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Shown in the dashboard and reports. Never used to look the unit up.
+          example: Sandbox
+        parent:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'Moves the unit, with everything under it, under this active unit of the same customer: its `cu_` ID or your `externalId`. The root can''t move, and a unit can''t move under itself or a unit below it.'
+          example: litigation
+      additionalProperties: false
+      title: UpdateCustomerUnitRequest
+      description: The fields to change. Fields left out are kept.
+    CreateCustomerAliasRequest:
+      type:
+        - object
+      properties:
+        value:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Your other ID for the customer, unique across your account ignoring letter case, among aliases, customer external IDs and unit IDs. Usage sent under it lands on the customer, or on `customerUnit`. Can't change. 1 to 255 characters, with no `/`, `\`, `?`, `#`, `%`, control character or space at either end, and not starting with `als_`.
+          example: ws_acme_prod
+        customerUnit:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'An active unit of the customer for usage under the alias to land on: its `cu_` ID or your `externalId`. Leave it out, or send null, for the whole customer.'
+          example: qa
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        source:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 64
+          description: Your label for the system that sends under this alias, or null. Up to 64 characters. Defaults to null.
+          example: platform
+      required:
+        - value
+      additionalProperties: false
+      title: CreateCustomerAliasRequest
+      description: The alias to create.
+    CustomerAlias:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The alias's ID.
+          example: als_8Tn2Vc
+        object:
+          type:
+            - string
+          enum:
+            - customerAlias
+          description: The type of object. Always `customerAlias`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        archivedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: 'When the alias was archived, or null. Archiving is a label: an archived alias still resolves, and usage sent under it still lands on the customer.'
+        customer:
+          type:
+            - string
+          description: The customer the alias belongs to, by its `cus_` ID.
+          example: cus_Ac3mE9
+        customerUnit:
+          type:
+            - string
+            - 'null'
+          description: The unit of the customer that usage sent under the alias lands on, by its `cu_` ID, or null when the alias is for the whole customer.
+          example: cu_Qa71Lz
+        firstUsedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: 'When usage was first recorded under this value, or null while none has been. It can be earlier than `createdAt`: usage sent under the value before this alias existed counts, such as a signal held and then released, or an earlier alias of the same value. It lags as `used` does; for aliases used before Paid recorded it, the time is approximate.'
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+          description: String key-value pairs of your own.
+          example:
+            crmId: 0015g00000XyZ
+        source:
+          type:
+            - string
+            - 'null'
+          description: Your label for the system that sends under this alias, or null.
+          example: platform
+        systemManaged:
+          type:
+            - boolean
+          description: 'Whether Paid made the alias: when a customer''s `externalId` changed, keeping the old ID working, or from a SalesBricks buyer. A system-managed alias can''t be updated, archived, unarchived or deleted.'
+        used:
+          type:
+            - boolean
+          description: 'Whether usage has been recorded under the alias''s value: true once `firstUsedAt` is set. Naming the customer by the alias in an API call doesn''t count. It is usually a few minutes behind; usage recorded late (repaired, or released from hold after the alias was created) can take up to a day, and usage recorded more than three days after it happened is counted only when Paid next runs a full catch-up. A used alias can''t be deleted; delete checks recorded usage itself and never waits for `used`.'
+        value:
+          type:
+            - string
+          description: Your other ID for the customer, unique across your account ignoring letter case, among aliases, customer external IDs and unit IDs. Usage sent under it lands on the customer, or on `customerUnit`. Can't change.
+          example: ws_acme_prod
+      required:
+        - id
+        - object
+        - createdAt
+        - archivedAt
+        - customer
+        - customerUnit
+        - firstUsedAt
+        - livemode
+        - metadata
+        - source
+        - systemManaged
+        - used
+        - value
+      title: CustomerAlias
+      description: Another of your IDs for a customer, or for one unit inside it, for a system that can't store Paid's IDs.
+    CustomerAliasList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CustomerAlias'
+          description: The customer's aliases on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: CustomerAliasList
+      description: A page of a list, newest first.
+    UpdateCustomerAliasRequest:
+      type:
+        - object
+      properties:
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: Replaces the alias's whole metadata map; keys left out are removed.
+          example:
+            crmId: 0015g00000XyZ
+        source:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 64
+          description: Your label for the system that sends under this alias, or null. Up to 64 characters; null clears it.
+          example: platform
+      additionalProperties: false
+      title: UpdateCustomerAliasRequest
+      description: The fields to change. Fields left out are kept.
+    DeletedResource:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The deleted resource's ID.
+        deleted:
+          type:
+            - boolean
+          enum:
+            - true
+          description: The unused resource was deleted.
+      required:
+        - id
+        - deleted
+      additionalProperties: false
+      title: DeletedResource
+      description: Confirmation of deletion.
     CreateContactRequest:
       type:
         - object
@@ -5356,6 +7417,188 @@ components:
       additionalProperties: false
       title: UpdateProductRequest
       description: Product fields to change.
+    CreateSegmentRequest:
+      type:
+        - object
+      properties:
+        key:
+          type:
+            - string
+          pattern: ^[a-z0-9_]{1,64}$
+          description: Your stable name for the segment, 1 to 64 lowercase letters, digits and `_`. Unique on your account, archived segments included. Immutable. Accepted wherever a segment is named.
+          example: key_accounts
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Display name, shown in the dashboard. Customers never see it.
+          example: Key accounts
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: What the segment is for, up to 500 characters, or null.
+          example: Top 50 accounts by ARR, reviewed each quarter
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            owner: sales-ops
+      required:
+        - key
+        - name
+      additionalProperties: false
+      title: CreateSegmentRequest
+      description: The segment to create.
+    Segment:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The segment's ID.
+          example: seg_3Vn8Qp
+        object:
+          type:
+            - string
+          enum:
+            - segment
+          description: The type of object. Always `segment`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        archivedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the segment was archived, or null. An archived segment stays readable, is removed from every customer, and keeps its `key` reserved.
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: What the segment is for, up to 500 characters, or null.
+          example: Top 50 accounts by ARR, reviewed each quarter
+        key:
+          type:
+            - string
+          pattern: ^[a-z0-9_]{1,64}$
+          description: Your stable name for the segment, 1 to 64 lowercase letters, digits and `_`. Unique on your account, archived segments included. Immutable. Accepted wherever a segment is named.
+          example: key_accounts
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            owner: sales-ops
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Display name, shown in the dashboard. Customers never see it.
+          example: Key accounts
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+      required:
+        - id
+        - object
+        - createdAt
+        - archivedAt
+        - description
+        - key
+        - livemode
+        - metadata
+        - name
+        - updatedAt
+      title: Segment
+      description: A named set of customers, such as key accounts. Usage summaries can be scoped to it.
+    SegmentList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/Segment'
+          description: The segments on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: SegmentList
+      description: A page of a list, newest first.
+    UpdateSegmentRequest:
+      type:
+        - object
+      properties:
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: What the segment is for, up to 500 characters, or null.
+          example: Top 50 accounts by ARR, reviewed each quarter
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            owner: sales-ops
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: Display name, shown in the dashboard. Customers never see it.
+          example: Key accounts
+      additionalProperties: false
+      title: UpdateSegmentRequest
+      description: The fields to change. Fields left out are kept.
     CreateCreditCurrencyRequest:
       type:
         - object
@@ -6909,6 +9152,8 @@ components:
             - `parent_has_parent`: Parents are one level deep: the named parent has a parent of its own, or the customer being given a parent has children.
             - `parent_cycle`: `parent` names the customer itself, or, for a customer unit, the unit itself or a unit under it.
             - `has_active_children`: The customer cannot be archived while it is the `parent` of a customer that is not archived, or the customer unit while it has units under it that are not archived.
+            - `too_many_segments`: The customer would be in more than 20 segments: its `segments` on create, or what `addSegments` and `removeSegments` leave on update. A segment named twice counts once.
+            - `segment_limit_reached`: The account has 500 segments, archived ones included, so no more can be created.
             - `tax_provider_not_connected`: Tax cannot be enabled while no tax provider is connected.
             - `mixed_tax_codes`: A prepaid commit taxed at purchase is scoped to products with different tax codes, so its invoice has no single code.
             - `tax_provider_unavailable`: The tax provider's catalog of tax codes could not be reached, so the codes could not be listed or read, or a code could not be checked before it was added.
@@ -6953,9 +9198,12 @@ components:
             - `depth_exceeded`: The unit, or a moved subtree, would go below 16 levels.
             - `root_unit_immovable`: An update tried to move the customer's root unit.
             - `root_unit_always_billable`: A create or update tried to make the root unit non-billable.
+            - `root_unit_exists`: A create left out `parent`, which creates the root, but the customer already has an active root unit. A customer created with an `externalId` gets its root automatically.
+            - `root_unit_not_archivable`: The customer's root unit stands for the whole customer, so it can't be archived.
             - `has_active_cap`: The unit can't be archived while it has an active spend cap.
             - `has_active_seat`: The unit can't be archived while it holds an active seat, or the customer is billed per seat, so its units can't be created, changed or archived.
             - `alias_system_managed`: The alias was made by Paid, when a customer's `externalId` changed or from a SalesBricks buyer, so it can't be updated, archived, unarchived or deleted. It has `systemManaged: true`.
+            - `alias_usage_unknown`: Paid couldn't check in time whether usage was ever sent under the alias, so it wasn't deleted. Nothing changed.
             - `price_not_on_order`: `price` isn't on the order.
             - `price_not_seat_based`: `price` isn't a recurring price with `seats`.
             - `customer_unit_not_billable`: The customer unit has `effectiveBillable: false`, so it can't hold a seat.
@@ -7550,6 +9798,10 @@ tags:
     x-displayName: Contacts
   - name: credit-currencies
     x-displayName: Credit currencies
+  - name: customer-aliases
+    x-displayName: Customer aliases
+  - name: customer-units
+    x-displayName: Customer units
   - name: customers
     x-displayName: Customers
   - name: payment-allocations
@@ -7564,3 +9816,5 @@ tags:
     x-displayName: Products
   - name: request-logs
     x-displayName: Request logs
+  - name: segments
+    x-displayName: Segments

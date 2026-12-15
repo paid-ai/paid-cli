@@ -337,9 +337,13 @@ fn command_action_name(
     action = strip_trailing_tokens(&without_external, &["by", "id"]).1;
 
     if action.is_empty() {
+        let own_segment = group.rsplit('-').next().unwrap_or("").to_string();
         let tail: Vec<String> = static_path_tail(openapi_path)
             .into_iter()
             .filter(|token| token != "external")
+            .filter(|token| {
+                api != "v1" || (*token != own_segment && *token != singular_segment(&own_segment))
+            })
             .collect();
         action = if !tail.is_empty() && tail.join("-") != verb {
             std::iter::once(verb.clone()).chain(tail).collect()
@@ -429,6 +433,8 @@ fn singular_resource_name(value: &str) -> String {
 fn singular_segment(value: &str) -> String {
     if value.ends_with("ies") && value.len() > 3 {
         format!("{}y", &value[..value.len() - 3])
+    } else if value == "aliases" {
+        "alias".to_string()
     } else if value.ends_with('s') && value.len() > 1 {
         value[..value.len() - 1].to_string()
     } else {
@@ -439,6 +445,8 @@ fn singular_segment(value: &str) -> String {
 fn plural_segment(value: &str) -> String {
     if value.ends_with('y') && value.len() > 1 {
         format!("{}ies", &value[..value.len() - 1])
+    } else if value.ends_with('s') {
+        format!("{value}es")
     } else {
         format!("{value}s")
     }
@@ -944,6 +952,49 @@ mod tests {
         assert!(
             error.contains("unrecognized CLI operation verb \"frob\""),
             "{error}"
+        );
+    }
+
+    #[test]
+    fn names_a_nested_v1_resource_by_its_verb_alone() {
+        let name = |id: &str, group: &str, method: &str, path: &str| {
+            command_action_name(id, group, method, path, "v1").unwrap()
+        };
+        assert_eq!(
+            name(
+                "createCustomerUnit",
+                "customer-units",
+                "post",
+                "/customers/{customer}/units"
+            ),
+            "create"
+        );
+        assert_eq!(
+            name(
+                "archiveCustomerUnit",
+                "customer-units",
+                "post",
+                "/customers/{customer}/units/{unit}/archive"
+            ),
+            "archive"
+        );
+        assert_eq!(
+            name(
+                "listCustomerAliases",
+                "customer-aliases",
+                "get",
+                "/customers/{customer}/aliases"
+            ),
+            "list"
+        );
+        assert_eq!(
+            name(
+                "unarchiveCustomerAlias",
+                "customer-aliases",
+                "post",
+                "/customers/{customer}/aliases/{alias}/unarchive"
+            ),
+            "unarchive"
         );
     }
 

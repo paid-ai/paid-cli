@@ -12,6 +12,18 @@ paid credit-currencies list  GET /credit-currencies
 paid credit-currencies retrieve  GET /credit-currencies/{creditCurrency}
 paid credit-currencies unarchive  POST /credit-currencies/{creditCurrency}/unarchive
 paid credit-currencies update  PATCH /credit-currencies/{creditCurrency}
+paid customer-aliases archive  POST /customers/{customer}/aliases/{alias}/archive
+paid customer-aliases create  POST /customers/{customer}/aliases
+paid customer-aliases delete  DELETE /customers/{customer}/aliases/{alias}
+paid customer-aliases list  GET /customers/{customer}/aliases
+paid customer-aliases retrieve  GET /customers/{customer}/aliases/{alias}
+paid customer-aliases unarchive  POST /customers/{customer}/aliases/{alias}/unarchive
+paid customer-aliases update  PATCH /customers/{customer}/aliases/{alias}
+paid customer-units archive  POST /customers/{customer}/units/{unit}/archive
+paid customer-units create  POST /customers/{customer}/units
+paid customer-units list  GET /customers/{customer}/units
+paid customer-units retrieve  GET /customers/{customer}/units/{unit}
+paid customer-units update  PATCH /customers/{customer}/units/{unit}
 paid customers archive  POST /customers/{customer}/archive
 paid customers create  POST /customers
 paid customers list  GET /customers
@@ -41,6 +53,11 @@ paid products retrieve  GET /products/{product}
 paid products update  PATCH /products/{product}
 paid request-logs list  GET /request-logs
 paid request-logs retrieve  GET /request-logs/{requestLog}
+paid segments archive  POST /segments/{segment}/archive
+paid segments create  POST /segments
+paid segments list  GET /segments
+paid segments retrieve  GET /segments/{segment}
+paid segments update  PATCH /segments/{segment}
 paid legacy amendment cancel-scheduled  POST /orders/{orderId}/amendments/{amendmentId}/cancel
 paid legacy amendment execute  POST /orders/{orderId}/amendments
 paid legacy amendment options  GET /orders/{orderId}/amendments/options
