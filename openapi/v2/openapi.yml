@@ -18816,8 +18816,9 @@ paths:
         - read:billing
   /customers/{id}/credits/pending-consumption:
     get:
-      description: List credit consumption that was recorded before a matching credit pool existed — for example usage that arrived before an invoice was paid or before a new period's credits were granted. Entries leave this list once they are applied to a pool or settled. Use the value returned as `customer.id`, for example `cus_abc123`. If you have your own customer ID, use `/api/v2/customers/external/{externalId}/credits/pending-consumption`.
+      description: Deprecated. This list is always empty. There is no replacement, and the route will be removed after notice. Use the value returned as `customer.id`, for example `cus_abc123`. If you have your own customer ID, use `/api/v2/customers/external/{externalId}/credits/pending-consumption`.
       summary: List pending credit consumption
+      deprecated: true
       tags:
         - customers
         - credits
@@ -18879,8 +18880,9 @@ paths:
         - read:billing
   /customers/external/{externalId}/credits/pending-consumption:
     get:
-      description: List credit consumption recorded before a matching credit pool existed, for a customer looked up by external ID.
+      description: Deprecated. This list is always empty. There is no replacement, and the route will be removed after notice. Looks up the customer by your own external ID.
       summary: List pending credit consumption by external ID
+      deprecated: true
       tags:
         - customers
         - credits
