@@ -25054,7 +25054,7 @@ exports[`the CLI's commands > paid legacy order create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"billingFrequencyOverride":{"customMonths":7,"k":"v","n":1},"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","currency":"v_currency","customerId":"v_customer-id","endDate":"v_end-date","externalId":"v_external-id","lines":{"k":"v","n":1},"metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","showBankDetails":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
+      "body": "{"billingFrequencyOverride":{"customMonths":7,"k":"v","n":1},"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","currency":"v_currency","customerId":"v_customer-id","endDate":"v_end-date","externalId":"v_external-id","lines":{"k":"v","n":1},"metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","showBankDetails":false,"showVirtualBankAccount":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -25099,37 +25099,38 @@ exports[`the CLI's commands > paid legacy order create > help 1`] = `
 Create a new order
 
 Arguments:
-  body                                     key=value pairs (same as -d)
+  body                                      key=value pairs (same as -d)
 
 Body:
-  --customer-id <value>                    Required.
-  --auto-post-invoices [true|false]        boolean
-  --auto-send-billing-emails [true|false]  boolean
-  --auto-send-payment-emails [true|false]  boolean
-  --billing-anchor <number>                Day of month for billing anchor (1-31). Defaults to start date day if not provided.
-  --billing-contact-ids <value>            list<string> Repeat it for more.
+  --customer-id <value>                     Required.
+  --auto-post-invoices [true|false]         boolean
+  --auto-send-billing-emails [true|false]   boolean
+  --auto-send-payment-emails [true|false]   boolean
+  --billing-anchor <number>                 Day of month for billing anchor (1-31). Defaults to start date day if not provided.
+  --billing-contact-ids <value>             list<string> Repeat it for more.
   --billing-customer-id <value>
-  --billing-frequency-override <json>      object JSON, or set its fields with -d.
-  --creation-state <value>                 One of: draft, active.
+  --billing-frequency-override <json>       object JSON, or set its fields with -d.
+  --creation-state <value>                  One of: draft, active.
   --currency <value>
-  --end-date <value>                       (date-time)
+  --end-date <value>                        (date-time)
   --external-id <value>
-  --lines <json>                           list<object> JSON, or set its fields with -d.
-  --metadata <json>                        object JSON, or set its fields with -d.
+  --lines <json>                            list<object> JSON, or set its fields with -d.
+  --metadata <json>                         object JSON, or set its fields with -d.
   --name <value>
-  --payment-terms <value>                  One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
-  --purchase-order-reference <value>       Purchase order number printed on invoices generated from this order.
-  --show-bank-details [true|false]         Whether the order's invoices include your account's payment instructions. Omitted, the order takes your account's default setting. The customer's own bank transfer details are shown either way.
-  --start-date <value>                     (date-time)
-  --subscription-terms <number>            integer
+  --payment-terms <value>                   One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
+  --purchase-order-reference <value>        Purchase order number printed on invoices generated from this order.
+  --show-bank-details [true|false]          Whether the order's invoices include your account's payment instructions. Omitted, the order takes your account's default setting. The customer's virtual bank account is set separately, by showVirtualBankAccount.
+  --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting.
+  --start-date <value>                      (date-time)
+  --subscription-terms <number>             integer
 
 More ways to send the body:
-  -d, --data <key=value>                   Set any field; nested as a[b]=value, lists as a[]=value. Repeatable.
-  --file <path>                            Read the JSON body from a file
-  --stdin                                  Read the JSON body from stdin
+  -d, --data <key=value>                    Set any field; nested as a[b]=value, lists as a[]=value. Repeatable.
+  --file <path>                             Read the JSON body from a file
+  --stdin                                   Read the JSON body from stdin
 
 Options:
-  -h, --help                               Show help
+  -h, --help                                Show help
 
 Nested fields (set with -d):
   billingFrequencyOverride[customMonths]    integer
@@ -26029,7 +26030,7 @@ exports[`the CLI's commands > paid legacy order update > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","endDate":"v_end-date","externalId":"v_external-id","metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","showBankDetails":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
+      "body": "{"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","endDate":"v_end-date","externalId":"v_external-id","metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","showBankDetails":false,"showVirtualBankAccount":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -26074,35 +26075,36 @@ exports[`the CLI's commands > paid legacy order update > help 1`] = `
 Update order
 
 Arguments:
-  id                                       The id (or --id)
-  body                                     key=value pairs (same as -d)
+  id                                        The id (or --id)
+  body                                      key=value pairs (same as -d)
 
 Options:
-  --id <value>                             path parameter. Required.
-  -h, --help                               Show help
+  --id <value>                              path parameter. Required.
+  -h, --help                                Show help
 
 Body:
-  --auto-post-invoices [true|false]        boolean
-  --auto-send-billing-emails [true|false]  boolean
-  --auto-send-payment-emails [true|false]  boolean
-  --billing-anchor <number>                Day of month for billing anchor (1-31). Defaults to start date day if not provided.
-  --billing-contact-ids <value>            list<string> Repeat it for more.
+  --auto-post-invoices [true|false]         boolean
+  --auto-send-billing-emails [true|false]   boolean
+  --auto-send-payment-emails [true|false]   boolean
+  --billing-anchor <number>                 Day of month for billing anchor (1-31). Defaults to start date day if not provided.
+  --billing-contact-ids <value>             list<string> Repeat it for more.
   --billing-customer-id <value>
-  --creation-state <value>                 One of: draft, active.
-  --end-date <value>                       (date-time)
+  --creation-state <value>                  One of: draft, active.
+  --end-date <value>                        (date-time)
   --external-id <value>
-  --metadata <json>                        object JSON, or set its fields with -d.
+  --metadata <json>                         object JSON, or set its fields with -d.
   --name <value>
-  --payment-terms <value>                  One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
-  --purchase-order-reference <value>       Purchase order number printed on invoices generated from this order.
-  --show-bank-details [true|false]         Whether the order's invoices include your account's payment instructions. Omitted, the setting is unchanged. The customer's own bank transfer details are shown either way.
-  --start-date <value>                     (date-time)
-  --subscription-terms <number>            integer
+  --payment-terms <value>                   One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
+  --purchase-order-reference <value>        Purchase order number printed on invoices generated from this order.
+  --show-bank-details [true|false]          Whether the order's invoices include your account's payment instructions. Omitted, the setting is unchanged. The customer's virtual bank account is set separately, by showVirtualBankAccount.
+  --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged.
+  --start-date <value>                      (date-time)
+  --subscription-terms <number>             integer
 
 More ways to send the body:
-  -d, --data <key=value>                   Set any field; nested as a[b]=value, lists as a[]=value. Repeatable.
-  --file <path>                            Read the JSON body from a file
-  --stdin                                  Read the JSON body from stdin
+  -d, --data <key=value>                    Set any field; nested as a[b]=value, lists as a[]=value. Repeatable.
+  --file <path>                             Read the JSON body from a file
+  --stdin                                   Read the JSON body from stdin
 
 Example:
   $ paid legacy order update

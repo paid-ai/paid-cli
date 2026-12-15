@@ -5409,7 +5409,11 @@ components:
         showBankDetails:
           type:
             - boolean
-          description: Whether the order's invoices include your account's payment instructions. Omitted, the order takes your account's default setting. The customer's own bank transfer details are shown either way.
+          description: Whether the order's invoices include your account's payment instructions. Omitted, the order takes your account's default setting. The customer's virtual bank account is set separately, by showVirtualBankAccount.
+        showVirtualBankAccount:
+          type:
+            - boolean
+          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting.
         lines:
           type:
             - array
@@ -5528,6 +5532,11 @@ components:
           type:
             - boolean
             - 'null'
+        showVirtualBankAccount:
+          type:
+            - boolean
+            - 'null'
+          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Null means the account's default setting applies.
         autoPostInvoices:
           type:
             - boolean
@@ -5579,6 +5588,7 @@ components:
         - metadata
         - showPaymentLink
         - showBankDetails
+        - showVirtualBankAccount
         - autoPostInvoices
         - autoSendBillingEmails
         - autoSendPaymentEmails
@@ -5665,7 +5675,11 @@ components:
         showBankDetails:
           type:
             - boolean
-          description: Whether the order's invoices include your account's payment instructions. Omitted, the setting is unchanged. The customer's own bank transfer details are shown either way.
+          description: Whether the order's invoices include your account's payment instructions. Omitted, the setting is unchanged. The customer's virtual bank account is set separately, by showVirtualBankAccount.
+        showVirtualBankAccount:
+          type:
+            - boolean
+          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged.
         purchaseOrderReference:
           type:
             - string
