@@ -9159,7 +9159,7 @@ components:
             - `tax_provider_unavailable`: The tax provider's catalog of tax codes could not be reached, so the codes could not be listed or read, or a code could not be checked before it was added.
             - `immutable_field`: An update tried to change a field that can't change after creation, such as a rate, a key or a reference.
             - `currency_mismatch`: An amount or reference isn't in the currency the request needs, such as an order's currency.
-            - `limit_exceeded`: The request has more items than the resource allows, such as rates, adjustments, filters or outcomes.
+            - `limit_exceeded`: The request has more items than the resource allows, such as rates, adjustments, filters or outcomes, or would create more objects than the account may have, such as active alerts.
             - `forfeit_confirmation_required`: Ending this would forfeit a remaining balance, and `forfeitRemaining` wasn't `true`.
             - `external_id_scopes_meter`: The product's `externalId` can't change while a meter is scoped to it, because the meter matches on that ID.
             - `percent_of_base_missing`: A percent-of line names prices in `of.lines` that aren't on the order.
