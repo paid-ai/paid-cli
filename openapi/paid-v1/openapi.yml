@@ -6931,6 +6931,7 @@ components:
             - `order_ambiguous`: Several orders share this `externalId`, so it can't name one of them.
             - `order_version_mismatch`: The order changed since the `expectedVersion` sent.
             - `preview_stale`: What you reviewed changed before the request applied it: the order changed after the amendment was previewed, or a rate card draft changed after the revision you sent.
+            - `preview_not_ready`: The plan of a migration that selects many orders is still being worked out, so there is no preview to read yet.
             - `billing_unavailable`: Billing couldn't be reached, or didn't answer in time, to read what was asked for or to preview or apply the change. Nothing changed.
             - `commit_conflict`: The invoiced minimum overlaps another on the order in both time and scope.
             - `duplicate_outcome_key`: Two outcomes, or an outcome and `catchAll`, share a key.
