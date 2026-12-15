@@ -6892,6 +6892,7 @@ components:
             - `rollback_window_expired`: The account tried to move its pinned version back after the rollback window closed.
             - `unknown_beta`: `Paid-Beta` names a beta that does not exist, or is malformed.
             - `beta_not_enabled`: The account is not enrolled in this private beta.
+            - `idempotency_key_required`: The operation requires an Idempotency-Key, and the request did not send one.
             - `beta_header_required`: A beta endpoint or field was used without opting in.
             - `invalid_idempotency_key`: `Idempotency-Key` is empty, longer than 255 characters, or not printable ASCII.
             - `idempotency_key_reused`: The `Idempotency-Key` was already used with a different request.
