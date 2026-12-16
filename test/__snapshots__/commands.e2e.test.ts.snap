@@ -1046,6 +1046,7 @@ For agents:
   describe <command...>    Describe a command's request shape, for agents
 
 Resources:
+  alerts                   list · create · update · archive · retrieve
   amendments               list · create · cancel · preview · retrieve
   api-version              Get API version · update
   betas                    list
@@ -1187,6 +1188,7 @@ For agents:
   describe <command...>    Describe a command's request shape, for agents
 
 Resources:
+  alerts                   list · create · update · archive · retrieve
   amendments               list · create · cancel · preview · retrieve
   api-version              Get API version · update
   betas                    list
@@ -1244,6 +1246,1169 @@ exports[`the CLI's commands > no credential 1`] = `
   "stderr": "Error: Not signed in to Paid. Run 'paid login', or use an API key: 'paid login -i', --api-key, or PAID_API_KEY.
 ",
   "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid alerts archive > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts archive > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts archive > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid alerts archive [options] [alert]
+
+Archive an alert
+
+Arguments:
+  alert                    The alert (or --alert)
+
+Options:
+  --alert <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts archive > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts/missing_1/archive",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts archive > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <alert>
+  paid alerts archive <alert>
+  paid alerts archive --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid alerts archive > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"appliesTo":{"customer":7,"k":"v","n":1},"creditBalance":{"k":"v","n":1},"metadata":{"k":"v","n":1},"name":"v_name","type":"creditBalance"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid alerts create [options] [body...]
+
+Create an alert
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --applies-to <json>      Whose figures the alert watches. More types (such as
+                           a segment) may be added; clients must accept unknown
+                           values. JSON, or set its fields with -d.
+  --credit-balance <json>  The balance to watch. JSON, or set its fields with
+                           -d.
+  --metadata <json>        String key-value pairs of your own, up to 500
+                           characters per value. Always updatable. JSON, or set
+                           its fields with -d.
+  --name <value>           What the alert is for, for people. Not shown to
+                           customers.
+  --type <value>           A customer's balance in one credit currency. One of:
+                           creditBalance.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  appliesTo[customer]                       object
+  appliesTo[customer][customer]             string
+  appliesTo[type]                           string
+  creditBalance[creditCurrency]             string
+  creditBalance[threshold]                  one of: CreditBalanceAlertThresholdAvailable, CreditBalanceAlertThresholdPercentAvailable | object
+  creditBalance[threshold][available]       object
+  creditBalance[threshold][available][value]  string
+  creditBalance[threshold][percentAvailable]  object
+  creditBalance[threshold][percentAvailable][value]  string
+  creditBalance[threshold][type]            string
+
+Example:
+  $ paid alerts create -d appliesTo[customer]=…
+
+paid describe alerts create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts?appliesToType=customer&creditCurrency=v_creditCurrency&cursor=v_cursor&customer=v_customer&includeArchived=true&limit=v_limit&type=creditBalance",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid alerts list [options]
+
+List alerts
+
+Options:
+  --applies-to-type <value>   query parameter. One of: customer, account.
+  --credit-currency <value>   query parameter.
+  --cursor <value>            query parameter.
+  --customer <value>          query parameter.
+  --include-archived <value>  query parameter. One of: true, false.
+  --limit <value>             query parameter.
+  --type <value>              query parameter. One of: creditBalance.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid alerts retrieve [options] [alert]
+
+Retrieve an alert
+
+Arguments:
+  alert            The alert (or --alert)
+
+Options:
+  --alert <value>  path parameter. Required.
+  -h, --help       Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <alert>
+  paid alerts retrieve <alert>
+  paid alerts retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid alerts retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"creditBalance":{"threshold":7,"k":"v","n":1},"metadata":{"k":"v","n":1},"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid alerts update [options] [alert] [body...]
+
+Update an alert
+
+Arguments:
+  alert                    The alert (or --alert)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --alert <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --credit-balance <json>  For a \`creditBalance\` alert: its new threshold. JSON,
+                           or set its fields with -d.
+  --metadata <json>        String key-value pairs of your own, up to 500
+                           characters per value. Always updatable. JSON, or set
+                           its fields with -d.
+  --name <value>           What the alert is for, for people. Not shown to
+                           customers.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  creditBalance[threshold]                  one of: CreditBalanceAlertThresholdAvailable, CreditBalanceAlertThresholdPercentAvailable | object
+  creditBalance[threshold][available]       object
+  creditBalance[threshold][available][value]  string
+  creditBalance[threshold][percentAvailable]  object
+  creditBalance[threshold][percentAvailable][value]  string
+  creditBalance[threshold][type]            string
+
+Example:
+  $ paid alerts update -d creditBalance[threshold]=…
+
+paid describe alerts update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/alerts/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <alert>
+  paid alerts update <alert>
+  paid alerts update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid alerts update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "alerts=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/alerts/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
 }
 `;
 

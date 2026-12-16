@@ -6605,6 +6605,463 @@ paths:
       x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
+  /alerts:
+    post:
+      description: 'Creates a threshold on a figure Paid keeps for one customer, or for every customer. `type: creditBalance`, the only type today, watches a balance in one credit currency: when a change takes it from above the threshold to at or below it, Paid sends a `creditBalance.alertTriggered` webhook event, usually within seconds; when it rises back above, `creditBalance.alertCleared`. An alert fires only on a crossing, never for a balance already below its threshold when the alert is created, and it only notifies: it never stops spending.'
+      summary: Create an alert
+      tags:
+        - alerts
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `alerts=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - alerts=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAlertRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createAlert
+      x-paid-required-scopes:
+        - alerts:write
+      x-paid-stability: public-beta
+      x-paid-beta: alerts=v1
+      x-fern-sdk-group-name: alerts
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+    get:
+      description: Lists alerts, newest first, filtered by type, customer, `appliesToType` or credit currency. Archived alerts are left out unless `includeArchived` is set. To see which balances are below a threshold now, list credit balances with `available[lte]` or `percentAvailable[lte]`.
+      summary: List alerts
+      tags:
+        - alerts
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `alerts=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - alerts=v1
+        - name: appliesToType
+          in: query
+          description: Only alerts whose `appliesTo.type` is this.
+          schema:
+            type:
+              - string
+            enum:
+              - customer
+              - account
+        - name: creditCurrency
+          in: query
+          description: Only `creditBalance` alerts on this credit currency, by `key` or `cc_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: 'Every alert that watches this customer: its customer alerts and the account alerts. A `cus_` ID, your own ID for it or an alias.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: includeArchived
+          in: query
+          description: Pass `true` to include archived objects.
+          schema:
+            type:
+              - string
+            enum:
+              - 'true'
+              - 'false'
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: type
+          in: query
+          description: Only alerts of this type. Expect new values.
+          schema:
+            type:
+              - string
+            enum:
+              - creditBalance
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listAlerts
+      x-paid-required-scopes:
+        - alerts:read
+      x-paid-stability: public-beta
+      x-paid-beta: alerts=v1
+      x-fern-sdk-group-name: alerts
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /alerts/{alert}:
+    get:
+      description: Retrieves an alert by its `alrt_` ID, archived ones included.
+      summary: Retrieve an alert
+      tags:
+        - alerts
+      parameters:
+        - name: alert
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The alert's `alrt_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `alerts=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - alerts=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveAlert
+      x-paid-required-scopes:
+        - alerts:read
+      x-paid-stability: public-beta
+      x-paid-beta: alerts=v1
+      x-fern-sdk-group-name: alerts
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: Changes an alert's name, threshold or metadata. A balance already at or below a new threshold fires nothing until it rises above it and falls again; one the alert has triggered on that is above the new threshold is cleared. `type`, `appliesTo` and `creditCurrency` can't change.
+      summary: Update an alert
+      tags:
+        - alerts
+      parameters:
+        - name: alert
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The alert's `alrt_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `alerts=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - alerts=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAlertRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateAlert
+      x-paid-required-scopes:
+        - alerts:write
+      x-paid-stability: public-beta
+      x-paid-beta: alerts=v1
+      x-fern-sdk-group-name: alerts
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
+  /alerts/{alert}/archive:
+    post:
+      description: Archives an alert. It never fires again, and stays readable, since webhook events name it in `context.alert`.
+      summary: Archive an alert
+      tags:
+        - alerts
+      parameters:
+        - name: alert
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The alert's `alrt_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `alerts=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - alerts=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: archiveAlert
+      x-paid-required-scopes:
+        - alerts:write
+      x-paid-stability: public-beta
+      x-paid-beta: alerts=v1
+      x-fern-sdk-group-name: alerts
+      x-fern-sdk-method-name: archive
+      x-fern-idempotent: true
   /credit-currencies:
     post:
       description: Creates your own unit that credits are granted and spent in, such as Framewise credits. `key` is 1 to 64 lowercase letters, digits, `_` and `-`. It must be unique in the account, archived credit currencies included (`resource_exists`), and can't be an ISO 4217 currency code (`credit_currency_key_reserved`). `key` never changes.
@@ -24086,6 +24543,147 @@ components:
       additionalProperties: false
       title: UpdateSegmentRequest
       description: The fields to change. Fields left out are kept.
+    AlertAppliesToInput:
+      discriminator:
+        propertyName: type
+        mapping:
+          customer: '#/components/schemas/AlertAppliesToInputCustomer'
+          account: '#/components/schemas/AlertAppliesToInputAccount'
+      oneOf:
+        - $ref: '#/components/schemas/AlertAppliesToInputCustomer'
+        - $ref: '#/components/schemas/AlertAppliesToInputAccount'
+      title: AlertAppliesToInput
+      description: Whose figures the alert watches. More types (such as a segment) may be added; clients must accept unknown values.
+    CreditBalanceAlertThreshold:
+      discriminator:
+        propertyName: type
+        mapping:
+          available: '#/components/schemas/CreditBalanceAlertThresholdAvailable'
+          percentAvailable: '#/components/schemas/CreditBalanceAlertThresholdPercentAvailable'
+      oneOf:
+        - $ref: '#/components/schemas/CreditBalanceAlertThresholdAvailable'
+        - $ref: '#/components/schemas/CreditBalanceAlertThresholdPercentAvailable'
+      title: CreditBalanceAlertThreshold
+      description: 'The level a balance falls to for the alert to fire: `available` credits, or `percentAvailable`. More types (such as runway) may be added; clients must accept unknown values.'
+      example:
+        type: available
+        available:
+          value: '1500'
+    CreateAlertRequest:
+      discriminator:
+        propertyName: type
+        mapping:
+          creditBalance: '#/components/schemas/CreateAlertRequestCreditBalance'
+      oneOf:
+        - $ref: '#/components/schemas/CreateAlertRequestCreditBalance'
+      title: CreateAlertRequest
+      description: The alert to create.
+    AlertAppliesTo:
+      discriminator:
+        propertyName: type
+        mapping:
+          customer: '#/components/schemas/AlertAppliesToCustomer'
+          account: '#/components/schemas/AlertAppliesToAccount'
+      oneOf:
+        - $ref: '#/components/schemas/AlertAppliesToCustomer'
+        - $ref: '#/components/schemas/AlertAppliesToAccount'
+      title: AlertAppliesTo
+      description: Whose figures the alert watches. More types (such as a segment) may be added; clients must accept unknown values.
+    AlertCreditBalanceDetails:
+      type:
+        - object
+      properties:
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency's `key`.
+          example: framewise_credits
+        threshold:
+          $ref: '#/components/schemas/CreditBalanceAlertThreshold'
+      required:
+        - creditCurrency
+        - threshold
+      additionalProperties: false
+      title: AlertCreditBalanceDetails
+      description: The balance watched. When a change takes it from above `threshold` to at or below it, Paid sends a `creditBalance.alertTriggered` webhook event; when it rises back above, `creditBalance.alertCleared`.
+    Alert:
+      discriminator:
+        propertyName: type
+        mapping:
+          creditBalance: '#/components/schemas/AlertCreditBalance'
+      oneOf:
+        - $ref: '#/components/schemas/AlertCreditBalance'
+      title: Alert
+      description: 'A threshold on a figure Paid keeps for a customer. Paid sends a webhook event when the figure crosses it, and another when it crosses back. `type` says which figure, and names the sub-object that describes it. An alert only notifies: it never blocks spending. Expect new `type` values, each with a sub-object of the same name.'
+    AlertList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/Alert'
+          description: The alerts on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: AlertList
+      description: A page of a list, newest first.
+    UpdateAlertRequest:
+      type:
+        - object
+      properties:
+        creditBalance:
+          type:
+            - object
+          properties:
+            threshold:
+              $ref: '#/components/schemas/CreditBalanceAlertThreshold'
+          required:
+            - threshold
+          additionalProperties: false
+          description: 'For a `creditBalance` alert: its new threshold.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: What the alert is for, for people. Not shown to customers.
+          example: 30 seconds of runway
+      additionalProperties: false
+      title: UpdateAlertRequest
+      description: 'The fields to change. Fields left out are kept. `type`, `appliesTo` and a balance''s `creditCurrency` can''t change: create another alert.'
     CreateCreditCurrencyRequest:
       type:
         - object
@@ -37141,6 +37739,273 @@ components:
       required:
         - type
       additionalProperties: false
+    AlertAppliesToInputCustomer:
+      type:
+        - object
+      properties:
+        customer:
+          type:
+            - object
+          properties:
+            customer:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: 'The customer: a `cus_` ID, your own ID for it or an alias.'
+              example: cus_8HqL2xT
+          required:
+            - customer
+          additionalProperties: false
+          description: The customer the alert watches.
+        type:
+          type:
+            - string
+          enum:
+            - customer
+          description: One customer.
+      required:
+        - customer
+        - type
+      additionalProperties: false
+    AlertAppliesToInputAccount:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - account
+          description: Every customer, each watched on its own.
+      required:
+        - type
+      additionalProperties: false
+    CreditBalanceAlertThresholdAvailable:
+      type:
+        - object
+      properties:
+        available:
+          type:
+            - object
+          properties:
+            value:
+              type:
+                - string
+              pattern: '[1-9]'
+              description: Credits available at the threshold, above 0.
+              example: '1500'
+          required:
+            - value
+          additionalProperties: false
+          description: Credits available at the threshold.
+        type:
+          type:
+            - string
+          enum:
+            - available
+          description: An absolute credit threshold.
+      required:
+        - available
+        - type
+      additionalProperties: false
+    CreditBalanceAlertThresholdPercentAvailable:
+      type:
+        - object
+      properties:
+        percentAvailable:
+          type:
+            - object
+          properties:
+            value:
+              type:
+                - string
+              pattern: ^(100(\.0{1,15})?|[0-9]{1,2}(\.\d{1,15})?)$
+              description: Percentage of `granted` still available at the threshold, above 0 and at most 100.
+              example: '10'
+          required:
+            - value
+          additionalProperties: false
+          description: Percentage available at the threshold.
+        type:
+          type:
+            - string
+          enum:
+            - percentAvailable
+          description: A percentage threshold.
+      required:
+        - percentAvailable
+        - type
+      additionalProperties: false
+    CreateAlertRequestCreditBalance:
+      type:
+        - object
+      properties:
+        appliesTo:
+          $ref: '#/components/schemas/AlertAppliesToInput'
+        creditBalance:
+          type:
+            - object
+          properties:
+            creditCurrency:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: The credit currency, by `key` or `cc_` ID.
+              example: framewise_credits
+            threshold:
+              $ref: '#/components/schemas/CreditBalanceAlertThreshold'
+          required:
+            - creditCurrency
+            - threshold
+          additionalProperties: false
+          description: The balance to watch.
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: What the alert is for, for people. Not shown to customers.
+          example: 30 seconds of runway
+        type:
+          type:
+            - string
+          enum:
+            - creditBalance
+          description: A customer's balance in one credit currency.
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+      required:
+        - appliesTo
+        - creditBalance
+        - name
+        - type
+      additionalProperties: false
+    AlertAppliesToCustomer:
+      type:
+        - object
+      properties:
+        customer:
+          type:
+            - object
+          properties:
+            customer:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: The customer's `cus_` ID.
+              example: cus_8HqL2xT
+          required:
+            - customer
+          additionalProperties: false
+          description: The customer the alert watches.
+        type:
+          type:
+            - string
+          enum:
+            - customer
+          description: One customer.
+      required:
+        - customer
+        - type
+      additionalProperties: false
+    AlertAppliesToAccount:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - account
+          description: Every customer, each watched on its own.
+      required:
+        - type
+      additionalProperties: false
+    AlertCreditBalance:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The alert's ID.
+          example: alrt_4Rt8Kd
+        object:
+          type:
+            - string
+          enum:
+            - alert
+          description: The type of object. Always `alert`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        appliesTo:
+          $ref: '#/components/schemas/AlertAppliesTo'
+        archivedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the alert was archived, or null. An archived alert never fires.
+        creditBalance:
+          $ref: '#/components/schemas/AlertCreditBalanceDetails'
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        name:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: What the alert is for, for people. Not shown to customers.
+          example: 30 seconds of runway
+        type:
+          type:
+            - string
+          enum:
+            - creditBalance
+          description: A customer's balance in one credit currency.
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+      required:
+        - id
+        - object
+        - createdAt
+        - appliesTo
+        - archivedAt
+        - creditBalance
+        - livemode
+        - metadata
+        - name
+        - type
+        - updatedAt
     EventCostInputInference:
       type:
         - object
@@ -39903,6 +40768,8 @@ x-fern-idempotency-headers:
   - header: Idempotency-Key
     name: idempotencyKey
 tags:
+  - name: alerts
+    x-displayName: Alerts
   - name: amendments
     x-displayName: Amendments
   - name: api-version

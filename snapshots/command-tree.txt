@@ -1,3 +1,8 @@
+paid alerts archive  POST /alerts/{alert}/archive
+paid alerts create  POST /alerts
+paid alerts list  GET /alerts
+paid alerts retrieve  GET /alerts/{alert}
+paid alerts update  PATCH /alerts/{alert}
 paid amendments cancel  POST /orders/{order}/amendments/{amendment}/cancel
 paid amendments create  POST /orders/{order}/amendments
 paid amendments list  GET /orders/{order}/amendments
