@@ -5678,6 +5678,274 @@ paths:
       x-paid-beta: request_logs=v1
       x-fern-sdk-group-name: request-logs
       x-fern-sdk-method-name: retrieve
+  /currencies:
+    get:
+      description: 'Lists every currency Paid supports, by code ascending, each with whether the account has it active and whether it is the default. `active: true` lists only the account''s active currencies.'
+      summary: List currencies
+      tags:
+        - currencies
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `currencies=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - currencies=v1
+        - name: active
+          in: query
+          description: '`true` lists only the account''s active currencies, `false` only the ones it doesn''t have active. Omit it for every currency Paid supports.'
+          schema:
+            type:
+              - string
+            enum:
+              - 'true'
+              - 'false'
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrencyList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCurrencies
+      x-paid-required-scopes:
+        - currencies:read
+      x-paid-stability: public-beta
+      x-paid-beta: currencies=v1
+      x-fern-sdk-group-name: currencies
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /currencies/{currency}:
+    get:
+      description: Returns one currency by its lowercase ISO 4217 code, with whether the account has it active and whether it is the default. A code that isn't a currency Paid supports is `resource_missing`.
+      summary: Retrieve a currency
+      tags:
+        - currencies
+      parameters:
+        - name: currency
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            pattern: ^[a-z]{3}$
+            example: eur
+          description: The currency's lowercase ISO 4217 code. A code that isn't a currency Paid supports is `resource_missing`.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `currencies=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - currencies=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Currency'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveCurrency
+      x-paid-required-scopes:
+        - currencies:read
+      x-paid-stability: public-beta
+      x-paid-beta: currencies=v1
+      x-fern-sdk-group-name: currencies
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: 'Makes a currency active or inactive on the account, or makes it the default. Activating one the account never had adds it. The default currency can''t be made inactive (`resource_in_use`), and only an active currency can become the default (`resource_not_active`); send `active: true` with `default: true` to do both. The old default stays active. A change to a live account is copied to its test account. An update that changes nothing returns the currency as it is.'
+      summary: Update a currency
+      tags:
+        - currencies
+      parameters:
+        - name: currency
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            pattern: ^[a-z]{3}$
+            example: eur
+          description: The currency's lowercase ISO 4217 code. A code that isn't a currency Paid supports is `resource_missing`.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `currencies=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - currencies=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCurrencyRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Currency'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateCurrency
+      x-paid-required-scopes:
+        - currencies:write
+      x-paid-stability: public-beta
+      x-paid-beta: currencies=v1
+      x-fern-sdk-group-name: currencies
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
 components:
   securitySchemes:
     bearerAuth:
@@ -5964,7 +6232,7 @@ components:
             - string
           pattern: ^[a-z]{3}$
           example: eur
-          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports. Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency. Defaults to the account''s default currency.'
+          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports (`currencies.list`). Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency. Defaults to the account''s default currency.'
         email:
           type:
             - string
@@ -6169,7 +6437,7 @@ components:
         currency:
           type:
             - string
-          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports. Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency.'
+          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports (`currencies.list`). Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency.'
           example: usd
         email:
           type:
@@ -6357,7 +6625,7 @@ components:
             - string
           pattern: ^[a-z]{3}$
           example: eur
-          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports. Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency. Can change at any time: the customer''s existing orders and invoices keep their own currency.'
+          description: 'The customer''s preferred currency, as a lowercase ISO 4217 code: any currency Paid supports (`currencies.list`). Used for customer-facing reporting, such as the totals in the customer portal, never to bill: each order names its own currency. Can change at any time: the customer''s existing orders and invoices keep their own currency.'
         defaultPaymentMethod:
           type:
             - string
@@ -8479,7 +8747,7 @@ components:
           type:
             - string
           pattern: ^[a-z]{3}$
-          description: Lowercase ISO 4217 currency code, e.g. `usd`. One of your account's currencies, or one the customer has an unpaid invoice in (finalized or written off, unpaid or partly paid), even if it is no longer on your account's list. The invoices of every customer under the same top-level parent count, as they do for `allocations`.
+          description: Lowercase ISO 4217 currency code, e.g. `usd`. One of your account's active currencies, or one the customer has an unpaid invoice in (finalized or written off, unpaid or partly paid), even if it is inactive or no longer on your account's list. The invoices of every customer under the same top-level parent count, as they do for `allocations`.
           example: usd
         customer:
           type:
@@ -9101,6 +9369,103 @@ components:
         - nextCursor
       title: RequestLogList
       description: A page of a list, newest first.
+    Currency:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - currency
+          description: The type of object. Always `currency`.
+        active:
+          type:
+            - boolean
+          description: 'Whether the account offers the currency for new work: new orders, rate cards and manual invoices must use an active currency. Orders already in an inactive currency keep billing in it.'
+          example: true
+        code:
+          type:
+            - string
+          description: 'The lowercase ISO 4217 code. It is the currency''s key: every `currency` field names it.'
+          example: eur
+        default:
+          type:
+            - boolean
+          description: Whether it is the account's default currency. Exactly one currency is the default, and it is always active.
+          example: false
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        name:
+          type:
+            - string
+          minLength: 1
+          description: The currency's English name.
+          example: Euro
+      required:
+        - object
+        - active
+        - code
+        - default
+        - livemode
+        - name
+      additionalProperties: false
+      title: Currency
+      description: A currency Paid supports, and whether the account has it active.
+    CurrencyList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/Currency'
+          description: The currencies on this page, by code ascending.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: CurrencyList
+      description: A page of currencies, by code ascending.
+    UpdateCurrencyRequest:
+      type:
+        - object
+      properties:
+        active:
+          type:
+            - boolean
+          description: '`true` makes the currency active, adding it to the account if it was never there. `false` makes it inactive: orders already in it keep billing in it, and new work can''t use it. The default currency can''t be made inactive.'
+          example: true
+        default:
+          type:
+            - boolean
+          enum:
+            - true
+          description: '`true` makes the currency the account''s default, in place of the current one. It must be active, or be made active in the same request. To change the default, set it on another currency: `false` isn''t accepted.'
+          example: true
+      additionalProperties: false
+      title: UpdateCurrencyRequest
+      description: The currency's fields to change. Fields left out are kept.
     ApiErrorObject:
       type: object
       description: What went wrong, in the same shape for every /v1 error.
@@ -9148,7 +9513,7 @@ components:
             - `resource_exists`: A resource with this identifier (an `externalId`, `key` or alias) already exists on the account, ignoring letter case; a product's `externalId` is compared exactly. `param` names the field.
             - `customer_mismatch`: A resource the request names belongs to a different customer than the one the request is for. `param` names the field.
             - `internal_error`: Something went wrong on Paid's side.
-            - `currency_not_supported`: The currency in the field named by `param` is not one of the account's currencies, or it is inactive where only active currencies are taken: new orders, rate cards priced in money and manual invoices. Existing orders keep their currency.
+            - `currency_not_supported`: The currency in the field named by `param` is not one of the account's currencies, or it is inactive where only active currencies are taken: new orders, rate cards priced in money, manual invoices, and payments in a currency the customer has no unpaid invoice in. Existing orders keep their currency.
             - `customer_has_active_orders`: The customer cannot be archived while it has an activating, active or paused order. Its `parent` cannot be set, changed or cleared while it has an order that hasn't ended, drafts included (`param` is `parent`): each order keeps billing the payer it was created with.
             - `parent_livemode_mismatch`: `parent` names a customer in the other mode: live for a test key, or test for a live key.
             - `parent_has_parent`: Parents are one level deep: the named parent has a parent of its own, or the customer being given a parent has children.
@@ -9800,6 +10165,8 @@ tags:
     x-displayName: Contacts
   - name: credit-currencies
     x-displayName: Credit currencies
+  - name: currencies
+    x-displayName: Currencies
   - name: customer-aliases
     x-displayName: Customer aliases
   - name: customer-units

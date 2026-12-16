@@ -12,6 +12,9 @@ paid credit-currencies list  GET /credit-currencies
 paid credit-currencies retrieve  GET /credit-currencies/{creditCurrency}
 paid credit-currencies unarchive  POST /credit-currencies/{creditCurrency}/unarchive
 paid credit-currencies update  PATCH /credit-currencies/{creditCurrency}
+paid currencies list  GET /currencies
+paid currencies retrieve  GET /currencies/{currency}
+paid currencies update  PATCH /currencies/{currency}
 paid customer-aliases archive  POST /customers/{customer}/aliases/{alias}/archive
 paid customer-aliases create  POST /customers/{customer}/aliases
 paid customer-aliases delete  DELETE /customers/{customer}/aliases/{alias}
