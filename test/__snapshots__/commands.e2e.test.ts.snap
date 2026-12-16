@@ -8387,28 +8387,31 @@ More ways to send the body:
   --stdin                      Read the JSON body from stdin
 
 Nested fields (set with -d):
-  intents[][chargeStub]            string
-  intents[][creditGrant]           string
-  intents[][currency]              string
-  intents[][extendLineIds]         list<string (uuid)>
-  intents[][extendLineIds[]]       string (uuid)
-  intents[][lineName]              string
-  intents[][newEndDate]            string (date-time)
-  intents[][newPricing]            object
-  intents[][newQuantity]           integer
-  intents[][newUnitPriceMinor]     integer
-  intents[][orderLineAttributeId]  string (uuid)
-  intents[][orderLineId]           string (uuid)
-  intents[][planProductId]         string (uuid)
-  intents[][priceSource]           string
-  intents[][pricing]               object
-  intents[][productAttributeId]    string (uuid)
-  intents[][productId]             string (uuid)
-  intents[][quantity]              integer
-  intents[][treatment]             string
-  intents[][type]                  string
-  intents[][unitPriceDecimal]      string
-  intents[][unitPriceMinor]        integer
+  intents[][chargeStub]             string
+  intents[][creditGrant]            string
+  intents[][currency]               string
+  intents[][extendLineIds]          list<string (uuid)>
+  intents[][extendLineIds[]]        string (uuid)
+  intents[][lineName]               string
+  intents[][newEndDate]             string (date-time)
+  intents[][newPricing]             object
+  intents[][newQuantity]            integer
+  intents[][newUnitPriceMinor]      integer
+  intents[][orderLineAttributeId]   string (uuid)
+  intents[][orderLineId]            string (uuid)
+  intents[][planProductId]          string (uuid)
+  intents[][priceSource]            string
+  intents[][pricing]                object
+  intents[][productAttributeId]     string (uuid)
+  intents[][productId]              string (uuid)
+  intents[][quantity]               integer
+  intents[][rateCard]               object
+  intents[][rateCard][rateCardKey]  string
+  intents[][rateCard][version]      integer
+  intents[][treatment]              string
+  intents[][type]                   string
+  intents[][unitPriceDecimal]       string
+  … 1 more: paid describe legacy amendment execute
 
 Example:
   $ paid legacy amendment execute --intents '{…}' --order-version … -d intents[][chargeStub]=…
@@ -8751,28 +8754,31 @@ More ways to send the body:
   --stdin                      Read the JSON body from stdin
 
 Nested fields (set with -d):
-  intents[][chargeStub]            string
-  intents[][creditGrant]           string
-  intents[][currency]              string
-  intents[][extendLineIds]         list<string (uuid)>
-  intents[][extendLineIds[]]       string (uuid)
-  intents[][lineName]              string
-  intents[][newEndDate]            string (date-time)
-  intents[][newPricing]            object
-  intents[][newQuantity]           integer
-  intents[][newUnitPriceMinor]     integer
-  intents[][orderLineAttributeId]  string (uuid)
-  intents[][orderLineId]           string (uuid)
-  intents[][planProductId]         string (uuid)
-  intents[][priceSource]           string
-  intents[][pricing]               object
-  intents[][productAttributeId]    string (uuid)
-  intents[][productId]             string (uuid)
-  intents[][quantity]              integer
-  intents[][treatment]             string
-  intents[][type]                  string
-  intents[][unitPriceDecimal]      string
-  intents[][unitPriceMinor]        integer
+  intents[][chargeStub]             string
+  intents[][creditGrant]            string
+  intents[][currency]               string
+  intents[][extendLineIds]          list<string (uuid)>
+  intents[][extendLineIds[]]        string (uuid)
+  intents[][lineName]               string
+  intents[][newEndDate]             string (date-time)
+  intents[][newPricing]             object
+  intents[][newQuantity]            integer
+  intents[][newUnitPriceMinor]      integer
+  intents[][orderLineAttributeId]   string (uuid)
+  intents[][orderLineId]            string (uuid)
+  intents[][planProductId]          string (uuid)
+  intents[][priceSource]            string
+  intents[][pricing]                object
+  intents[][productAttributeId]     string (uuid)
+  intents[][productId]              string (uuid)
+  intents[][quantity]               integer
+  intents[][rateCard]               object
+  intents[][rateCard][rateCardKey]  string
+  intents[][rateCard][version]      integer
+  intents[][treatment]              string
+  intents[][type]                   string
+  intents[][unitPriceDecimal]       string
+  … 1 more: paid describe legacy amendment preview
 
 Example:
   $ paid legacy amendment preview --intents '{…}' --order-version … -d intents[][chargeStub]=…

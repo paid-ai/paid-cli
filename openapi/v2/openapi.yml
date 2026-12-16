@@ -14925,6 +14925,24 @@ components:
           enum:
             - full
           description: How much of the credit benefit to grant for the current period. Only full is accepted today.
+        rateCard:
+          type:
+            - object
+          properties:
+            rateCardKey:
+              type:
+                - string
+              minLength: 1
+              description: Key of the rate card to add to the order.
+            version:
+              type:
+                - integer
+              exclusiveMinimum: 0
+              description: Rate card version to pin. It must be effective on the amendment date.
+          required:
+            - rateCardKey
+            - version
+          description: Adds a rate-card line pinned to this card and version. Required when `pricing.pricingModel` is `RateCard`, and only valid with RateCard usage pricing billed in arrears. The card must price the order's currency, and the order must have the line's product. Needs the rate cards beta.
         treatment:
           type:
             - string
@@ -14941,7 +14959,7 @@ components:
         - pricing
         - quantity
       title: AddAttributeIntent
-      description: Advanced add with caller-authored pricing. Prefer `addFromCatalog` unless you need a raw pricing payload.
+      description: Advanced add with caller-authored pricing, or a rate-card line when `rateCard` is set. Prefer `addFromCatalog` unless you need a raw pricing payload.
     UpdateLineTermIntent:
       type:
         - object
