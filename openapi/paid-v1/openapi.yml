@@ -11255,6 +11255,8 @@ components:
             - `payment_requires_action`: The charge needs the buyer to complete a 3-D Secure step, which can't happen off-session.
             - `payment_in_progress`: A charge for this invoice is already processing.
             - `auto_top_up_conflict`: The customer already has an enabled auto top-up for this credit currency.
+            - `credit_grant_change_unconfirmed`: Billing didn't answer in time or the connection failed after the request may have been sent, so the credit grant may still have been created or voided. A retry with the same Idempotency-Key returns this answer again.
+            - `credit_grant_read_back_failed`: The credit grant was created or voided, but it couldn't be read back to return it: the read failed, or a new grant's balance wasn't recorded, so the credit grant endpoints can't show it. A retry with the same Idempotency-Key returns this answer again.
             - `invalid_request`: The request was rejected.
             - `not_found`: The requested resource does not exist.
             - `conflict`: The request conflicts with the resource's current state.
