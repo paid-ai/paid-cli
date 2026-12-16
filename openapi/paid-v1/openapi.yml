@@ -2310,6 +2310,158 @@ paths:
       x-fern-sdk-group-name: contacts
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
+  /invoices/lineage:
+    get:
+      description: 'Lists invoice lines across issued and draft invoices, oldest first, each the invoice line `GET /v1/invoices/{invoice}/lines` returns with its `invoice`, `customer` and `order`. Each line says what it is made of: `calculation` how it was priced, `usageLine` the usage it bills, and `adjusts` when it is late or voided usage for an earlier, already invoiced period. Filter by `invoice`, `customer` or `order` (one is required), and by the days a line pays for: `startsAt` and `endsAt`, midnights in the account''s billing timezone (else 400 `misaligned_range`), select lines whose `servicePeriod.startsAt` is in the window, and are required unless `invoice` is set. A 403 `beta_not_enabled` means the account''s usage line identities or service days are still being backfilled.'
+      summary: List invoice lineages
+      tags:
+        - invoices
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `invoice_lineage=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - invoice_lineage=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: 'Only lines on this customer''s invoices. One of `invoice`, `customer` or `order` is required: its `cus_` ID, your `externalId`, or one of its aliases.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_W4bT3c
+        - name: endsAt
+          in: query
+          description: 'End of the window, exclusive: a midnight in the account''s billing timezone, after `startsAt`.'
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: invoice
+          in: query
+          description: Only this `inv_` invoice's lines. One of `invoice`, `customer` or `order` is required.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: order
+          in: query
+          description: Only lines this `ord_` order produced. With `customer`, the order must be the customer's.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: startsAt
+          in: query
+          description: 'Start of the window, inclusive: a midnight in the account''s billing timezone. A line is in the window when its `servicePeriod.startsAt` is in [`startsAt`, `endsAt`); a line whose days aren''t recorded is in no window. Required, with `endsAt`, unless `invoice` is set.'
+          schema:
+            type:
+              - string
+            format: date-time
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceLineageList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '402':
+          description: '402'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '502':
+          description: '502'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listInvoiceLineages
+      x-paid-required-scopes:
+        - invoices:read
+      x-paid-stability: public-beta
+      x-paid-beta: invoice_lineage=v1
+      x-fern-sdk-group-name: invoices
+      x-fern-sdk-method-name: listLineages
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
   /products:
     post:
       description: 'Creates a product: the catalog entry that prices, rate cards, orders and events point at. A product has no pricing of its own; price it with prices or rate cards. `active` defaults to `true`. `externalId` is optional, and must be unique across your products, archived ones included, compared exactly, case included: a taken one is `resource_exists`.'
@@ -9105,6 +9257,1346 @@ components:
       additionalProperties: false
       title: UpdateContactRequest
       description: The fields to change. Fields left out are kept.
+    InvoiceMoneyPeriod:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: When the usage period ends, exclusive.
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: When the usage period starts.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: InvoiceMoneyPeriod
+      description: The source usage period.
+    InvoicePeriodTotalAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - integer
+          description: Signed integer amount in the currency's minor units.
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoicePeriodTotalAmount
+      description: The billed amount before discounts for the source period, whether whole or partial.
+    InvoicePeriodTotalQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoicePeriodTotalQuantity
+      description: The full billed quantity after recorded minimum and included units.
+      example:
+        value: '1'
+        unit: month
+    InvoicePeriodUnitAmount:
+      type:
+        - object
+        - 'null'
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoicePeriodUnitAmount
+      description: The recorded minor-unit rate per per quantity; null when the total has no single unit price.
+    InvoicePeriodTotalPriceQuantity:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoicePeriodTotalPriceQuantity
+      description: The recorded quantity priced by unitAmount; null when unitAmount is null.
+      example:
+        value: '1'
+        unit: month
+    InvoiceTierPriceQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceTierPriceQuantity
+      description: The quantity each tier’s unitAmount prices.
+      example:
+        value: '1'
+        unit: month
+    InvoiceTierUpperBound:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceTierUpperBound
+      description: The tier’s upper bound; null for its open tier.
+      example:
+        value: '1'
+        unit: month
+    InvoiceTierQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceTierQuantity
+      description: The units billed in this tier.
+      example:
+        value: '1'
+        unit: month
+    InvoiceTierUnitAmount:
+      type:
+        - object
+        - 'null'
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceTierUnitAmount
+      description: The selected minor-unit price per tier per quantity; null when the flat price was selected.
+    InvoiceTierFlatAmount:
+      type:
+        - object
+        - 'null'
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceTierFlatAmount
+      description: The selected flat tier price in minor units; null when the unit price was selected.
+    InvoiceTierAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceTierAmount
+      description: The recorded charge for this reached tier, in minor units.
+    InvoiceLineTier:
+      type:
+        - object
+      properties:
+        amount:
+          $ref: '#/components/schemas/InvoiceTierAmount'
+        flatAmount:
+          $ref: '#/components/schemas/InvoiceTierFlatAmount'
+        instances:
+          type:
+            - integer
+            - 'null'
+          minimum: 0
+          description: How many events or workflow instances reached this tier; null for period tiers.
+        quantity:
+          $ref: '#/components/schemas/InvoiceTierQuantity'
+        unitAmount:
+          $ref: '#/components/schemas/InvoiceTierUnitAmount'
+        upTo:
+          $ref: '#/components/schemas/InvoiceTierUpperBound'
+      required:
+        - amount
+        - flatAmount
+        - instances
+        - quantity
+        - unitAmount
+        - upTo
+      additionalProperties: false
+      title: InvoiceLineTier
+      description: One reached tier of the price.
+    InvoiceLineMinimumNotApplied:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceLineMinimumNotApplied
+      description: The minimum term recorded as not applied.
+      example:
+        value: '1'
+        unit: month
+    InvoiceLineIncludedNotApplied:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceLineIncludedNotApplied
+      description: The included-unit term recorded as not applied.
+      example:
+        value: '1'
+        unit: month
+    InvoiceLineTermsNotApplied:
+      type:
+        - object
+        - 'null'
+      properties:
+        included:
+          $ref: '#/components/schemas/InvoiceLineIncludedNotApplied'
+        minimum:
+          $ref: '#/components/schemas/InvoiceLineMinimumNotApplied'
+      required:
+        - included
+        - minimum
+      additionalProperties: false
+      title: InvoiceLineTermsNotApplied
+      description: Recorded minimum or included terms not applied by historical billing.
+    InvoiceLineTiered:
+      type:
+        - object
+        - 'null'
+      properties:
+        cause:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: 'Billing outcomes: minimumNotApplied, includedNotApplied, currentPricingEstimate, rowsDoNotAddUp, quantityMismatch, amountMismatch or prorationRoundedDown. Expect new values.'
+        mode:
+          type:
+            - string
+          enum:
+            - graduated
+            - volume
+          description: How the price applies its tiers. Expect new values.
+        notApplied:
+          $ref: '#/components/schemas/InvoiceLineTermsNotApplied'
+        per:
+          $ref: '#/components/schemas/InvoiceTierPriceQuantity'
+        tiers:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/InvoiceLineTier'
+          description: Reached tiers, lowest first.
+      required:
+        - cause
+        - mode
+        - notApplied
+        - per
+        - tiers
+      additionalProperties: false
+      title: InvoiceLineTiered
+      description: The stored tier explanation; the authoritative billed amount is unchanged by mismatches.
+    InvoiceLineIncluded:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceLineIncluded
+      description: The allowance billing actually applied to its post-minimum basis.
+      example:
+        value: '1'
+        unit: month
+    InvoiceLineMinimum:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceLineMinimum
+      description: The minimum quantity billing recorded before applying included units; minimumCharge, when present, is the monetary minimum.
+      example:
+        value: '1'
+        unit: month
+    InvoiceModifierQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceModifierQuantity
+      description: Units to which these modifiers applied.
+      example:
+        value: '1'
+        unit: month
+    InvoiceModifierBaseAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceModifierBaseAmount
+      description: The matching readings’ unmodified charge at the recorded rate, before proration and discounts, in exact minor units.
+    InvoiceModifierAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceModifierAmount
+      description: The signed charge added or removed by these modifiers; a discount band's amount, in whole minor units, is part of the line's discounts.
+    InvoiceLineModifier:
+      type:
+        - object
+      properties:
+        amount:
+          $ref: '#/components/schemas/InvoiceModifierAmount'
+        baseAmount:
+          $ref: '#/components/schemas/InvoiceModifierBaseAmount'
+        modifiers:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: The modifier keys applied together; for a negotiated discount band, its entry's key.
+        multiply:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Their combined multiplier; for a discount band, 1 − percentOff / 100.
+          example: '1000'
+        quantity:
+          $ref: '#/components/schemas/InvoiceModifierQuantity'
+      required:
+        - amount
+        - baseAmount
+        - modifiers
+        - multiply
+        - quantity
+      additionalProperties: false
+      title: InvoiceLineModifier
+      description: One combination of recorded modifiers, or one negotiated discount band billing applied to a rate-card charge.
+    InvoiceProrationAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - integer
+          description: Signed integer amount in the currency's minor units.
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceProrationAmount
+      description: The signed whole-period amount less the billed amount.
+    InvoiceProrationFullAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,64})?$
+          description: An exact calculated amount in minor units, up to 64 fractional places.
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceProrationFullAmount
+      description: The exact full amount before the days / periodDays fraction, in minor units. Absent when unknown.
+    InvoiceLineProration:
+      type:
+        - object
+        - 'null'
+      properties:
+        amount:
+          $ref: '#/components/schemas/InvoiceProrationAmount'
+        days:
+          type:
+            - integer
+          minimum: 0
+          description: Days billed.
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: The billed portion's exclusive end.
+        periodDays:
+          type:
+            - integer
+          minimum: 0
+          description: Days in the full period.
+        rounding:
+          type:
+            - string
+          enum:
+            - halfUp
+            - down
+          description: The rounding billing applied. Expect new values.
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: The billed portion's start.
+        fullAmount:
+          $ref: '#/components/schemas/InvoiceProrationFullAmount'
+      required:
+        - amount
+        - days
+        - endsAt
+        - periodDays
+        - rounding
+        - startsAt
+      additionalProperties: false
+      title: InvoiceLineProration
+      description: How a partial period scaled the charge.
+    InvoiceCalculationAppliedToAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: An exact decimal string that may be negative, up to 15 fractional places.
+          example: '-12.5'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceCalculationAppliedToAmount
+      description: 'The amount the fee applied to, in exact minor units: for a percent-of-total fee, the invoice lines its percentage applied to; for a cost-plus fee, the tracked cost it marked up.'
+    InvoiceCalculationAppliedTo:
+      type:
+        - object
+      properties:
+        amount:
+          $ref: '#/components/schemas/InvoiceCalculationAppliedToAmount'
+        multiply:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,30})?$
+          description: 'The multiple of that amount the fee billed, as an exact non-negative decimal string of up to 30 fractional places: a percentage / 100, or the cost-plus multiplier.'
+      required:
+        - amount
+        - multiply
+      additionalProperties: false
+      title: InvoiceCalculationAppliedTo
+      description: What a percent-of-total or cost-plus fee was a multiple of. amount is amount.amount × multiply, rounded half away from zero; quantity is 1 and unitAmount null. Absent for other fees.
+    InvoiceCalculationRawQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: InvoiceCalculationRawQuantity
+      description: The quantity before minimum quantities and included units. Absent when unknown.
+      example:
+        value: '1'
+        unit: month
+    InvoiceMinimumChargeTopUp:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,64})?$
+          description: An exact calculated amount in minor units, up to 64 fractional places.
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceMinimumChargeTopUp
+      description: The amount added to reach the monetary minimum, in exact minor units. Zero when the floor did not bind; absent when unknown.
+    InvoiceMinimumCharge:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,64})?$
+          description: An exact calculated amount in minor units, up to 64 fractional places.
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceMinimumCharge
+      description: The price’s monetary minimum as an exact non-negative decimal string in minor units, whether or not it applied. Billing prorates it for partial periods; a partial-period calculation requires complete recorded proration evidence. Omitted when the price has no monetary minimum or the historical minimum is unknown. The separate minimum field is a minimum quantity, not money.
+    InvoicePeriodTotal:
+      type:
+        - object
+      properties:
+        amount:
+          $ref: '#/components/schemas/InvoicePeriodTotalAmount'
+        cause:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: All recorded billing outcomes for this period total, including currentPricingEstimate; tiered.cause repeats outcomes relevant to its tiers. Expect new values.
+        included:
+          $ref: '#/components/schemas/InvoiceLineIncluded'
+        minimum:
+          $ref: '#/components/schemas/InvoiceLineMinimum'
+        modifiers:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/InvoiceLineModifier'
+          description: Recorded modifier combinations and rate card discount bands; empty when none applied or none was recorded.
+        per:
+          $ref: '#/components/schemas/InvoicePeriodTotalPriceQuantity'
+        period:
+          $ref: '#/components/schemas/InvoiceMoneyPeriod'
+        proration:
+          $ref: '#/components/schemas/InvoiceLineProration'
+        quantity:
+          $ref: '#/components/schemas/InvoicePeriodTotalQuantity'
+        tiered:
+          $ref: '#/components/schemas/InvoiceLineTiered'
+        unitAmount:
+          $ref: '#/components/schemas/InvoicePeriodUnitAmount'
+        appliedTo:
+          $ref: '#/components/schemas/InvoiceCalculationAppliedTo'
+        minimumApplied:
+          type:
+            - boolean
+          description: Whether the minimum quantity raised the billed quantity. minimumCharge describes money. Absent when unknown.
+        minimumCharge:
+          $ref: '#/components/schemas/InvoiceMinimumCharge'
+        minimumChargeTopUp:
+          $ref: '#/components/schemas/InvoiceMinimumChargeTopUp'
+        rawQuantity:
+          $ref: '#/components/schemas/InvoiceCalculationRawQuantity'
+      required:
+        - amount
+        - cause
+        - included
+        - minimum
+        - modifiers
+        - per
+        - period
+        - proration
+        - quantity
+        - tiered
+        - unitAmount
+      additionalProperties: false
+      title: InvoicePeriodTotal
+      description: One recorded source-period calculation, from a stored rating or historical line evidence.
+    InvoiceThisLineAmount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - integer
+          description: Signed integer amount in the currency's minor units.
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+      required:
+        - amount
+        - currency
+      additionalProperties: false
+      title: InvoiceThisLineAmount
+      description: 'Invoiced on this line: its signed before-discount allocation from the period total.'
+    InvoiceLineCalculation:
+      type:
+        - object
+        - 'null'
+      properties:
+        periodTotal:
+          $ref: '#/components/schemas/InvoicePeriodTotal'
+        thisLine:
+          $ref: '#/components/schemas/InvoiceThisLineAmount'
+      required:
+        - periodTotal
+        - thisLine
+      additionalProperties: false
+      title: InvoiceLineCalculation
+      description: The recorded calculation and allocation, including historical line evidence; null when unavailable. Returned once the seller org’s usage line identity backfill is complete, on invoice reads (`invoices=v1`) and always on invoice lineage (`invoice_lineage=v1`, which refuses until then); omitted before that. No inline explanation fields are returned.
+    InvoicePeriod:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: When the span ends, exclusive.
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: When the span starts.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: InvoicePeriod
+      description: A span of time; `endsAt` is exclusive.
+    InvoiceLineServicePeriod:
+      type:
+        - object
+        - 'null'
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: The midnight after the last day, in the account's billing timezone, exclusive.
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: The first day's midnight, in the account's billing timezone.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: InvoiceLineServicePeriod
+      description: 'The days the line pays for, or refunds when it is negative, in the account''s billing timezone. `period` is the billing cycle the line was billed in; `servicePeriod` is the days it pays for. They differ on lines billed in advance and on proration lines. A manual line''s are its invoice''s days. `null` until billing has recorded them. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
+    InvoiceLineAmounts:
+      type:
+        - object
+      properties:
+        beforeDiscounts:
+          type:
+            - integer
+          description: Before discounts. On a rate card line with a contracted price above list, this includes what that price adds, shown on its `aboveList` discount row.
+          example: 0
+        credited:
+          type:
+            - integer
+          description: Credit notes applied to this line.
+          example: 0
+        discounts:
+          type:
+            - integer
+          description: Discounts on this line.
+          example: 0
+        subtotal:
+          type:
+            - integer
+          description: '`beforeDiscounts` − `discounts`.'
+          example: 0
+        tax:
+          type:
+            - integer
+          description: Tax on this line.
+          example: 0
+        total:
+          type:
+            - integer
+          description: '`subtotal` + `tax`.'
+          example: 0
+      required:
+        - beforeDiscounts
+        - credited
+        - discounts
+        - subtotal
+        - tax
+        - total
+      additionalProperties: false
+      title: InvoiceLineAmounts
+      description: 'Minor units. Negative for proration credits and commit drawdowns. On a rate card line Paid computes exactly and rounds half away from zero to whole minor units. `beforeDiscounts` is the line''s exact list amount rounded once, except under a contracted price above list, where it is the exact contracted amount rounded once and the `aboveList` row is that less the rounded list. Each percentage step, in stacking order, rounds the exact running amount once, and its discount row is the difference between consecutive rounded amounts, so `beforeDiscounts` minus the rows other than `aboveList` is `subtotal` exactly, and a row can differ by one minor unit from its own percentage: a list of exactly 25,000.5 with 15% then 5% off rounds to 25,001, 21,250 and 20,188, so its rows are 3,751 and 1,062, where each percentage alone would round to 3,750 and 1,063. Amount discounts come off after, rounded once per entry and order line per invoice and shared across lines as their rows say. `tax` is the tax provider''s tax on the final `subtotal`. The invoice''s total is the sum of its lines'' `subtotal` plus tax, with nothing else rounded. A credit-priced reading takes its percentages on its exact amount, with no rounding to whole minor units, and its spend is rounded once, half away from zero to 15 decimal places.'
+    InvoiceLineDiscount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - integer
+          description: Its share of the line's `amounts.discounts`.
+          example: 0
+        label:
+          type:
+            - string
+            - 'null'
+          description: What the buyer sees.
+          example: Negotiated discount
+      required:
+        - amount
+        - label
+      additionalProperties: false
+      title: InvoiceLineDiscount
+      description: A discount on one line.
+    InvoiceRateCardDiscount:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+$
+          description: 'This row''s discount in whole minor units, as a string. A percentage step''s discount is the line''s running amount rounded before the step minus the same amount rounded after it, so it can differ by one minor unit from the percentage applied on its own. A banded step''s discount is shared among its band rows by largest remainder: each takes its exact share rounded down and the minor units left go one each to the largest remainders; if the rounded-down rows come to more than the step''s discount, the row with the most gives one back at a time, ties to the larger exact share; any other tie goes to the entry first by `key` in byte order, then by `startsAt`, then to the lower band. An amount discount''s row is the line''s share of the entry''s rounded amount: largest remainder over the entry''s lines in proportion to the room each has left in the billing period, never above it, equal remainders to the line that comes first on the invoice: the earlier rate card version, then the rate''s `key` in byte order, then the earlier stretch, then the line with fewer rate card modifiers, then by the modifiers'' keys.'
+          example: '16000'
+        entry:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The negotiated pricing entry''s `key` on the order. With `entryStartsAt` it names one entry: a renegotiated term keeps its key and starts again.'
+          example: request_volume
+        entryStartsAt:
+          type:
+            - string
+          format: date-time
+          description: The negotiated pricing entry's `startsAt`, which with `entry` names the entry that gave this discount.
+          example: '2027-01-01T00:00:00.000Z'
+        label:
+          type:
+            - string
+            - 'null'
+          description: The term's `displayName` when the line was billed, as the buyer sees it. `null` when the term had none, and on lines billed before invoices recorded it.
+          example: Contract discount
+        aboveList:
+          type:
+            - boolean
+          enum:
+            - true
+          description: 'Present on a contracted price above the rate''s list price, which bills as written: `amount` is what it adds to the line, positive, and it is part of `amounts.beforeDiscounts`, not of `amounts.discounts`. So quantity × `unitAmount` ÷ `per`, rounded once, plus this row, less the other rows, is the line''s `amounts.subtotal`.'
+          example: true
+        band:
+          type:
+            - integer
+          minimum: 0
+          description: The recorded band for a rate card discount. Omitted on an amount discount's share.
+          example: 2
+        percentOff:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: 'The percentage this band took off the amount the steps before it left, which is the list amount only for the first step: 20% after a 10% discount takes 18 of 100. A percentage entry''s own percentage is shown exactly. For a contracted price it is 100 × (1 − contracted unit price ÷ list unit price), rounded to 15 decimal places for display: the billed amount comes from the entry''s contracted unit price, not from this figure. Omitted on an amount discount''s share and on a contracted price above list.'
+          example: '8'
+        quantity:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: The exact quantity this band discounted. Omitted on an amount discount's share.
+          example: '250000'
+        type:
+          type:
+            - string
+          enum:
+            - contractedPrice
+            - percentage
+            - bandedPercentage
+            - amount
+          description: 'The kind of negotiated term that gave this discount: a contracted price, a percentage, a banded percentage or an amount off. Omitted on lines billed before invoices recorded it. Expect new values.'
+          example: percentage
+      required:
+        - amount
+        - entry
+        - entryStartsAt
+        - label
+      additionalProperties: false
+      title: InvoiceRateCardDiscount
+      description: 'A rate card discount recorded for one band, or the line''s share of an amount discount: `entry` and `amount` only.'
+    InvoiceLineAdjustsPeriod:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: The midnight after the last day, in the account's billing timezone, exclusive.
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: The first day's midnight, in the account's billing timezone.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: InvoiceLineAdjustsPeriod
+      description: The earlier period the usage belongs to, which is not the period this invoice bills.
+    InvoiceLineAdjusts:
+      type:
+        - object
+        - 'null'
+      properties:
+        period:
+          $ref: '#/components/schemas/InvoiceLineAdjustsPeriod'
+        type:
+          type:
+            - string
+          enum:
+            - lateUsage
+            - voidedUsage
+          description: '`lateUsage` when the line bills usage that arrived after its period was invoiced, `voidedUsage` when it takes back usage voided after its period was invoiced. More values may be added.'
+      required:
+        - period
+        - type
+      additionalProperties: false
+      title: InvoiceLineAdjusts
+      description: 'Set when the line corrects an earlier, already invoiced period: why, and the period it corrects. Null on every other line. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
+    InvoiceRateCardTargetCondition:
+      discriminator:
+        propertyName: op
+        mapping:
+          eq: '#/components/schemas/InvoiceRateCardTargetConditionEq'
+          prefix: '#/components/schemas/InvoiceRateCardTargetConditionPrefix'
+          in: '#/components/schemas/InvoiceRateCardTargetConditionIn'
+      oneOf:
+        - $ref: '#/components/schemas/InvoiceRateCardTargetConditionEq'
+        - $ref: '#/components/schemas/InvoiceRateCardTargetConditionPrefix'
+        - $ref: '#/components/schemas/InvoiceRateCardTargetConditionIn'
+      title: InvoiceRateCardTargetCondition
+      description: A condition on one dimension of the meter.
+    InvoiceRateCardTarget:
+      type:
+        - object
+      properties:
+        measure:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The key of the measure, as recorded when the line was billed.
+          example: requests
+        meter:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The key of the meter, as recorded when the line was billed.
+          example: requests
+        match:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/InvoiceRateCardTargetCondition'
+          description: Conditions on the meter’s dimensions.
+      required:
+        - measure
+        - meter
+      additionalProperties: false
+      title: InvoiceRateCardTarget
+      description: The rate’s target as recorded when this line was billed.
+    InvoiceLineageLine:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The line's ID.
+          example: invl_2Hc9Ms
+        object:
+          type:
+            - string
+          enum:
+            - invoiceLine
+          description: The type of object. Always `invoiceLine`.
+        amounts:
+          $ref: '#/components/schemas/InvoiceLineAmounts'
+        commit:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `cmt_` commit, when the line came from one.
+          example: null
+        currency:
+          type:
+            - string
+          description: 'The currency of the line''s invoice, which its amounts are in. Lines of one customer or order can be in different currencies: never add amounts across them.'
+          example: usd
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `cus_` customer the invoice bills.
+          example: cus_8HqL2xT
+        description:
+          type:
+            - string
+          description: What the buyer sees.
+          example: Contract review pages (2027 MSA)
+        discounts:
+          type:
+            - array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/InvoiceLineDiscount'
+              - $ref: '#/components/schemas/InvoiceRateCardDiscount'
+          description: Each discount applied to the line. A rate card line names each term and band that gave one.
+        invoice:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `inv_` invoice the line is on, in any status.
+          example: inv_7Rk2Pd
+        order:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `ord_` order that produced the line; null on a manual line.
+          example: ord_5Kp2Wz
+        orderLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `ordl_` order line that produced it.
+          example: ordl_3Hq8Ta
+        per:
+          type:
+            - string
+            - 'null'
+          pattern: '[1-9]'
+          description: How many units unitAmount prices, as a positive decimal string, including fractional rate-card blocks. Null when unitAmount is.
+          example: null
+        period:
+          $ref: '#/components/schemas/InvoicePeriod'
+        price:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `prc_` price, when the line came from one.
+          example: null
+        product:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The `prod_` product its order line sells: on a rate card line, the rate card''s product. `null` on a line with no order line, such as a manual line.'
+          example: prod_8Vb3Nq
+        quantity:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Units billed, as a decimal string. A per-unit usage line whose usage held a fraction gives its exact total ("4.5"), so quantity × `unitAmount` ÷ `per`, rounded once, is the amount before discounts; other lines give a whole number.
+          example: '41250'
+        rateCard:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The rate card's key, when the line came from one; the rate card API is in preview.
+          example: null
+        taxCode:
+          type:
+            - string
+            - 'null'
+          description: The tax code used.
+          example: txcd_10000000
+        type:
+          type:
+            - string
+          enum:
+            - usage
+            - recurring
+            - oneTime
+            - seat
+            - proration
+            - commitTrueUp
+            - commitDrawdown
+            - creditOverage
+            - manual
+          description: What kind of charge the line is. Expect new values.
+          example: usage
+        unitAmount:
+          type:
+            - string
+            - 'null'
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: 'The price the line was billed at, before discounts, for every `per` units: a decimal string in the currency''s smallest unit (cents for USD), so it can carry a fraction of a cent (`"0.04"` is $0.0004). `null` where the line has no one unit price: tiered, graduated, cost-plus, percentage, credit-priced and proration lines. A rate card line with a stored per-unit rate shows that rate. A line billed before invoice lines kept their unit price gives its amount before discounts divided by its quantity only when that is its price (a manual line that divides evenly, or a per-unit line billed at exactly quantity × its listed price), and `null` otherwise, never an average.'
+          example: null
+        adjustment:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The `adj_` adjustment whose money the line carries, or null. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+        adjusts:
+          $ref: '#/components/schemas/InvoiceLineAdjusts'
+        calculation:
+          $ref: '#/components/schemas/InvoiceLineCalculation'
+        calculationUnavailableReason:
+          type:
+            - string
+          description: 'Why a complete calculation is unavailable, the most specific reason known: feeChangedAfterBilling (the fee was changed after this line was billed, and its pricing at billing time wasn’t recorded), orderDeletedAfterBilling (the order was deleted after billing, and the line’s pricing wasn’t recorded), priceNotRecorded (the line’s price wasn’t recorded), storedTotalNotRecorded (a one-time fee billed its stored total, which wasn’t recorded), baseNotRecorded (the total or cost a percentage or cost-plus fee applied to wasn’t recorded), quantityBasisNotRecorded (the usage before included units or a minimum wasn’t recorded), lineEdited (the line was edited after billing), recordingFailed (recording the calculation failed; the billed amount stands), rowsDoNotAddUp (the recorded rows don’t come to the billed amount), unsupportedProration, or notRecorded (incomplete historical evidence, where nothing narrower is known). Omitted when no supported reason was recorded. Expect new values.'
+        fee:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+          example: fee_7Lw2Kd
+        modifiers:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            description: A Paid ID, external ID or resource key, as supported by the referenced resource.
+          description: 'The keys of the rate card modifiers whose multipliers priced this line''s usage, in the order the rate card version lists them. A rate card line is one rate at one modified price: usage priced with different modifiers is on separate lines, and `unitAmount` is the price after them. Empty on a rate card line priced at the rate''s own price.'
+          example:
+            - off_peak
+        rate:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The rate key recorded when this line was billed.
+          example: contract_review
+        rateCardVersion:
+          type:
+            - integer
+          exclusiveMinimum: 0
+          description: The rate card version used to bill this line.
+          example: 2
+        servicePeriod:
+          $ref: '#/components/schemas/InvoiceLineServicePeriod'
+        target:
+          $ref: '#/components/schemas/InvoiceRateCardTarget'
+        usageLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The stored ul_ usage line this charge bills; null on other charge types. Returned once the seller org’s usage line identity backfill is complete, on invoice reads (`invoices=v1`) and always on invoice lineage (`invoice_lineage=v1`, which refuses until then); omitted before that.
+      required:
+        - id
+        - object
+        - amounts
+        - commit
+        - currency
+        - customer
+        - description
+        - discounts
+        - invoice
+        - order
+        - orderLine
+        - per
+        - period
+        - price
+        - product
+        - quantity
+        - rateCard
+        - taxCode
+        - type
+        - unitAmount
+      additionalProperties: false
+      title: InvoiceLineageLine
+      description: One invoice line, as `GET /v1/invoices/{invoice}/lines` returns it, with the invoice, customer and order it belongs to. `calculation` says how it was priced, `usageLine` which usage it bills (its traced count is that usage line's lineage), and `adjusts` when it is late usage for an earlier period.
+    InvoiceLineageList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/InvoiceLineageLine'
+          description: The lines on this page, oldest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: InvoiceLineageList
+      description: A page of invoice lines, oldest first.
     CreateProductRequest:
       type:
         - object
@@ -12682,6 +14174,98 @@ components:
       properties:
         error:
           $ref: '#/components/schemas/ApiErrorObject'
+    InvoiceRateCardTargetConditionEq:
+      type:
+        - object
+      properties:
+        dimension:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: A dimension declared by the meter.
+          example: endpoint
+        op:
+          type:
+            - string
+          enum:
+            - eq
+          description: Equals the value.
+        value:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: A value of the dimension.
+          example: search
+      required:
+        - dimension
+        - op
+        - value
+      additionalProperties: false
+    InvoiceRateCardTargetConditionPrefix:
+      type:
+        - object
+      properties:
+        dimension:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: A dimension declared by the meter.
+          example: endpoint
+        op:
+          type:
+            - string
+          enum:
+            - prefix
+          description: Starts with the value.
+        value:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: A value of the dimension.
+          example: search
+      required:
+        - dimension
+        - op
+        - value
+      additionalProperties: false
+    InvoiceRateCardTargetConditionIn:
+      type:
+        - object
+      properties:
+        dimension:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: A dimension declared by the meter.
+          example: endpoint
+        op:
+          type:
+            - string
+          enum:
+            - in
+          description: Matches one of the values.
+        value:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            description: A value of the dimension.
+            example: search
+          minItems: 1
+          description: The values that match.
+      required:
+        - dimension
+        - op
+        - value
+      additionalProperties: false
     PaymentMethodSetupProcessorInputStripe:
       type:
         - object
@@ -13215,6 +14799,8 @@ tags:
     x-displayName: Customer units
   - name: customers
     x-displayName: Customers
+  - name: invoices
+    x-displayName: Invoices
   - name: payment-allocations
     x-displayName: Payment allocations
   - name: payment-method-setups
