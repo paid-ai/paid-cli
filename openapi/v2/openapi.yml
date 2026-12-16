@@ -3201,7 +3201,7 @@ components:
           type:
             - string
           format: date-time
-          description: When these credits become spendable, as an RFC3339 datetime with timezone. Must be at or before the current server time. Defaults to the current server time when omitted.
+          description: 'When these credits become spendable, as an RFC3339 datetime with timezone. A future time schedules the grant: its credits can''t be spent before then, and never pay for overage from before then. Defaults to the current server time when omitted.'
           example: '2026-06-05T12:00:00.000Z'
         expiresAt:
           type:
@@ -3294,7 +3294,8 @@ components:
             - string
           enum:
             - active
-          description: Credit grants are active immediately when created.
+            - scheduled
+          description: '`scheduled` when `startsAt` is in the future, otherwise `active`.'
       required:
         - amount
         - amountDecimal
@@ -18885,7 +18886,7 @@ paths:
         - read:billing
   /customers/{id}/credits/grants:
     post:
-      description: Immediately grant credits to a customer using an active credit currency key.
+      description: Grant credits to a customer using an active credit currency key. Credits are spendable immediately unless `startsAt` is in the future.
       summary: Grant customer credits
       tags:
         - customers
@@ -19119,7 +19120,7 @@ paths:
         - read:billing
   /customers/external/{externalId}/credits/grants:
     post:
-      description: Immediately grant credits to a customer looked up by external ID using an active credit currency key.
+      description: Grant credits to a customer looked up by external ID using an active credit currency key. Credits are spendable immediately unless `startsAt` is in the future.
       summary: Grant customer credits by external ID
       tags:
         - customers

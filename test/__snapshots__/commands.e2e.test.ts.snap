@@ -19417,9 +19417,11 @@ Body:
                                  datetime with timezone. Omit or set null for
                                  credits that do not expire.
   --starts-at <value>            When these credits become spendable, as an
-                                 RFC3339 datetime with timezone. Must be at or
-                                 before the current server time. Defaults to the
-                                 current server time when omitted.
+                                 RFC3339 datetime with timezone. A future time
+                                 schedules the grant: its credits can't be spent
+                                 before then, and never pay for overage from
+                                 before then. Defaults to the current server
+                                 time when omitted.
 
 More ways to send the body:
   -d, --data <key=value>         Set any field; nested as a[b]=value, lists as
@@ -19625,9 +19627,11 @@ Body:
                                  datetime with timezone. Omit or set null for
                                  credits that do not expire.
   --starts-at <value>            When these credits become spendable, as an
-                                 RFC3339 datetime with timezone. Must be at or
-                                 before the current server time. Defaults to the
-                                 current server time when omitted.
+                                 RFC3339 datetime with timezone. A future time
+                                 schedules the grant: its credits can't be spent
+                                 before then, and never pay for overage from
+                                 before then. Defaults to the current server
+                                 time when omitted.
 
 More ways to send the body:
   -d, --data <key=value>         Set any field; nested as a[b]=value, lists as
