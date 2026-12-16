@@ -3680,6 +3680,774 @@ paths:
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: unarchive
       x-fern-idempotent: true
+  /credit-balances:
+    get:
+      description: 'Lists what each customer can spend now, one balance per customer and credit currency with a grant that can be spent now. Filter by `customer` and `creditCurrency` for a single balance. `available[lte]` and `percentAvailable[lte]` find customers nearing their limit; unlimited balances never match them. They only filter: the list is in one order, by customer, newest first, then by credit currency key, with or without them. Which grants count is fixed at the list''s `asOf` for every page; amounts are read when each page is read, and the order never depends on them, so paging never skips or repeats a balance. A balance whose amounts cross an `[lte]` filter between pages can be in or out of a later page. Credits granted to a seat are not in this version. `billing_unavailable` when the balances can''t be read; retry.'
+      summary: List credit balances
+      tags:
+        - credit-balances
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_ledger=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_ledger=v1
+        - name: available[lte]
+          in: query
+          description: Only balances with `available` at or below this amount. Unlimited balances never match.
+          schema:
+            type:
+              - string
+            pattern: ^\d+(\.\d{1,15})?$
+            example: '1000'
+        - name: creditCurrency
+          in: query
+          description: 'Only balances in this credit currency: its `key` or its `cc_` ID.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: framewise_credits
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: 'Only this customer''s balances: its `cus_` ID, your `externalId`, or one of its aliases.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_W4bT3c
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: percentAvailable[lte]
+          in: query
+          description: Only balances with `percentAvailable` at or below this percentage. Unlimited balances never match.
+          schema:
+            type:
+              - string
+            pattern: ^\d+(\.\d{1,15})?$
+            example: '20'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                type:
+                  - object
+                properties:
+                  object:
+                    type:
+                      - string
+                    enum:
+                      - list
+                    description: The type of object. Always `list`.
+                  asOf:
+                    type:
+                      - string
+                    format: date-time
+                    description: When the first page of the list was read. Which grants count is fixed at this time for every page; amounts are read when each page is read. The order never depends on them, so paging never skips or repeats a balance, though a balance whose amounts cross an `[lte]` filter between pages can be in or out of a later page.
+                    example: '2026-11-01T00:00:00Z'
+                  data:
+                    type:
+                      - array
+                    items:
+                      $ref: '#/components/schemas/CreditBalance'
+                    description: 'The balances on this page: by customer, newest first, then by credit currency key, with or without the `[lte]` filters.'
+                  hasMore:
+                    type:
+                      - boolean
+                    description: Whether another page follows this one.
+                  nextCursor:
+                    type:
+                      - string
+                      - 'null'
+                    description: Send it as `cursor` to get the next page. Null on the last page.
+                    example: cur_9Vb3Lm
+                required:
+                  - object
+                  - asOf
+                  - data
+                  - hasMore
+                  - nextCursor
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCreditBalances
+      x-paid-required-scopes:
+        - credit-balances:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_ledger=v1
+      x-fern-sdk-group-name: credit-balances
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /credit-grants:
+    post:
+      description: 'Creates a manual credit grant for an active customer in an active credit currency. Requires an `Idempotency-Key` header so retries never grant twice. `startsAt` defaults to now. A future `startsAt` creates a `scheduled` grant: its credits can''t be spent before then, and it never pays for overage from before `startsAt`. A scheduled grant can be voided before it starts. `endsAt`, when set, must be UTC midnight (`T00:00:00Z`); leave it out or send `null` for credits that never expire. `billing_unavailable` when billing couldn''t be reached and nothing changed (key released; retry); `credit_grant_change_unconfirmed` when billing may have acted (stored against the key); `credit_grant_read_back_failed` when billing committed the grant but it couldn''t be read back, or its balance wasn''t recorded so the credit grant endpoints can''t show it (stored against the key; don''t retry with a new key).'
+      summary: Create a manual credit grant
+      tags:
+        - credit-grants
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_grants=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCreditGrantRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditGrant'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createCreditGrant
+      x-paid-required-scopes:
+        - credit-grants:write
+      x-paid-stability: public-beta
+      x-paid-beta: credit_grants=v1
+      x-fern-sdk-group-name: credit-grants
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+    get:
+      description: Lists credit grants across the account, newest first. Filter by `customer`, `creditCurrency`, `status`, `source` or `order`. Each grant reports its granted amount, usage excluding overage, spendable `available` (respecting any active rollover cap), `overage`, `voided` and `expired` totals, and lifecycle `status`. Credits granted to a seat are not in this version. A page that takes longer than its 5-second time limit to read is refused with `query_too_large`, never cut short; add filters such as `customer`, `order` or `creditCurrency` and retry. When too many long reads run at once the answer is 429 `rate_limited`, with a `Retry-After`. `billing_unavailable` when spendable amounts can't be read from billing; retry.
+      summary: List credit grants
+      tags:
+        - credit-grants
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_grants=v1
+        - name: creditCurrency
+          in: query
+          description: Filter to one credit currency, by key or `cc_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: Filter to one customer, by `cus_` ID, external ID or alias.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: order
+          in: query
+          description: Only grants from this order, by `ord_` ID or external ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: source
+          in: query
+          description: Filter by grant source (`purchased`, `promotion` or `manual`).
+          schema:
+            type:
+              - string
+            enum:
+              - purchased
+              - promotion
+              - manual
+        - name: status
+          in: query
+          description: Filter by grant lifecycle status.
+          schema:
+            type:
+              - string
+            enum:
+              - scheduled
+              - active
+              - depleted
+              - expired
+              - voided
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditGrantList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCreditGrants
+      x-paid-required-scopes:
+        - credit-grants:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_grants=v1
+      x-fern-sdk-group-name: credit-grants
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /credit-grants/{creditGrant}:
+    get:
+      description: Returns one credit grant with its figures, terms and lifecycle status. `{creditGrant}` takes the grant's `cgr_` ID.
+      summary: Retrieve a credit grant
+      tags:
+        - credit-grants
+      parameters:
+        - name: creditGrant
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cgr_9xT1aB
+          description: The credit grant's `cgr_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_grants=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditGrant'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveCreditGrant
+      x-paid-required-scopes:
+        - credit-grants:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_grants=v1
+      x-fern-sdk-group-name: credit-grants
+      x-fern-sdk-method-name: retrieve
+  /credit-grants/{creditGrant}/void:
+    post:
+      description: 'Voids a manual credit grant early and forfeits any remaining balance. Credits already spent stay spent. `forfeitRemaining: true` is always required on void, whether or not credits remain. Only single-customer manual grants can be voided. `{creditGrant}` takes the grant''s `cgr_` ID.'
+      summary: Void a credit grant
+      tags:
+        - credit-grants
+      parameters:
+        - name: creditGrant
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cgr_9xT1aB
+          description: The credit grant's `cgr_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_grants=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoidCreditGrantRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditGrant'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: voidCreditGrant
+      x-paid-required-scopes:
+        - credit-grants:write
+      x-paid-stability: public-beta
+      x-paid-beta: credit_grants=v1
+      x-fern-sdk-group-name: credit-grants
+      x-fern-sdk-method-name: void
+      x-fern-idempotent: true
+  /credit-transactions:
+    get:
+      description: 'Lists the entries of the credit ledger: every grant, spend, expiry and void of one, each with its `type` and a `reason` that is never null. Newest first by `createdAt`, the date an entry is listed at, then by the order the entries were written. Filter by `customer`, `creditCurrency`, `type`, `creditGrant` (requires `Paid-Beta: credit_grants=v1`) or a `createdAt` range, on the date each entry is listed at, the same value as its `createdAt`. Credits that belong to a seat, and entries in no credit currency, are not listed. A page that takes longer than its 5-second time limit to read is refused with `query_too_large`, never cut short. A `createdAt` range, `customer` and `type` keep a page fast. A `creditCurrency` that no recent entry is in, or a `creditGrant` with few entries among many of its customer''s, can answer `query_too_large`: add `customer` or a `createdAt` range (around the grant''s life, for `creditGrant`) and retry. When too many long reads run at once the answer is 429 `rate_limited`, with a `Retry-After`.'
+      summary: List credit transactions
+      tags:
+        - credit-transactions
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_ledger=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_ledger=v1
+        - name: createdAt[gte]
+          in: query
+          description: 'Only entries listed at or after this time: the date each entry is listed at, the same value as its `createdAt`, not `occurredAt`.'
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: createdAt[lt]
+          in: query
+          description: 'Only entries listed before this time: the date each entry is listed at, the same value as its `createdAt`, not `occurredAt`.'
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: creditCurrency
+          in: query
+          description: 'Only entries in this credit currency: its `cc_` ID or its key.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: creditGrant
+          in: query
+          description: 'Only entries on this credit grant, by its `cgr_` ID. Requires `Paid-Beta: credit_grants=v1`.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: 'Only this customer''s entries: its `cus_` ID, external ID or alias.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: type
+          in: query
+          description: 'What the entry does to the grant''s credits: `grant` adds them, `grantVoid` takes back what a grant gave, `spend` uses them, `spendVoid` undoes a spend, and `expiry` forfeits what was left when a grant ended. More types may be added.'
+          schema:
+            type:
+              - string
+            enum:
+              - grant
+              - grantVoid
+              - spend
+              - spendVoid
+              - expiry
+            example: spend
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditTransactionList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCreditTransactions
+      x-paid-required-scopes:
+        - credit-transactions:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_ledger=v1
+      x-fern-sdk-group-name: credit-transactions
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /credit-transactions/{creditTransaction}:
+    get:
+      description: Returns one credit ledger entry. Entries are read-only; credits change through grants and usage. Credits that belong to a seat, and entries in no credit currency, are not listed. `{creditTransaction}` takes the entry's `ctxn_` ID.
+      summary: Retrieve a credit transaction
+      tags:
+        - credit-transactions
+      parameters:
+        - name: creditTransaction
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The credit transaction's `ctxn_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_ledger=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_ledger=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditTransaction'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveCreditTransaction
+      x-paid-required-scopes:
+        - credit-transactions:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_ledger=v1
+      x-fern-sdk-group-name: credit-transactions
+      x-fern-sdk-method-name: retrieve
   /webhook-endpoints:
     post:
       description: Creates a URL Paid sends webhook events to. The response carries the signing secret; it isn't shown again.
@@ -8939,6 +9707,616 @@ components:
       additionalProperties: false
       title: UpdateCreditCurrencyRequest
       description: The fields to change. Fields left out are kept; `key` never changes.
+    CreditBalance:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - creditBalance
+          description: The type of object. Always `creditBalance`.
+        asOf:
+          type:
+            - string
+          format: date-time
+          description: 'The list''s `asOf`, on every page: the time that fixes which grants count. The figures are read when the page is read.'
+          example: '2026-11-01T00:00:00Z'
+        available:
+          type:
+            - string
+            - 'null'
+          pattern: ^\d+(\.\d{1,15})?$
+          description: What the customer can spend now. It is `granted` less `used`, except in a rollover window, where only what rolls over can be spent. Null when a grant is unlimited.
+          example: '307600'
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency's `key`.
+          example: framewise_credits
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The customer's `cus_` ID.
+          example: cus_W4bT3c
+        granted:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: What the customer's grants that can be spent now were granted, less what was voided.
+          example: '325000'
+        nextExpiry:
+          type:
+            - object
+            - 'null'
+          properties:
+            amount:
+              type:
+                - string
+              pattern: ^\d+(\.\d{1,15})?$
+              description: The credits forfeited then.
+              example: '307600'
+            expiresAt:
+              type:
+                - string
+              format: date-time
+              description: When the credits are forfeited.
+              example: '2028-01-01T00:00:00Z'
+          required:
+            - amount
+            - expiresAt
+          additionalProperties: false
+          description: The next time credits are forfeited, and how many. Credits that roll over are forfeited when the rollover window ends; at the period's end only what exceeds the rollover cap is. Null when no grant ends.
+        overage:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Usage beyond what the grants could pay, on those same grants.
+          example: '0'
+        percentAvailable:
+          type:
+            - string
+            - 'null'
+          pattern: ^\d+(\.\d{1,15})?$
+          description: available ÷ granted × 100, up to 15 decimal places. `"0"` when nothing is granted. Null when a grant is unlimited.
+          example: '94.646153846153846'
+        used:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: What those grants have spent. Usage beyond the grants is `overage`, never counted here.
+          example: '17400'
+      required:
+        - object
+        - asOf
+        - available
+        - creditCurrency
+        - customer
+        - granted
+        - nextExpiry
+        - overage
+        - percentAvailable
+        - used
+      additionalProperties: false
+      title: CreditBalance
+      description: What one customer has to spend in one credit currency, summed over its grants that can be spent now.
+    CreateCreditGrantRequest:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: '[1-9]'
+          description: Positive exact credit amount to grant.
+          example: '5000'
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency to grant, by key or `cc_` ID.
+          example: squint_credits
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The customer to grant credits to (`cus_` ID, external ID or alias).
+          example: cus_W4bT3c
+        endsAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the grant ends and its unspent credits expire; must be UTC midnight (`T00:00:00Z`). `null` means it never ends.
+        note:
+          type:
+            - string
+            - 'null'
+          description: Optional internal note explaining why credits were granted (trimmed, up to 300 characters).
+          example: Onboarding goodwill
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: When credits become available; defaults to now. A future time creates a `scheduled` grant.
+      required:
+        - amount
+        - creditCurrency
+        - customer
+      additionalProperties: false
+      title: CreateCreditGrantRequest
+      description: Create a manual credit grant.
+    CreditGrantSource:
+      type:
+        - string
+      enum:
+        - purchased
+        - promotion
+        - manual
+      title: CreditGrantSource
+      description: 'Where the grant came from: `purchased` (from an order), `promotion`, or `manual`.'
+      example: purchased
+    NullableScope:
+      oneOf:
+        - type:
+            - object
+          properties:
+            products:
+              type:
+                - array
+              items:
+                type:
+                  - string
+                minLength: 1
+                maxLength: 255
+                description: A Paid ID, external ID or resource key, as supported by the referenced resource.
+              minItems: 1
+              description: Products eligible for the grant or commit.
+          required:
+            - products
+          additionalProperties: false
+        - type:
+            - object
+          properties:
+            prices:
+              type:
+                - array
+              items:
+                type:
+                  - string
+                minLength: 1
+                maxLength: 255
+                description: A Paid ID, external ID or resource key, as supported by the referenced resource.
+              minItems: 1
+              description: Prices eligible for the grant or commit.
+          required:
+            - prices
+          additionalProperties: false
+      title: NullableScope
+      description: Product scope limiting which usage can spend this grant, or `null` when unscoped.
+      example:
+        products:
+          - prod_7Hc1Za
+    CreditGrantRollover:
+      type:
+        - object
+        - 'null'
+      properties:
+        endsAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the rolled-over credits expire, or `null` when no end is recorded.
+          example: '2027-04-01T00:00:00Z'
+        maxAmount:
+          type:
+            - string
+            - 'null'
+          pattern: ^\d+(\.\d{1,15})?$
+          description: The most credits that stay spendable after the grant's `endsAt`, or `null` when uncapped.
+          example: '1000'
+      required:
+        - endsAt
+        - maxAmount
+      additionalProperties: false
+      title: CreditGrantRollover
+      description: What stays spendable after `endsAt`, and until when, or `null` when the grant does not roll over.
+      example:
+        maxAmount: '1000'
+        endsAt: '2027-04-01T00:00:00Z'
+    CreditGrantStatus:
+      type:
+        - string
+      enum:
+        - scheduled
+        - active
+        - depleted
+        - expired
+        - voided
+      title: CreditGrantStatus
+      description: 'Grant lifecycle status, following the credit ledger. A grant ended by a scheduled amendment reads `expired` until billing records its void, at which point it becomes `voided`. During a rollover window, a grant can read `active` with `available: "0"` when the rollover cap leaves nothing spendable.'
+      example: active
+    CreditGrant:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The CreditGrant ID (`cgr_` prefix).
+          example: cgr_9xT1aB
+        object:
+          type:
+            - string
+          enum:
+            - creditGrant
+          description: The type of object. Always `creditGrant`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        amount:
+          type:
+            - string
+            - 'null'
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Credits granted, or `null` when unlimited.
+          example: '5000'
+        available:
+          type:
+            - string
+            - 'null'
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Credits spendable now from this grant, respecting any active rollover cap, or `null` when unlimited. Can be `"0"` while `status` is `active` during a rollover window when the rollover cap leaves nothing spendable.
+          example: '3750'
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency's key.
+          example: squint_credits
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The customer who owns the grant (`cus_` ID).
+          example: cus_W4bT3c
+        endsAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the grant ends and its unspent credits expire, or `null` when it never ends.
+          example: '2027-01-01T00:00:00Z'
+        expired:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Credits forfeited at expiry.
+          example: '0'
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        note:
+          type:
+            - string
+            - 'null'
+          maxLength: 300
+          description: Optional internal note, up to 300 characters, recorded with a manual grant (labeled internal in the dashboard and shared across grants of the same promotion). Returned on `manual` grants only; `null` on `purchased` and `promotion` grants.
+          example: Onboarding goodwill
+        order:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The originating order's `ord_` ID for purchased grants, otherwise `null`.
+          example: ord_4kM9pQ
+        overage:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Usage beyond what this grant could pay.
+          example: '0'
+        product:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `prod_` ID of the product whose fee granted these credits, otherwise `null`.
+          example: prod_7Hc1Za
+        rollover:
+          $ref: '#/components/schemas/CreditGrantRollover'
+        scope:
+          oneOf:
+            - $ref: '#/components/schemas/NullableScope'
+            - type: 'null'
+        source:
+          $ref: '#/components/schemas/CreditGrantSource'
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: When the grant becomes spendable.
+          example: '2026-10-08T14:00:00Z'
+        status:
+          $ref: '#/components/schemas/CreditGrantStatus'
+        used:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Credits spent from this grant, excluding overage.
+          example: '1250'
+        voided:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Credits removed by voiding.
+          example: '0'
+      required:
+        - id
+        - object
+        - createdAt
+        - amount
+        - available
+        - creditCurrency
+        - customer
+        - endsAt
+        - expired
+        - livemode
+        - note
+        - order
+        - overage
+        - product
+        - rollover
+        - scope
+        - source
+        - startsAt
+        - status
+        - used
+        - voided
+      title: CreditGrant
+      description: A CreditGrant resource.
+    CreditGrantList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CreditGrant'
+          description: The credit grants on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: CreditGrantList
+      description: A page of a list, newest first.
+    VoidCreditGrantRequest:
+      type:
+        - object
+      properties:
+        forfeitRemaining:
+          type:
+            - boolean
+          description: Must be `true` to confirm voiding the grant and forfeiting any remaining credits. Always required on every void, whether or not credits remain.
+          example: true
+      additionalProperties: false
+      title: VoidCreditGrantRequest
+      description: 'Confirmation to void a credit grant. Pass `{ "forfeitRemaining": true }` on every void.'
+    CreditTransaction:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The credit transaction's ID.
+          example: ctxn_3nV8pL
+        object:
+          type:
+            - string
+          enum:
+            - creditTransaction
+          description: The type of object. Always `creditTransaction`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the entry is listed, which can differ from `occurredAt`. The list is ordered by it.
+          example: '2026-11-01T00:00:02Z'
+        amount:
+          type:
+            - string
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: 'The credits that moved, signed from the grant''s side: negative when credits leave the grant (a spend, an expiry, a grant''s void), positive when they come in (a grant, a spend''s void, or a `grantVoid` or `expiry` that late usage takes part of back).'
+          example: '-45'
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The key of the credit currency the credits are in.
+          example: squint_credits
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `cus_` ID of the customer whose credits moved.
+          example: cus_W4bT3c
+        customerUnit:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `cu_` ID of the customer unit the usage behind a spend, or behind the spend a void undoes, named; null when it named none, names no unit of the customer, or the spend is `migrated`.
+          example: cu_ops_team
+        eventName:
+          type:
+            - string
+            - 'null'
+          description: The name of the event whose usage a spend, or the spend a void undoes, was for; null on a `migrated` spend, the void of one, usage that was not an event, and every other entry.
+          example: video_minutes
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: 'When the entry applies: when the usage happened, when the grant started counting, or when the credits expired.'
+          example: '2026-10-31T23:58:00Z'
+        order:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `ord_` ID of the order whose usage a spend, or the spend a void undoes, was for; null on a `migrated` spend, the void of one, and every other entry.
+          example: ord_wab2026
+        product:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `prod_` ID of the product the entry is for, or null when it names none.
+          example: prod_squint
+        reason:
+          type:
+            - string
+          enum:
+            - purchased
+            - promotion
+            - manual
+            - lateUsage
+            - orderDeactivated
+            - seatRemoved
+            - invoiceVoided
+            - amendment
+            - migrated
+            - usage
+            - overage
+            - eventVoided
+            - coveredByGrant
+            - periodEnd
+            - windowEnd
+          description: Why the entry was written; never null. A `grant` is `purchased`, `promotion` or `manual`, or `lateUsage` for a grant that pays for usage that arrived late. A `grantVoid` is `orderDeactivated`, `seatRemoved`, `invoiceVoided`, `amendment`, `promotion`, `migrated` (taken back before the account moved to Paid's current ledger, with no cause recorded) or `lateUsage` when a late-usage grant is taken back. A `spend` is `usage`, `overage` for usage beyond the customer's grants, or `migrated` for usage from before the account's migration, which names no order, event or unit. A `spendVoid` is `eventVoided` when the event behind the usage was voided, or `coveredByGrant` when a later grant paid for overage; whether the spend it undid was overage is that spend's reason, through `voids`. An `expiry` is `periodEnd`, `windowEnd` or `migrated`. A positive `grantVoid` or `expiry` with `voids` set is usage dated before the ending taking part of it back, and keeps the reason of the ending it takes back. More reasons may be added.
+          example: usage
+        type:
+          type:
+            - string
+          enum:
+            - grant
+            - grantVoid
+            - spend
+            - spendVoid
+            - expiry
+          description: 'What the entry does to the grant''s credits: `grant` adds them, `grantVoid` takes back what a grant gave, `spend` uses them, `spendVoid` undoes a spend, and `expiry` forfeits what was left when a grant ended. More types may be added.'
+          example: spend
+        voids:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The `ctxn_` ID of the entry this one undoes: the spend a `spendVoid` undoes, the `grantVoid` a positive `grantVoid` takes part of back, or the `expiry` a positive `expiry` takes part of back. Null on every other entry.'
+          example: null
+        creditGrant:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The `cgr_` ID of the credit grant this entry moved credits on, or `null` for entries on a grant that pays for late usage, which `/v1/credit-grants` doesn''t list. Requires `Paid-Beta: credit_grants=v1`.'
+          example: cgr_7hQ2wE
+          x-paid-stability: public-beta
+          x-paid-beta: credit_grants=v1
+      required:
+        - id
+        - object
+        - createdAt
+        - amount
+        - creditCurrency
+        - customer
+        - customerUnit
+        - eventName
+        - livemode
+        - occurredAt
+        - order
+        - product
+        - reason
+        - type
+        - voids
+      title: CreditTransaction
+      description: 'One entry in the credit ledger: credits granted, spent, expired, or a void of one of those, on one of a customer''s grants.'
+    CreditTransactionList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CreditTransaction'
+          description: The credit transactions on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: CreditTransactionList
+      description: A page of a list, newest first.
     CreateWebhookEndpointRequest:
       type:
         - object
@@ -11820,8 +13198,14 @@ tags:
     x-displayName: Betas
   - name: contacts
     x-displayName: Contacts
+  - name: credit-balances
+    x-displayName: Credit balances
   - name: credit-currencies
     x-displayName: Credit currencies
+  - name: credit-grants
+    x-displayName: Credit grants
+  - name: credit-transactions
+    x-displayName: Credit transactions
   - name: currencies
     x-displayName: Currencies
   - name: customer-aliases
