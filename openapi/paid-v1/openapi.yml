@@ -5482,6 +5482,312 @@ paths:
       x-fern-sdk-group-name: webhook-events
       x-fern-sdk-method-name: resend
       x-fern-idempotent: true
+  /events/lineage:
+    get:
+      description: 'Lists where events went in billing, latest received first, each in the same shape as an event''s lineage. Filter by `customer`, `invoice`, `invoiceLine`, `usageLine`, `eventName` or `status`; without one of the first five, set a `timestamp` window of at most 92 days; with one, `timestamp[lt]` can be at most 10 years after `timestamp[gte]` and at most 10 years from now. When held transparency is enabled, the default list excludes waiting and outdated holds, including broad `status=notCounted` reads. Select waiting holds with `status=notCounted&outcome=held`, or outdated holds with `status=notCounted&outcome=outdated`. Pass `include=summary` for counts over every selected event, including not-counted events by reason; with `usageLine` as well, the summary explains that usage line. The `timestamp` window is of event timestamps, from 2026-08-05: an event received since then with an earlier `timestamp` is only retrieved by its ID.'
+      summary: List event lineages
+      tags:
+        - events
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `event_lineage=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - event_lineage=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: 'Only this customer''s events: its `cus_` ID, your `externalId`, or one of its aliases.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: eventName
+          in: query
+          description: The event's name, such as `ticket.closed`.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: expand
+          in: query
+          description: References to return as full objects instead of IDs. Repeat it for several, up to 4. A reference that cannot be read with this key stays an ID.
+          schema:
+            type:
+              - array
+            items:
+              type:
+                - string
+              enum:
+                - usage.invoice
+            maxItems: 4
+        - name: include
+          in: query
+          description: Pass `summary` to add `summary`, counts over every event the filters select, not only this page.
+          schema:
+            type:
+              - string
+            enum:
+              - summary
+        - name: invoice
+          in: query
+          description: Only events counted on this invoice, by its `inv_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: invoiceLine
+          in: query
+          description: Only events counted on this invoice line, by its `invl_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: outcome
+          in: query
+          description: With `status=notCounted`, only events not counted for this reason, as `notCounted.type` gives it, voided events left out. `held` selects waiting holds; `outdated` selects holds recorded as outdated and requires held transparency to be enabled. Other or omitted outcomes select ordinary usage when enabled. More values may be added.
+          schema:
+            type:
+              - string
+            enum:
+              - held
+              - outdated
+              - noOrderLine
+              - noActiveOrder
+              - notBillable
+              - reverted
+              - usageNotRecorded
+              - settling
+              - processing
+        - name: status
+          in: query
+          description: Only events with this lineage `status`, or with `voided`, only voided events. With held transparency enabled, omitted status and broad `notCounted` select ordinary non-held usage; only an explicit held or outdated outcome selects holds. `invoice`, `invoiceLine` and `usageLine` select counted events only.
+          schema:
+            type:
+              - string
+            enum:
+              - counted
+              - notCounted
+              - voided
+        - name: timestamp[gte]
+          in: query
+          description: Inclusive start of the window of event `timestamp`s, no earlier than 2026-08-05. Required with `timestamp[lt]` unless `customer`, `invoice`, `invoiceLine`, `usageLine` or `eventName` is set, and at most 92 days before it. Without it the window starts on 2026-08-05, or 10 years before `timestamp[lt]` (or now) when that is later.
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: timestamp[lt]
+          in: query
+          description: Exclusive end of the window of event `timestamp`s. When `customer`, `invoice`, `invoiceLine`, `usageLine` or `eventName` is set, at most 10 years after `timestamp[gte]` and at most 10 years from now; past either, the list is 400 `query_too_large`. Without it, `timestamp` has no upper bound, and the list stops at the events Paid had received when the first page was requested.
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: usageLine
+          in: query
+          description: Only events counted on this usage line, by the `ul_` ID an event's lineage returns in `usage`. With include=summary, summary.usageLine explains the line. Stored ul_ IDs are valid once the org’s usage line identity backfill is complete.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                type:
+                  - object
+                properties:
+                  object:
+                    type:
+                      - string
+                    enum:
+                      - list
+                    description: The type of object. Always `list`.
+                  data:
+                    type:
+                      - array
+                    items:
+                      $ref: '#/components/schemas/EventLineage'
+                    description: The events' lineages on this page, latest received first. In a list, `credits` is what each event spent within the filters, and `creditGrant` is null; retrieve one event's lineage for its grants.
+                  hasMore:
+                    type:
+                      - boolean
+                    description: Whether another page follows this one.
+                  nextCursor:
+                    type:
+                      - string
+                      - 'null'
+                    description: Send it as `cursor` to get the next page. Null on the last page.
+                    example: cur_9Vb3Lm
+                  summary:
+                    $ref: '#/components/schemas/EventLineageSummary'
+                required:
+                  - object
+                  - data
+                  - hasMore
+                  - nextCursor
+                  - summary
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listEventLineages
+      x-paid-required-scopes:
+        - event-lineages:read
+      x-paid-stability: public-beta
+      x-paid-beta: event_lineage=v1
+      x-fern-sdk-group-name: events
+      x-fern-sdk-method-name: listLineages
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /events/{event}/lineage:
+    get:
+      description: 'Returns where one event went in billing: the usage lines it counted on and what it added to each, the invoice and invoice line that bill them, and the credits it spent. `expand=usage.invoice` returns each invoice, draft or issued, in place of its ID. When it counted on no line, `notCounted` says why. Lineage covers events received from 2026-08-05. `{event}` takes the event''s `evt_` ID. With held transparency enabled, a known held or outdated event is retrieved directly, without a view selector; its stored customer can be null.'
+      summary: Retrieve an event's lineage
+      tags:
+        - events
+      parameters:
+        - name: event
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: A Paid ID, external ID or resource key, as supported by the referenced resource.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `event_lineage=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - event_lineage=v1
+        - name: expand
+          in: query
+          description: References to return as full objects instead of IDs. Repeat it for several, up to 4. A reference that cannot be read with this key stays an ID.
+          schema:
+            type:
+              - array
+            items:
+              type:
+                - string
+              enum:
+                - usage.invoice
+            maxItems: 4
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventLineage'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveEventLineage
+      x-paid-required-scopes:
+        - event-lineages:read
+      x-paid-stability: public-beta
+      x-paid-beta: event_lineage=v1
+      x-fern-sdk-group-name: events
+      x-fern-sdk-method-name: retrieveLineage
   /payment-allocations:
     post:
       description: Applies a succeeded payment to a finalized or written-off (`uncollectible`) invoice of the same customer, in the payment's currency. Leave out `amount` to pay what the invoice still owes, up to what's left of the payment. Paid spreads it across the invoice's open lines, and an invoice paid in full becomes `paid`; a written-off one paid in full is `finalized` again.
@@ -13007,6 +13313,1527 @@ components:
       additionalProperties: false
       title: ResendWebhookEventRequest
       description: Where to send the webhook event again.
+    EventLineageNoActiveOrder:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When billing found no active order.
+      required:
+        - occurredAt
+      additionalProperties: false
+      title: EventLineageNoActiveOrder
+      description: Usage for which the customer had no active order.
+    EventLineageNotCounted:
+      discriminator:
+        propertyName: type
+        mapping:
+          settling: '#/components/schemas/EventLineageNotCountedSettling'
+          failed: '#/components/schemas/EventLineageNotCountedFailed'
+          skipped: '#/components/schemas/EventLineageNotCountedSkipped'
+          held: '#/components/schemas/EventLineageNotCountedHeld'
+          outdated: '#/components/schemas/EventLineageNotCountedOutdated'
+          noActiveOrder: '#/components/schemas/EventLineageNotCountedNoActiveOrder'
+          noOrderLine: '#/components/schemas/EventLineageNotCountedNoOrderLine'
+          aggregated: '#/components/schemas/EventLineageNotCountedAggregated'
+          notBillable: '#/components/schemas/EventLineageNotCountedNotBillable'
+          reverted: '#/components/schemas/EventLineageNotCountedReverted'
+          usageNotRecorded: '#/components/schemas/EventLineageNotCountedUsageNotRecorded'
+          processing: '#/components/schemas/EventLineageNotCountedProcessing'
+          notProcessed: '#/components/schemas/EventLineageNotCountedNotProcessed'
+          voided: '#/components/schemas/EventLineageNotCountedVoided'
+      oneOf:
+        - $ref: '#/components/schemas/EventLineageNotCountedSettling'
+        - $ref: '#/components/schemas/EventLineageNotCountedFailed'
+        - $ref: '#/components/schemas/EventLineageNotCountedSkipped'
+        - $ref: '#/components/schemas/EventLineageNotCountedHeld'
+        - $ref: '#/components/schemas/EventLineageNotCountedOutdated'
+        - $ref: '#/components/schemas/EventLineageNotCountedNoActiveOrder'
+        - $ref: '#/components/schemas/EventLineageNotCountedNoOrderLine'
+        - $ref: '#/components/schemas/EventLineageNotCountedAggregated'
+        - $ref: '#/components/schemas/EventLineageNotCountedNotBillable'
+        - $ref: '#/components/schemas/EventLineageNotCountedReverted'
+        - $ref: '#/components/schemas/EventLineageNotCountedUsageNotRecorded'
+        - $ref: '#/components/schemas/EventLineageNotCountedProcessing'
+        - $ref: '#/components/schemas/EventLineageNotCountedNotProcessed'
+        - $ref: '#/components/schemas/EventLineageNotCountedVoided'
+      title: EventLineageNotCounted
+      description: Why the event counted on no usage line.
+    EventLineageQuantity:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: EventLineageQuantity
+      description: The quantity this event added, exact to 15 decimal places as billing counted it. Null when it is part of an aggregate settlement whose quantity belongs to the whole cell.
+      example:
+        value: '1'
+        unit: month
+    EventLineageUsage:
+      type:
+        - object
+      properties:
+        countedAfterInvoice:
+          type:
+            - boolean
+          description: '`true` when the event was counted after the invoice was issued, so it is not on that invoice.'
+        invoice:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: 'The `inv_` ID of the invoice billing the line, a draft or issued, or null before the line is on one. Expandable: `expand=usage.invoice` returns the invoice, with its status, number and issue date (`issuesAt` on a draft). The expansion also needs `Paid-Beta: invoice_lineage=v1`: without it, a list refuses `expand` with 400 and a retrieve returns the ID.'
+        invoiceLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `invl_` ID of the invoice line, or null.
+        orderLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The order line's `ordl_` ID; null for a line created before order lines had one.
+        period:
+          type:
+            - object
+          properties:
+            endsAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: End of the usage period; null when billing has no record of it.
+            startsAt:
+              type:
+                - string
+              format: date-time
+              description: Start of the usage period.
+          required:
+            - endsAt
+            - startsAt
+          additionalProperties: false
+          description: The usage period the event counted in.
+        quantity:
+          $ref: '#/components/schemas/EventLineageQuantity'
+        status:
+          type:
+            - string
+            - 'null'
+          enum:
+            - collecting
+            - billed
+            - skipped
+            - null
+          description: '`collecting` while the period is open, `billed` once it''s on an invoice, `skipped` when it settled with nothing to bill; null when billing has no record of the period.'
+        usageLine:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The usage line''s ul_ ID: one usage balance, retained across order amendments and billing-date changes. A stored ID can include several recorded billing periods. Stored ul_ IDs are returned once the org’s usage line identity backfill is complete; until then the legacy IDs are returned.'
+        lateUsage:
+          type:
+            - boolean
+          description: '`true` when billing billed this usage late, after its period was invoiced, on a later invoice line whose `adjusts` names the period; `false` when it counted while the period was open. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
+        order:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The usage line's order, whose next invoice can be previewed. Present while lineage money is enabled.
+          example: ord_5Kp2Wz
+        settlement:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: Opaque reference to the settlement that counted this event in aggregate; null for a per-event contribution. No quantity is allocated to an individual member.
+      required:
+        - countedAfterInvoice
+        - invoice
+        - invoiceLine
+        - orderLine
+        - period
+        - quantity
+        - status
+        - usageLine
+      additionalProperties: false
+      title: EventLineageUsage
+      description: 'A usage line the event counted on. `quantity` is what the event added, in the line''s unit: the event data field it sums, such as `pages`, or `event` when each event counts once.'
+    EventLineageCreditSpend:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: An exact non-negative credit amount, up to 15 fractional places.
+        chargedAt:
+          type:
+            - string
+          format: date-time
+          description: The time the spend counts at. It can be earlier than when the credits were written, because a spend counts at the event's own time.
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency's ID.
+        creditGrant:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The ID of the grant it drew from, or null.
+        customerUnit:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `cu_` ID of the unit charged, or null.
+      required:
+        - amount
+        - chargedAt
+        - creditCurrency
+        - creditGrant
+        - customerUnit
+      additionalProperties: false
+      title: EventLineageCreditSpend
+      description: Credits the event spent.
+    EventLineageCreditTotal:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: An exact non-negative credit amount, up to 15 fractional places.
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency's ID.
+      required:
+        - amount
+        - creditCurrency
+      additionalProperties: false
+      title: EventLineageCreditTotal
+      description: Credits spent in one credit currency.
+    EventLineageCreditValue:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: 'What the credits were worth, exactly, in the currency''s minor units: each credit at the price of the grant it drew from.'
+          example: '1927462.208'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+        notInvoiced:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: The part of `amount` priced from draft invoice lines, which can still change. `0` when every price comes from issued invoices.
+          example: '0'
+      required:
+        - amount
+        - currency
+        - notInvoiced
+      additionalProperties: false
+      title: EventLineageCreditValue
+      description: What credits drawn were worth in one currency. A grant's price per credit is what its fee's invoice lines for the grant's period billed before tax, over every credit those lines granted.
+    EventLineageCreditNotValued:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: An exact non-negative credit amount, up to 15 fractional places.
+        creditCurrency:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The credit currency's ID.
+        reason:
+          type:
+            - string
+          description: 'Why these credits have no value: `manualGrant`, `promotionalGrant`, `unlimitedGrant`, `noFee`, `notBilledYet`, `includedWithAnotherFee`, `mixedCurrencies`, `sharedWithOtherCredits`, `partialAllocation` (only a prorated first allocation of a longer billed period is granted yet, so the period''s credits aren''t known), or `overage` (credits drawn past the balance, billed on the overage line instead). More values may be added.'
+          example: promotionalGrant
+      required:
+        - amount
+        - creditCurrency
+        - reason
+      additionalProperties: false
+      title: EventLineageCreditNotValued
+      description: Credits drawn that have no money value, for one reason.
+    EventLineageHistoryQuantity:
+      type:
+        - object
+        - 'null'
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: EventLineageHistoryQuantity
+      description: What the event added to the line, exact to 15 decimal places as billing counted it; null when billing counted it in aggregate.
+      example:
+        value: '1'
+        unit: month
+    EventLineageHistoryEntry:
+      discriminator:
+        propertyName: type
+        mapping:
+          received: '#/components/schemas/EventLineageHistoryEntryReceived'
+          failed: '#/components/schemas/EventLineageHistoryEntryFailed'
+          skipped: '#/components/schemas/EventLineageHistoryEntrySkipped'
+          held: '#/components/schemas/EventLineageHistoryEntryHeld'
+          released: '#/components/schemas/EventLineageHistoryEntryReleased'
+          replayed: '#/components/schemas/EventLineageHistoryEntryReplayed'
+          replaced: '#/components/schemas/EventLineageHistoryEntryReplaced'
+          processed: '#/components/schemas/EventLineageHistoryEntryProcessed'
+          noActiveOrder: '#/components/schemas/EventLineageHistoryEntryNoActiveOrder'
+          noOrderLine: '#/components/schemas/EventLineageHistoryEntryNoOrderLine'
+          notBillable: '#/components/schemas/EventLineageHistoryEntryNotBillable'
+          counted: '#/components/schemas/EventLineageHistoryEntryCounted'
+          removed: '#/components/schemas/EventLineageHistoryEntryRemoved'
+          spent: '#/components/schemas/EventLineageHistoryEntrySpent'
+          invoiced: '#/components/schemas/EventLineageHistoryEntryInvoiced'
+          voided: '#/components/schemas/EventLineageHistoryEntryVoided'
+          creditsReturned: '#/components/schemas/EventLineageHistoryEntryCreditsReturned'
+      oneOf:
+        - $ref: '#/components/schemas/EventLineageHistoryEntryReceived'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryFailed'
+        - $ref: '#/components/schemas/EventLineageHistoryEntrySkipped'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryHeld'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryReleased'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryReplayed'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryReplaced'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryProcessed'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryNoActiveOrder'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryNoOrderLine'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryNotBillable'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryCounted'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryRemoved'
+        - $ref: '#/components/schemas/EventLineageHistoryEntrySpent'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryInvoiced'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryVoided'
+        - $ref: '#/components/schemas/EventLineageHistoryEntryCreditsReturned'
+      title: EventLineageHistoryEntry
+      description: One thing that happened to the event. More types may be added.
+    EventLineage:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - eventLineage
+          description: The type of object. Always `eventLineage`.
+        asOf:
+          type:
+            - string
+          format: date-time
+          description: When the lineage was read; billing may add to it later.
+        credits:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageCreditSpend'
+          description: Every credit spend the event caused.
+        customer:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The customer's `cus_` ID; null when billing never resolved one.
+        event:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The event's `evt_` ID.
+        eventName:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The event's name, such as `ticket.closed`.
+        history:
+          type:
+            - array
+            - 'null'
+          items:
+            $ref: '#/components/schemas/EventLineageHistoryEntry'
+          description: 'What happened to the event, oldest first: its receipt, each refusal, skip, hold and replay, where it counted and stopped counting, its credit spends and its invoices, and its void with the credits it gave back. Refusals, skips, holds and replays are recorded from November 3, 2026, so an older event''s history may leave out retries before it counted. Null in a list; retrieve the event''s lineage for its history.'
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        notCounted:
+          oneOf:
+            - $ref: '#/components/schemas/EventLineageNotCounted'
+            - type: 'null'
+        partialFailure:
+          type:
+            - object
+            - 'null'
+          properties:
+            occurredAt:
+              type:
+                - string
+              format: date-time
+              description: When billing refused it.
+            reason:
+              type:
+                - string
+              description: Billing's reason, in its own words as it recorded the refusal, as in `history`. When billing no longer keeps that record, a short summary of the reason.
+            step:
+              type:
+                - string
+              enum:
+                - validation
+                - product
+                - customer
+                - user
+                - order
+                - orderLine
+                - postActions
+                - creditSpend
+                - unrecorded
+              description: 'Where billing refused the event: the check that failed, or `unrecorded` when it failed without saying where. More values may be added.'
+          required:
+            - occurredAt
+            - reason
+            - step
+          additionalProperties: false
+          description: Why billing refused the event on an order line.
+        receivedAt:
+          type:
+            - string
+          format: date-time
+          description: When Paid received the event. Lineage covers events received from 2026-08-05.
+        status:
+          type:
+            - string
+          enum:
+            - counted
+            - notCounted
+          description: '`counted` once it counted on a usage line, `notCounted` when it hasn''t (`notCounted` says why, including `processing` while billing is still working on it). A meter''s event with no product is `notCounted`: `skipped`, or `notProcessed` when received before not-counted outcomes began being recorded on 2026-11-02. More values may be added.'
+        timestamp:
+          type:
+            - string
+          format: date-time
+          description: 'When the event occurred, as billing dates it: the event''s `timestamp`, else, for a signal sent through the legacy API, a valid `data.historicalTimestamp`, else its receipt. The list''s `timestamp[gte]` and `timestamp[lt]` filter on it.'
+        usage:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageUsage'
+          description: Every usage line the event counted on.
+        voided:
+          type:
+            - boolean
+          description: 'Whether the event was voided. A voided event keeps its lineage: `history` says when, by whom and why, and what credits went back.'
+        creditsDrawn:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageCreditTotal'
+          description: 'The credits the event drew, per credit currency, net of any it gave back; in a list, the whole event''s, whatever the filters. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
+        creditsNotValued:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageCreditNotValued'
+          description: 'The part of `creditsDrawn` with no money value, by reason. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
+        creditsValue:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageCreditValue'
+          description: 'What `creditsDrawn` was worth, one entry per currency. Credits with no price are in `creditsNotValued`, never valued at zero. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
+      required:
+        - object
+        - asOf
+        - credits
+        - customer
+        - event
+        - eventName
+        - history
+        - livemode
+        - notCounted
+        - partialFailure
+        - receivedAt
+        - status
+        - timestamp
+        - usage
+        - voided
+      additionalProperties: false
+      title: EventLineage
+      description: 'Where one event went in billing: the usage lines it counted on, the invoices that bill them, and the credits it spent.'
+    EventLineageVoidedCounts:
+      type:
+        - object
+      properties:
+        afterCounted:
+          type:
+            - integer
+          minimum: 0
+          description: Of them, those voided after they counted on a usage line, which the void took them off. The rest were voided before they counted anywhere.
+        events:
+          type:
+            - integer
+          minimum: 0
+          description: Voided events, which `received` still counts and `notCounted` leaves out.
+      required:
+        - afterCounted
+        - events
+      additionalProperties: false
+      title: EventLineageVoidedCounts
+      description: Voided events, split by whether they had counted first.
+    EventLineageEventNameCounts:
+      type:
+        - object
+      properties:
+        aggregatedReason:
+          type:
+            - string
+            - 'null'
+          enum:
+            - aggregateMeter
+            - settlementOnly
+            - untracedUsage
+            - unresolvedMeterInputs
+            - null
+          description: 'Why events can''t be traced one at a time: an aggregate meter prices the line, the line is billed at settlement, the line has usage billing cannot trace to events, or a meter''s inputs could not be resolved. More values may be added.'
+        counted:
+          type:
+            - integer
+          minimum: 0
+          description: Events counted on at least one usage line.
+        eventName:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The event's name, such as `ticket.closed`.
+        notCounted:
+          type:
+            - integer
+            - 'null'
+          minimum: 0
+          description: Events counted nowhere, voided ones left out; null when `aggregatedReason` says it can't be known.
+        received:
+          type:
+            - integer
+          minimum: 0
+          description: 'Events received: `counted`, `notCounted` and `voided.events` together.'
+        voided:
+          $ref: '#/components/schemas/EventLineageVoidedCounts'
+      required:
+        - aggregatedReason
+        - counted
+        - eventName
+        - notCounted
+        - received
+        - voided
+      additionalProperties: false
+      title: EventLineageEventNameCounts
+      description: Where one event name's events went.
+    EventLineageSummaryVoidedCounts:
+      type:
+        - object
+      properties:
+        afterCounted:
+          type:
+            - integer
+          minimum: 0
+          description: Of them, those voided after they counted on a usage line, which the void took them off. The rest were voided before they counted anywhere.
+        events:
+          type:
+            - integer
+          minimum: 0
+          description: Voided events, which `received` still counts and `notCounted` leaves out.
+      required:
+        - afterCounted
+        - events
+      additionalProperties: false
+      title: EventLineageSummaryVoidedCounts
+      description: 'Voided events the filters select, an event voided before Paid recorded its event name included, which no `byEventName` entry counts. None with `invoice`, `invoiceLine` or `usageLine`: a void takes an event off its usage lines.'
+    EventLineageUsageLineBillingPeriodQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: EventLineageUsageLineBillingPeriodQuantity
+      description: Exact traced quantity recorded in this part, in the event field the line sums or `event` when it counts events.
+      example:
+        value: '1'
+        unit: month
+    EventLineageUsageLineBillingPeriodOpeningBalance:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: EventLineageUsageLineBillingPeriodOpeningBalance
+      description: Exact quantity carried in without individual events, in the event field the line sums or `event` when it counts events.
+      example:
+        value: '1'
+        unit: month
+    EventLineageUsageLineBillingPeriodSettlement:
+      type:
+        - object
+        - 'null'
+      properties:
+        backfilled:
+          type:
+            - object
+            - 'null'
+          properties:
+            events:
+              type:
+                - integer
+              minimum: 0
+              description: The line's events billing counted on a later pass, more than an hour after it received them.
+            lastCountedAt:
+              type:
+                - string
+              format: date-time
+              description: When billing counted the last of them.
+          required:
+            - events
+            - lastCountedAt
+          additionalProperties: false
+          description: Events a backfill added to the line; null when none did.
+        countedAfterSettlement:
+          type:
+            - object
+            - 'null'
+          properties:
+            events:
+              type:
+                - integer
+              minimum: 0
+              description: The line's events counted after it settled, which later closes bill.
+            invoice:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The `inv_` ID of the invoice that bills them, once issued, when they all went to one line; else null.
+            lastCountedAt:
+              type:
+                - string
+              format: date-time
+              description: When billing counted the last of them.
+            usageLines:
+              type:
+                - integer
+              minimum: 0
+              description: How many later usage lines they were billed on.
+          required:
+            - events
+            - invoice
+            - lastCountedAt
+            - usageLines
+          additionalProperties: false
+          description: Events counted on the line after it settled; null when none were.
+        evaluation:
+          type:
+            - object
+            - 'null'
+          properties:
+            carriedIn:
+              type:
+                - integer
+              minimum: 0
+              description: Events billed on this line from an earlier window that had already settled.
+            carriedOut:
+              type:
+                - integer
+              minimum: 0
+              description: Events of this window billed in a later one.
+            events:
+              type:
+                - integer
+                - 'null'
+              minimum: 0
+              description: Events the close counted on the line; null when not recorded.
+            readAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: When the close read the line's usage; null when not recorded.
+            window:
+              type:
+                - object
+              properties:
+                endsAt:
+                  type:
+                    - string
+                    - 'null'
+                  format: date-time
+                  description: 'End of the window the close read, exclusive: the line''s next billing date; null when not recorded.'
+                startsAt:
+                  type:
+                    - string
+                    - 'null'
+                  format: date-time
+                  description: Start of the window the close read; null when not recorded.
+              required:
+                - endsAt
+                - startsAt
+              additionalProperties: false
+              description: The window of event timestamps the close read.
+          required:
+            - carriedIn
+            - carriedOut
+            - events
+            - readAt
+            - window
+          additionalProperties: false
+          description: What the close evaluated to reach the line's quantity; null when the settlement was rebuilt.
+        isRebuilt:
+          type:
+            - boolean
+          description: '`true` when the settlement was rebuilt from billing''s records after the close rather than recorded at it; `evaluation` is then null.'
+        meter:
+          type:
+            - object
+            - 'null'
+          properties:
+            name:
+              type:
+                - string
+              description: The meter's name.
+            revision:
+              type:
+                - integer
+              exclusiveMinimum: 0
+              description: The meter's revision the close evaluated.
+          required:
+            - name
+            - revision
+          additionalProperties: false
+          description: The meter the close evaluated; null for a line billed from its events one by one, or a revision no longer found.
+        settledAt:
+          type:
+            - string
+          format: date-time
+          description: When billing settled the line at its period's close.
+        skipReason:
+          type:
+            - string
+            - 'null'
+          enum:
+            - noUsage
+            - historicalReplay
+            - other
+            - null
+          description: 'Why the close billed nothing on the line: `noUsage` when it had none, `historicalReplay` when its period fell inside the historical usage the order was started with, `other` for any other reason. Null when the close billed it. More values may be added.'
+      required:
+        - backfilled
+        - countedAfterSettlement
+        - evaluation
+        - isRebuilt
+        - meter
+        - settledAt
+        - skipReason
+      additionalProperties: false
+      title: EventLineageUsageLineBillingPeriodSettlement
+      description: The recorded settlement of this part, or null when none was recorded.
+    EventLineageUsageLineBillingPeriod:
+      type:
+        - object
+      properties:
+        billedEvents:
+          type:
+            - integer
+          minimum: 0
+          description: Billing's count of events on this part, including entries carried in before event tracing began.
+        invoice:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The inv_ ID of the invoice billing this part, or null.
+        invoiceLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The invl_ ID of the invoice line billing this part, or null.
+        openingBalance:
+          $ref: '#/components/schemas/EventLineageUsageLineBillingPeriodOpeningBalance'
+        orderLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The ordl_ ID of the order line that recorded this part of the usage, or null.
+        period:
+          type:
+            - object
+          properties:
+            endsAt:
+              type:
+                - string
+              format: date-time
+              description: Exclusive end of this recorded billing period.
+            startsAt:
+              type:
+                - string
+              format: date-time
+              description: Start of this recorded billing period.
+          required:
+            - endsAt
+            - startsAt
+          additionalProperties: false
+          description: The period during which this part of the usage was billed.
+        quantity:
+          $ref: '#/components/schemas/EventLineageUsageLineBillingPeriodQuantity'
+        settlement:
+          $ref: '#/components/schemas/EventLineageUsageLineBillingPeriodSettlement'
+        status:
+          type:
+            - string
+            - 'null'
+          enum:
+            - collecting
+            - billed
+            - skipped
+            - null
+          description: Billing's recorded state for this part of the usage; null for a retained empty period with no billing record.
+      required:
+        - billedEvents
+        - invoice
+        - invoiceLine
+        - openingBalance
+        - orderLine
+        - period
+        - quantity
+        - settlement
+        - status
+      additionalProperties: false
+      title: EventLineageUsageLineBillingPeriod
+      description: One recorded part of a usage line whose order or billing dates changed.
+    EventLineageUsageLineQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: EventLineageUsageLineQuantity
+      description: What the traced events added to the line, exact to 15 decimal places as billing counted it.
+      example:
+        value: '1'
+        unit: month
+    Quantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: Quantity
+      description: An exact value with an explicit measurement unit.
+      example:
+        value: '1'
+        unit: month
+    EventLineageSettlement:
+      type:
+        - object
+        - 'null'
+      properties:
+        backfilled:
+          type:
+            - object
+            - 'null'
+          properties:
+            events:
+              type:
+                - integer
+              minimum: 0
+              description: The line's events billing counted on a later pass, more than an hour after it received them.
+            lastCountedAt:
+              type:
+                - string
+              format: date-time
+              description: When billing counted the last of them.
+          required:
+            - events
+            - lastCountedAt
+          additionalProperties: false
+          description: Events a backfill added to the line; null when none did.
+        countedAfterSettlement:
+          type:
+            - object
+            - 'null'
+          properties:
+            events:
+              type:
+                - integer
+              minimum: 0
+              description: The line's events counted after it settled, which later closes bill.
+            invoice:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The `inv_` ID of the invoice that bills them, once issued, when they all went to one line; else null.
+            lastCountedAt:
+              type:
+                - string
+              format: date-time
+              description: When billing counted the last of them.
+            usageLines:
+              type:
+                - integer
+              minimum: 0
+              description: How many later usage lines they were billed on.
+          required:
+            - events
+            - invoice
+            - lastCountedAt
+            - usageLines
+          additionalProperties: false
+          description: Events counted on the line after it settled; null when none were.
+        evaluation:
+          type:
+            - object
+            - 'null'
+          properties:
+            carriedIn:
+              type:
+                - integer
+              minimum: 0
+              description: Events billed on this line from an earlier window that had already settled.
+            carriedOut:
+              type:
+                - integer
+              minimum: 0
+              description: Events of this window billed in a later one.
+            events:
+              type:
+                - integer
+                - 'null'
+              minimum: 0
+              description: Events the close counted on the line; null when not recorded.
+            readAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: When the close read the line's usage; null when not recorded.
+            window:
+              type:
+                - object
+              properties:
+                endsAt:
+                  type:
+                    - string
+                    - 'null'
+                  format: date-time
+                  description: 'End of the window the close read, exclusive: the line''s next billing date; null when not recorded.'
+                startsAt:
+                  type:
+                    - string
+                    - 'null'
+                  format: date-time
+                  description: Start of the window the close read; null when not recorded.
+              required:
+                - endsAt
+                - startsAt
+              additionalProperties: false
+              description: The window of event timestamps the close read.
+          required:
+            - carriedIn
+            - carriedOut
+            - events
+            - readAt
+            - window
+          additionalProperties: false
+          description: What the close evaluated to reach the line's quantity; null when the settlement was rebuilt.
+        isRebuilt:
+          type:
+            - boolean
+          description: '`true` when the settlement was rebuilt from billing''s records after the close rather than recorded at it; `evaluation` is then null.'
+        meter:
+          type:
+            - object
+            - 'null'
+          properties:
+            name:
+              type:
+                - string
+              description: The meter's name.
+            revision:
+              type:
+                - integer
+              exclusiveMinimum: 0
+              description: The meter's revision the close evaluated.
+          required:
+            - name
+            - revision
+          additionalProperties: false
+          description: The meter the close evaluated; null for a line billed from its events one by one, or a revision no longer found.
+        settledAt:
+          type:
+            - string
+          format: date-time
+          description: When billing settled the line at its period's close.
+        skipReason:
+          type:
+            - string
+            - 'null'
+          enum:
+            - noUsage
+            - historicalReplay
+            - other
+            - null
+          description: 'Why the close billed nothing on the line: `noUsage` when it had none, `historicalReplay` when its period fell inside the historical usage the order was started with, `other` for any other reason. Null when the close billed it. More values may be added.'
+      required:
+        - backfilled
+        - countedAfterSettlement
+        - evaluation
+        - isRebuilt
+        - meter
+        - settledAt
+        - skipReason
+      additionalProperties: false
+      title: EventLineageSettlement
+      description: How billing settled the line at its period's close; null while the period is open, or for a line settled before billing recorded settlements.
+    EventLineageUsageLine:
+      type:
+        - object
+        - 'null'
+      properties:
+        asOf:
+          type:
+            - string
+          format: date-time
+          description: When the line was read. It's read whole, for each response, so it can include events newer than `summary.asOf`.
+        billedEvents:
+          type:
+            - integer
+            - 'null'
+          minimum: 0
+          description: Billing's own count of events on the line; null when billing has no record of the period.
+        byEventName:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageEventNameCounts'
+          description: Where the customer's events of the line's event names went in the period, across every line.
+        countedAfterInvoice:
+          type:
+            - integer
+          minimum: 0
+          description: Traced events counted after the line's invoice was issued, so not on it.
+        credits:
+          type:
+            - array
+          items:
+            type:
+              - object
+            properties:
+              amount:
+                type:
+                  - string
+                pattern: ^\d+(\.\d{1,15})?$
+                description: An exact non-negative credit amount, up to 15 fractional places.
+              creditCurrency:
+                type:
+                  - string
+                minLength: 1
+                maxLength: 255
+                description: The credit currency's ID.
+              customerUnits:
+                type:
+                  - array
+                items:
+                  type:
+                    - object
+                  properties:
+                    amount:
+                      type:
+                        - string
+                      pattern: ^\d+(\.\d{1,15})?$
+                      description: An exact non-negative credit amount, up to 15 fractional places.
+                    customerUnit:
+                      type:
+                        - string
+                        - 'null'
+                      minLength: 1
+                      maxLength: 255
+                      description: The `cu_` ID of the unit charged; null when the spend named no unit, or the unit doesn't exist yet.
+                    events:
+                      type:
+                        - integer
+                      minimum: 0
+                      description: Events that spent it.
+                  required:
+                    - amount
+                    - customerUnit
+                    - events
+                  additionalProperties: false
+                description: Who was charged.
+              events:
+                type:
+                  - integer
+                minimum: 0
+                description: Events that spent these credits.
+            required:
+              - amount
+              - creditCurrency
+              - customerUnits
+              - events
+            additionalProperties: false
+          description: Credits the line's events spent, per currency.
+        eventName:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The event's name, such as `ticket.closed`.
+        events:
+          type:
+            - integer
+          minimum: 0
+          description: Events traced to the line.
+        invoice:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `inv_` ID of the invoice billing the current period, or null. Earlier recorded periods retain their own invoice references in billingPeriods.
+        invoiceLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `invl_` ID of the invoice line billing the current period, or null.
+        notCounted:
+          type:
+            - object
+          properties:
+            aggregatedReason:
+              type:
+                - string
+                - 'null'
+              enum:
+                - aggregateMeter
+                - settlementOnly
+                - untracedUsage
+                - unresolvedMeterInputs
+                - null
+              description: 'Why events can''t be traced one at a time: an aggregate meter prices the line, the line is billed at settlement, the line has usage billing cannot trace to events, or a meter''s inputs could not be resolved. More values may be added.'
+            events:
+              type:
+                - integer
+                - 'null'
+              minimum: 0
+              description: The line's events that counted nowhere; null when `aggregatedReason` says it can't be known.
+            reasons:
+              type:
+                - array
+              items:
+                type:
+                  - object
+                properties:
+                  events:
+                    type:
+                      - integer
+                    minimum: 0
+                    description: Events with this reason.
+                  exampleEvent:
+                    type:
+                      - string
+                      - 'null'
+                    minLength: 1
+                    maxLength: 255
+                    description: 'Null: reasons are counted from recorded outcomes, not from example events.'
+                  type:
+                    type:
+                      - string
+                    enum:
+                      - failed
+                      - skipped
+                      - held
+                      - outdated
+                      - noOrderLine
+                      - noActiveOrder
+                      - notBillable
+                      - reverted
+                      - usageNotRecorded
+                      - aggregated
+                      - settling
+                      - processing
+                      - notProcessed
+                    description: Why the events counted nowhere, as `notCounted.type` on an event's lineage. More values may be added.
+                required:
+                  - events
+                  - exampleEvent
+                  - type
+                additionalProperties: false
+              description: Not-counted events by reason, most first, each counted from its recorded outcome. Empty when a complete recorded breakdown is unavailable, including a period that began before `reasonsStartedAt`; reasons are never given for only part of the usage balance.
+            reasonsStartedAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: 'When Paid started recording why events didn''t count, which `reasons` are counted from. A line whose period began earlier gets no reasons: `reasons` is empty, while the rest of the line is explained. Null before any reasons are recorded. On complete multi-period explanations, reasonsUnavailable separately describes an unavailable breakdown.'
+            reasonsUnavailable:
+              type:
+                - string
+                - 'null'
+              description: 'For a multi-period explanation: null when every recorded reason is included, unavailable when a complete breakdown cannot be read, including usage that predates recorded reasons. Expect new values. Present on explanations spanning historical billing parts.'
+          required:
+            - aggregatedReason
+            - events
+            - reasons
+            - reasonsStartedAt
+          additionalProperties: false
+          description: The line's events that counted nowhere, and why.
+        orderLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The order line's `ordl_` ID; null for a line created before order lines had one.
+        otherLines:
+          type:
+            - array
+          items:
+            type:
+              - object
+            properties:
+              events:
+                type:
+                  - integer
+                minimum: 0
+                description: Events traced to that line.
+              orderLine:
+                type:
+                  - string
+                  - 'null'
+                minLength: 1
+                maxLength: 255
+                description: The order line's `ordl_` ID, or null.
+              usageLine:
+                type:
+                  - string
+                minLength: 1
+                maxLength: 255
+                description: 'The usage line''s ul_ ID: one usage balance, retained across order amendments and billing-date changes. A stored ID can include several recorded billing periods. Stored ul_ IDs are returned once the org’s usage line identity backfill is complete; until then the legacy IDs are returned.'
+            required:
+              - events
+              - orderLine
+              - usageLine
+            additionalProperties: false
+          description: Other usage lines the same events counted on, most events first. Once the org's usage line identity backfill is complete, every explanation includes every related line, never truncated; until then a single-period explanation lists up to 100.
+        otherLinesTruncated:
+          type:
+            - boolean
+          description: '`true` when `otherLines` stops at 100, which happens only until the org''s usage line identity backfill is complete. Always `false` after it.'
+        period:
+          type:
+            - object
+          properties:
+            endsAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: End of the usage period; null when billing has no record of it.
+            startsAt:
+              type:
+                - string
+              format: date-time
+              description: Start of the usage period.
+          required:
+            - endsAt
+            - startsAt
+          additionalProperties: false
+          description: The usage balance's current billing period. Quantities and counts cover the whole usage balance, including earlier recorded billing periods.
+        quantity:
+          $ref: '#/components/schemas/EventLineageUsageLineQuantity'
+        settlement:
+          $ref: '#/components/schemas/EventLineageSettlement'
+        status:
+          type:
+            - string
+            - 'null'
+          enum:
+            - collecting
+            - billed
+            - skipped
+            - null
+          description: '`collecting` while the period is open, `billed` once it''s on an invoice, `skipped` when it settled with nothing to bill; null when billing has no record of the period.'
+        untraced:
+          type:
+            - object
+          properties:
+            events:
+              type:
+                - integer
+                - 'null'
+              minimum: 0
+              description: Events billing counted that can't be traced one by one; null when billing has no record of the period.
+            openingBalance:
+              $ref: '#/components/schemas/Quantity'
+          required:
+            - events
+            - openingBalance
+          additionalProperties: false
+          description: 'What billing counted that the trace can''t show: events it can''t trace one by one, and `openingBalance`, a quantity carried in with no events behind it.'
+        usageLine:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The usage line''s ul_ ID: one usage balance, retained across order amendments and billing-date changes. A stored ID can include several recorded billing periods. Stored ul_ IDs are returned once the org’s usage line identity backfill is complete; until then the legacy IDs are returned.'
+        billingPeriods:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageUsageLineBillingPeriod'
+          description: Every recorded billing period for a usage line whose order or billing dates changed, without truncation. Present for a complete explanation spanning historical billing parts; the top-level invoice and settlement describe its current billing period.
+        order:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The usage line's order, whose next invoice can be previewed. Present while lineage money is enabled.
+          example: ord_5Kp2Wz
+      required:
+        - asOf
+        - billedEvents
+        - byEventName
+        - countedAfterInvoice
+        - credits
+        - eventName
+        - events
+        - invoice
+        - invoiceLine
+        - notCounted
+        - orderLine
+        - otherLines
+        - otherLinesTruncated
+        - period
+        - quantity
+        - settlement
+        - status
+        - untraced
+        - usageLine
+      additionalProperties: false
+      title: EventLineageUsageLine
+      description: With the usageLine filter, that usage line explained; null when usageLineUnavailable says why it cannot be shown.
+    EventLineageSummary:
+      type:
+        - object
+        - 'null'
+      properties:
+        asOf:
+          type:
+            - string
+          format: date-time
+          description: The summary counts events received before this. With a not-counted breakdown, it's when billing's outcomes are settled, some 20 minutes back, so events still being processed are left out rather than counted as lost; the page's rows can be newer.
+        byEventName:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/EventLineageEventNameCounts'
+          description: Where each event name's events went.
+        credits:
+          type:
+            - array
+            - 'null'
+          items:
+            $ref: '#/components/schemas/EventLineageCreditTotal'
+          description: Credits the selected events spent, per currency; null when the filters are too wide to sum.
+        events:
+          type:
+            - integer
+          minimum: 0
+          description: Every event the filters select, received before `asOf`.
+        notCounted:
+          type:
+            - array
+            - 'null'
+          items:
+            type:
+              - object
+            properties:
+              events:
+                type:
+                  - integer
+                minimum: 0
+                description: Events with this reason.
+              type:
+                type:
+                  - string
+                enum:
+                  - failed
+                  - skipped
+                  - held
+                  - outdated
+                  - noOrderLine
+                  - noActiveOrder
+                  - notBillable
+                  - reverted
+                  - usageNotRecorded
+                  - aggregated
+                  - settling
+                  - processing
+                  - notProcessed
+                description: Why the events counted nowhere, as `notCounted.type` on an event's lineage. More values may be added.
+            required:
+              - events
+              - type
+            additionalProperties: false
+          description: Not-counted events by reason, most first, each counted from its recorded outcome. Set only with `status=notCounted`; null otherwise, or when they can't be counted. Outcomes are recorded from a set date on, so such a summary needs `timestamp[gte]` on the hour and no earlier than that date (the error names it), and `timestamp[lt]`, if set, on the hour.
+        usageLine:
+          $ref: '#/components/schemas/EventLineageUsageLine'
+        voided:
+          $ref: '#/components/schemas/EventLineageSummaryVoidedCounts'
+        usageLineUnavailable:
+          type:
+            - string
+            - 'null'
+          description: 'Why usageLine is null: notRequested (select a usageLine filter), unavailable (recorded details cannot be read completely), updating (the explanation is behind billing''s records; ask again shortly), notSettled (billing has no settlement for a period it shows as settled) or billingUnavailable (billing couldn''t answer). The former multiplePeriods value is no longer returned. Null when a summary is returned. Expect new values. Present when money explanations are enabled.'
+      required:
+        - asOf
+        - byEventName
+        - credits
+        - events
+        - notCounted
+        - usageLine
+        - voided
+      additionalProperties: false
+      title: EventLineageSummary
+      description: Counts over every event the filters select.
     CreatePaymentAllocationRequest:
       type:
         - object
@@ -14897,6 +16724,916 @@ components:
         - op
         - value
       additionalProperties: false
+    EventLineageNotCountedSettling:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - settling
+          description: The event is waiting for its aggregate cell to settle.
+      required:
+        - type
+      additionalProperties: false
+      description: An aggregate cell that has not settled yet.
+    EventLineageNotCountedFailed:
+      type:
+        - object
+      properties:
+        failed:
+          type:
+            - object
+          properties:
+            occurredAt:
+              type:
+                - string
+              format: date-time
+              description: When billing refused it.
+            reason:
+              type:
+                - string
+              description: Billing's reason, in its own words as it recorded the refusal, as in `history`. When billing no longer keeps that record, a short summary of the reason.
+            step:
+              type:
+                - string
+              enum:
+                - validation
+                - product
+                - customer
+                - user
+                - order
+                - orderLine
+                - postActions
+                - creditSpend
+                - unrecorded
+              description: 'Where billing refused the event: the check that failed, or `unrecorded` when it failed without saying where. More values may be added.'
+          required:
+            - occurredAt
+            - reason
+            - step
+          additionalProperties: false
+          description: Why billing refused the event on an order line.
+        type:
+          type:
+            - string
+          enum:
+            - failed
+          description: Billing refused the event.
+      required:
+        - failed
+        - type
+      additionalProperties: false
+    EventLineageNotCountedSkipped:
+      type:
+        - object
+      properties:
+        skipped:
+          type:
+            - object
+          properties:
+            occurredAt:
+              type:
+                - string
+              format: date-time
+              description: When billing skipped it.
+            reason:
+              type:
+                - string
+              description: Why billing skipped it.
+          required:
+            - occurredAt
+            - reason
+          additionalProperties: false
+          description: The skip.
+        type:
+          type:
+            - string
+          enum:
+            - skipped
+          description: Billing skipped the event on purpose.
+      required:
+        - skipped
+        - type
+      additionalProperties: false
+    EventLineageNotCountedHeld:
+      type:
+        - object
+      properties:
+        held:
+          type:
+            - object
+          properties:
+            heldAt:
+              type:
+                - string
+              format: date-time
+              description: When billing started holding it.
+            identifier:
+              type:
+                - string
+              description: The customer unit identifier the event was sent with, which has not resolved yet.
+            expiresAt:
+              type:
+                - string
+              format: date-time
+              description: When the hold becomes eligible to be marked outdated, 90 days after receipt. The event stays held until that transition is recorded.
+          required:
+            - heldAt
+            - identifier
+          additionalProperties: false
+          description: The hold.
+        type:
+          type:
+            - string
+          enum:
+            - held
+          description: Held until its customer unit is resolved; release resumes processing and does not mean it has been billed.
+      required:
+        - held
+        - type
+      additionalProperties: false
+    EventLineageNotCountedOutdated:
+      type:
+        - object
+      properties:
+        outdated:
+          type:
+            - object
+          properties:
+            expiresAt:
+              type:
+                - string
+              format: date-time
+              description: When the hold became eligible to be marked outdated, 90 days after receipt.
+            heldAt:
+              type:
+                - string
+              format: date-time
+              description: When billing started holding it.
+            identifier:
+              type:
+                - string
+              description: The unresolved customer unit identifier the event was sent with.
+            outdatedAt:
+              type:
+                - string
+              format: date-time
+              description: When the hold was recorded as outdated.
+          required:
+            - expiresAt
+            - heldAt
+            - identifier
+            - outdatedAt
+          additionalProperties: false
+          description: The outdated hold.
+        type:
+          type:
+            - string
+          enum:
+            - outdated
+          description: The hold was marked outdated and cannot be released, even if the customer unit is later created. More values may be added.
+      required:
+        - outdated
+        - type
+      additionalProperties: false
+    EventLineageNotCountedNoActiveOrder:
+      type:
+        - object
+      properties:
+        noActiveOrder:
+          $ref: '#/components/schemas/EventLineageNoActiveOrder'
+        type:
+          type:
+            - string
+          enum:
+            - noActiveOrder
+          description: The customer had no active order when billing processed the event.
+      required:
+        - noActiveOrder
+        - type
+      additionalProperties: false
+    EventLineageNotCountedNoOrderLine:
+      type:
+        - object
+      properties:
+        noOrderLine:
+          type:
+            - object
+          properties:
+            occurredAt:
+              type:
+                - string
+                - 'null'
+              format: date-time
+              description: When billing processed it; null when billing did not record the time.
+          required:
+            - occurredAt
+          additionalProperties: false
+          description: The processing.
+        type:
+          type:
+            - string
+          enum:
+            - noOrderLine
+          description: Billing processed the event, but no order line of its customer prices its event name.
+      required:
+        - noOrderLine
+        - type
+      additionalProperties: false
+    EventLineageNotCountedAggregated:
+      type:
+        - object
+      properties:
+        aggregated:
+          type:
+            - object
+          properties:
+            reason:
+              type:
+                - string
+              enum:
+                - aggregateMeter
+                - settlementOnly
+                - untracedUsage
+                - unresolvedMeterInputs
+              description: 'Why events can''t be traced one at a time: an aggregate meter prices the line, the line is billed at settlement, the line has usage billing cannot trace to events, or a meter''s inputs could not be resolved. More values may be added.'
+          required:
+            - reason
+          additionalProperties: false
+          description: The aggregation.
+        type:
+          type:
+            - string
+          enum:
+            - aggregated
+          description: Its event name feeds a line billed in aggregate, so it can't be traced to that line one event at a time.
+      required:
+        - aggregated
+        - type
+      additionalProperties: false
+    EventLineageNotCountedNotBillable:
+      type:
+        - object
+      properties:
+        notBillable:
+          type:
+            - object
+          properties:
+            occurredAt:
+              type:
+                - string
+              format: date-time
+              description: When billing tracked it.
+          required:
+            - occurredAt
+          additionalProperties: false
+          description: The tracking.
+        type:
+          type:
+            - string
+          enum:
+            - notBillable
+          description: Its customer unit wasn't billable when it arrived, so billing tracked its usage without charging for it.
+      required:
+        - notBillable
+        - type
+      additionalProperties: false
+    EventLineageNotCountedReverted:
+      type:
+        - object
+      properties:
+        reverted:
+          type:
+            - object
+          properties:
+            revertedAt:
+              type:
+                - string
+              format: date-time
+              description: When billing took it off its last line.
+          required:
+            - revertedAt
+          additionalProperties: false
+          description: The revert.
+        type:
+          type:
+            - string
+          enum:
+            - reverted
+          description: It counted on a usage line, but billing took it off again, by an order change or a correction, and it counts on none now.
+      required:
+        - reverted
+        - type
+      additionalProperties: false
+    EventLineageNotCountedUsageNotRecorded:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - usageNotRecorded
+          description: Billing processed it onto an order line, but recorded no usage for it 15 minutes or more later.
+      required:
+        - type
+      additionalProperties: false
+    EventLineageNotCountedProcessing:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - processing
+          description: 'Billing hasn''t finished with the event yet: it arrived under 10 minutes ago, or is on its way onto a line. Read it again shortly.'
+      required:
+        - type
+      additionalProperties: false
+    EventLineageNotCountedNotProcessed:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - notProcessed
+          description: Billing has no record of the event 10 minutes or more after it arrived.
+      required:
+        - type
+      additionalProperties: false
+    EventLineageNotCountedVoided:
+      type:
+        - object
+      properties:
+        type:
+          type:
+            - string
+          enum:
+            - voided
+          description: The event was voided, so billing counts it on no usage line, whatever it did with it before. `history` says who voided it and why.
+        voided:
+          type:
+            - object
+          properties:
+            voidedAt:
+              type:
+                - string
+              format: date-time
+              description: When the event was voided.
+          required:
+            - voidedAt
+          additionalProperties: false
+          description: The void.
+      required:
+        - type
+        - voided
+      additionalProperties: false
+    EventLineageHistoryEntryReceived:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - received
+          description: Paid received the event.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryFailed:
+      type:
+        - object
+      properties:
+        failed:
+          type:
+            - object
+          properties:
+            reason:
+              type:
+                - string
+                - 'null'
+              description: Billing's reason, in plain words; null once billing no longer keeps it (90 days).
+            step:
+              type:
+                - string
+              enum:
+                - validation
+                - product
+                - customer
+                - user
+                - order
+                - orderLine
+                - postActions
+                - creditSpend
+                - unrecorded
+              description: 'Where billing refused the event: the check that failed, or `unrecorded` when it failed without saying where. More values may be added.'
+          required:
+            - reason
+            - step
+          additionalProperties: false
+          description: The refusal.
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - failed
+          description: Billing refused the event.
+      required:
+        - failed
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntrySkipped:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        skipped:
+          type:
+            - object
+          properties:
+            reason:
+              type:
+                - string
+                - 'null'
+              description: Why billing skipped it; null once billing no longer keeps it (90 days).
+          required:
+            - reason
+          additionalProperties: false
+          description: The skip.
+        type:
+          type:
+            - string
+          enum:
+            - skipped
+          description: Billing skipped the event on purpose.
+      required:
+        - occurredAt
+        - skipped
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryHeld:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - held
+          description: Billing held the event because its customer unit had not resolved.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryReleased:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - released
+          description: The customer unit resolved, and the event was released to resume processing; this does not mean it has been billed.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryReplayed:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        replayed:
+          type:
+            - object
+          properties:
+            trigger:
+              type:
+                - string
+              enum:
+                - operation
+                - orderActivation
+                - other
+              description: 'What replayed it: `operation` a reprocessing run, such as a backfill after a fix, `orderActivation` its order activating, `other` anything else. More values may be added.'
+          required:
+            - trigger
+          additionalProperties: false
+          description: The replay.
+        type:
+          type:
+            - string
+          enum:
+            - replayed
+          description: Billing processed the event again.
+      required:
+        - occurredAt
+        - replayed
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryReplaced:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - replaced
+          description: Billing removed the event so that it could be sent again under a new ID; it counts nowhere from here.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryProcessed:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - processed
+          description: Billing processed the event onto an order line, before it counted there.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryNoActiveOrder:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - noActiveOrder
+          description: The customer had no active order when billing processed the event.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryNoOrderLine:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - noOrderLine
+          description: Billing processed the event, but no order line prices its event name.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryNotBillable:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - notBillable
+          description: Billing processed the event onto a line it tracks but doesn't bill.
+      required:
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryCounted:
+      type:
+        - object
+      properties:
+        counted:
+          type:
+            - object
+          properties:
+            orderLine:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The order line's `ordl_` ID; null for a line created before order lines had one.
+            quantity:
+              $ref: '#/components/schemas/EventLineageHistoryQuantity'
+            usageLine:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The usage line's `ul_` ID; null for a line the event no longer counts on, whose period billing doesn't keep.
+          required:
+            - orderLine
+            - quantity
+            - usageLine
+          additionalProperties: false
+          description: The line and what the event added to it, in the line's unit.
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - counted
+          description: The event counted on a usage line.
+      required:
+        - counted
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryRemoved:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        removed:
+          type:
+            - object
+          properties:
+            orderLine:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The order line's `ordl_` ID; null for a line created before order lines had one.
+            usageLine:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The usage line's `ul_` ID; null for a line the event no longer counts on, whose period billing doesn't keep.
+          required:
+            - orderLine
+            - usageLine
+          additionalProperties: false
+          description: The line it was taken off.
+        type:
+          type:
+            - string
+          enum:
+            - removed
+          description: Billing took the event off a line it had counted on, by a revert or a move to another line or period.
+      required:
+        - occurredAt
+        - removed
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntrySpent:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        spent:
+          type:
+            - object
+          properties:
+            amount:
+              type:
+                - string
+              pattern: ^\d+(\.\d{1,15})?$
+              description: An exact non-negative credit amount, up to 15 fractional places.
+            creditCurrency:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: The credit currency's ID.
+          required:
+            - amount
+            - creditCurrency
+          additionalProperties: false
+          description: The spend.
+        type:
+          type:
+            - string
+          enum:
+            - spent
+          description: The event spent credits.
+      required:
+        - occurredAt
+        - spent
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryInvoiced:
+      type:
+        - object
+      properties:
+        invoiced:
+          type:
+            - object
+          properties:
+            invoice:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The invoice's `inv_` ID.
+            invoiceLine:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The invoice line's `invl_` ID.
+            usageLine:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: 'The usage line''s ul_ ID: one usage balance, retained across order amendments and billing-date changes. A stored ID can include several recorded billing periods. Stored ul_ IDs are returned once the org’s usage line identity backfill is complete; until then the legacy IDs are returned.'
+          required:
+            - invoice
+            - invoiceLine
+            - usageLine
+          additionalProperties: false
+          description: The invoice that billed it.
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - invoiced
+          description: An issued invoice billed a line the event counted on.
+      required:
+        - invoiced
+        - occurredAt
+        - type
+      additionalProperties: false
+    EventLineageHistoryEntryVoided:
+      type:
+        - object
+      properties:
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - voided
+          description: 'The event was voided: billing took it off every usage line it counted on and gave back the credits it spent.'
+        voided:
+          type:
+            - object
+          properties:
+            by:
+              type:
+                - string
+              enum:
+                - apiKey
+                - dashboardUser
+                - staff
+                - system
+              description: 'Who voided it: `apiKey` a call with one of your API keys, `dashboardUser` someone in your dashboard, `staff` Paid''s support team, `system` Paid itself. More values may be added.'
+            chargesVoided:
+              type:
+                - boolean
+              description: Whether the void also voided the charges the event fed, rather than the event alone.
+            reason:
+              type:
+                - string
+                - 'null'
+              description: The reason given for the void, or null.
+          required:
+            - by
+            - chargesVoided
+            - reason
+          additionalProperties: false
+          description: The void.
+      required:
+        - occurredAt
+        - type
+        - voided
+      additionalProperties: false
+    EventLineageHistoryEntryCreditsReturned:
+      type:
+        - object
+      properties:
+        creditsReturned:
+          type:
+            - object
+          properties:
+            amount:
+              type:
+                - string
+              pattern: ^\d+(\.\d{1,15})?$
+              description: An exact non-negative credit amount, up to 15 fractional places.
+            creditCurrency:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: The credit currency's ID.
+            forfeited:
+              type:
+                - boolean
+              description: 'False for credits given back to the grant they were spent from. True for credits the grant could not take back, because it had ended or expired: they are lost.'
+          required:
+            - amount
+            - creditCurrency
+            - forfeited
+          additionalProperties: false
+          description: The credits.
+        occurredAt:
+          type:
+            - string
+          format: date-time
+          description: When it happened.
+        type:
+          type:
+            - string
+          enum:
+            - creditsReturned
+          description: 'The event''s void reversed credits it had spent: one entry for what went back to the grant, one for what the grant could no longer take back.'
+      required:
+        - creditsReturned
+        - occurredAt
+        - type
+      additionalProperties: false
     PaymentMethodSetupProcessorInputStripe:
       type:
         - object
@@ -15430,6 +18167,8 @@ tags:
     x-displayName: Customer units
   - name: customers
     x-displayName: Customers
+  - name: events
+    x-displayName: Events
   - name: invoices
     x-displayName: Invoices
   - name: payment-allocations

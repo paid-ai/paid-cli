@@ -39,6 +39,8 @@ paid customers create  POST /customers
 paid customers list  GET /customers
 paid customers retrieve  GET /customers/{customer}
 paid customers update  PATCH /customers/{customer}
+paid events lineages  GET /events/lineage
+paid events retrieve-lineage  GET /events/{event}/lineage
 paid invoices lineages  GET /invoices/lineage
 paid payment-allocations create  POST /payment-allocations
 paid payment-allocations list  GET /payment-allocations

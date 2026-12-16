@@ -1057,6 +1057,7 @@ Resources:
   customer-aliases         list · create · update · delete · archive · +2
   customer-units           list · create · update · archive · retrieve
   customers                list · create · update · archive · retrieve
+  events                   lineages · retrieve-lineage
   invoices                 lineages
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
@@ -1189,6 +1190,7 @@ Resources:
   customer-aliases         list · create · update · delete · archive · +2
   customer-units           list · create · update · archive · retrieve
   customers                list · create · update · archive · retrieve
+  events                   lineages · retrieve-lineage
   invoices                 lineages
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
@@ -10322,6 +10324,423 @@ exports[`the CLI's commands > paid customers update > shorthand and -d 1`] = `
       },
       "method": "PATCH",
       "url": "/v1/customers/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events lineages > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events lineages > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/lineage?cursor=v_cursor&customer=v_customer&eventName=v_eventName&expand=v_expand&include=summary&invoice=v_invoice&invoiceLine=v_invoiceLine&limit=v_limit&outcome=held&status=counted&timestamp%5Bgte%5D=v_timestamp%5Bgte%5D&timestamp%5Blt%5D=v_timestamp%5Blt%5D&usageLine=v_usageLine",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events lineages > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid events lineages [options]
+
+List event lineages
+
+Options:
+  --cursor <value>          query parameter.
+  --customer <value>        query parameter.
+  --event-name <value>      query parameter.
+  --expand <value>          query parameter.
+  --include <value>         query parameter. One of: summary.
+  --invoice <value>         query parameter.
+  --invoice-line <value>    query parameter.
+  --limit <value>           query parameter.
+  --outcome <value>         query parameter. One of: held, outdated,
+                            noOrderLine, noActiveOrder, notBillable, reverted,
+                            usageNotRecorded, settling, processing.
+  --status <value>          query parameter. One of: counted, notCounted,
+                            voided.
+  --timestamp[gte] <value>  query parameter.
+  --timestamp[lt] <value>   query parameter.
+  --usage-line <value>      query parameter.
+  -h, --help                Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid events lineages > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events lineages > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events lineages > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve-lineage > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/id_1/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve-lineage > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/id_1/lineage?expand=v_expand",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve-lineage > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid events retrieve-lineage [options] [event]
+
+Retrieve an event's lineage
+
+Arguments:
+  event             The event (or --event)
+
+Options:
+  --event <value>   path parameter. Required.
+  --expand <value>  query parameter.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve-lineage > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/missing_1/lineage",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve-lineage > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <event>
+  paid events retrieve-lineage <event>
+  paid events retrieve-lineage --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve-lineage > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "event_lineage=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/id_1/lineage",
     },
   ],
   "stderr": "",
