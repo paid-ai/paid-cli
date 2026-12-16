@@ -13979,6 +13979,10 @@ components:
               type:
                 - string
               description: Currency the rates below are priced in.
+            creditsCurrency:
+              type:
+                - string
+              description: Name of the credit currency of a credit-priced card. When set, each rate's unitAmount is a decimal credit amount per `per` units, not minor units, and currency is empty.
             rates:
               type:
                 - array
