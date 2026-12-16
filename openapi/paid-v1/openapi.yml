@@ -16999,7 +16999,7 @@ components:
         existingId:
           type:
             - string
-          description: On `resource_exists`, the Paid ID of the object that already holds the value.
+          description: 'The Paid ID of the object in the way: on `resource_exists`, the object that already holds the value. A code that sets it says so.'
         param:
           type:
             - string
@@ -35275,7 +35275,7 @@ components:
           description: The category of error.
         existingId:
           type: string
-          description: On `resource_exists`, the Paid ID of the object that already holds the value, when the API can name it.
+          description: 'The Paid ID of the object in the way, when the API can name it: on `resource_exists`, the object that already holds the value. A code that sets it says so.'
         param:
           type: string
           description: The request field or header the error relates to, when there is one.
