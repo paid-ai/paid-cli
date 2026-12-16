@@ -22,6 +22,8 @@ paid credit-grants create  POST /credit-grants
 paid credit-grants list  GET /credit-grants
 paid credit-grants retrieve  GET /credit-grants/{creditGrant}
 paid credit-grants void  POST /credit-grants/{creditGrant}/void
+paid credit-notes list  GET /credit-notes
+paid credit-notes retrieve  GET /credit-notes/{creditNote}
 paid credit-transactions list  GET /credit-transactions
 paid credit-transactions retrieve  GET /credit-transactions/{creditTransaction}
 paid currencies list  GET /currencies

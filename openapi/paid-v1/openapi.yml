@@ -9473,6 +9473,211 @@ paths:
       x-paid-beta: event_lineage=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: retrieveLineage
+  /credit-notes:
+    get:
+      description: Returns the account's credit notes, newest first, each with its lines. Filter by `customer`, `invoice`, `order`, `adjustment` or `status`. An unknown `customer`, `invoice`, `order` or `adjustment` is 400 `reference_not_found`. Every amount is an integer in minor units of the credit note's `currency` (cents for `usd`).
+      summary: List credit notes
+      tags:
+        - credit-notes
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_notes=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_notes=v1
+        - name: adjustment
+          in: query
+          description: Only credit notes with a line carrying this `adj_` adjustment's money.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: 'Only this customer''s credit notes: its `cus_` ID, your `externalId`, or one of its aliases.'
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: cus_W4bT3c
+        - name: invoice
+          in: query
+          description: Only credit notes issued against this `inv_` invoice. Credit applied to it from credit notes issued elsewhere (a negative invoice's, or customer credit applied when it was posted) isn't matched, so these can add up to less than the invoice's `amounts.credited`.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: order
+          in: query
+          description: Only this `ord_` order's credit notes.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: status
+          in: query
+          description: '`issued` from the moment it is created: a credit note has no drafts. `voided` once voided, which is final. Expect new values.'
+          schema:
+            type:
+              - string
+            enum:
+              - issued
+              - voided
+            example: issued
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditNoteList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listCreditNotes
+      x-paid-required-scopes:
+        - credit-notes:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_notes=v1
+      x-fern-sdk-group-name: credit-notes
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /credit-notes/{creditNote}:
+    get:
+      description: Returns one credit note and its lines by its `cn_` ID. Another account's credit note is 404 `resource_missing`, as an unknown one is. Every amount is an integer in minor units of the credit note's `currency` (cents for `usd`).
+      summary: Retrieve a credit note
+      tags:
+        - credit-notes
+      parameters:
+        - name: creditNote
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The credit note's `cn_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `credit_notes=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - credit_notes=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditNote'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveCreditNote
+      x-paid-required-scopes:
+        - credit-notes:read
+      x-paid-stability: public-beta
+      x-paid-beta: credit_notes=v1
+      x-fern-sdk-group-name: credit-notes
+      x-fern-sdk-method-name: retrieve
   /payment-allocations:
     post:
       description: Applies a succeeded payment to a finalized or written-off (`uncollectible`) invoice of the same customer, in the payment's currency. Leave out `amount` to pay what the invoice still owes, up to what's left of the payment. Paid spreads it across the invoice's open lines, and an invoice paid in full becomes `paid`; a written-off one paid in full is `finalized` again.
@@ -27510,6 +27715,306 @@ components:
       additionalProperties: false
       title: EventLineageSummary
       description: Counts over every event the filters select.
+    CreditNoteAmounts:
+      type:
+        - object
+      properties:
+        applied:
+          type:
+            - integer
+          description: How much of `total` has been applied to invoices.
+          example: 0
+        paidOut:
+          type:
+            - integer
+          description: How much of `total` was paid back to the customer.
+          example: 0
+        remaining:
+          type:
+            - integer
+          description: 'What''s left to apply or pay out: `total` − `applied` − `paidOut`, never below 0. 0 once the credit note is voided.'
+          example: 0
+        subtotal:
+          type:
+            - integer
+          description: What it credits before tax.
+          example: 0
+        tax:
+          type:
+            - integer
+          description: The tax it reverses.
+          example: 0
+        total:
+          type:
+            - integer
+          description: '`subtotal` + `tax`: the whole credit.'
+          example: 0
+      required:
+        - applied
+        - paidOut
+        - remaining
+        - subtotal
+        - tax
+        - total
+      additionalProperties: false
+      title: CreditNoteAmounts
+      description: Integers in minor units of the credit note's `currency`.
+    CreditNoteLineServicePeriod:
+      type:
+        - object
+        - 'null'
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: The midnight after the last day, in the account's billing timezone, exclusive.
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: The first day's midnight, in the account's billing timezone.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: CreditNoteLineServicePeriod
+      description: The days the line refunds, within the days of the invoice line it credits, in the account's billing timezone. Null when billing recorded none.
+    CreditNoteLineAmounts:
+      type:
+        - object
+      properties:
+        subtotal:
+          type:
+            - integer
+          description: What the line credits before tax.
+          example: 0
+        tax:
+          type:
+            - integer
+          description: The tax the line reverses.
+          example: 0
+        total:
+          type:
+            - integer
+          description: '`subtotal` + `tax`.'
+          example: 0
+      required:
+        - subtotal
+        - tax
+        - total
+      additionalProperties: false
+      title: CreditNoteLineAmounts
+      description: Integers in minor units of the credit note's `currency`.
+    CreditNoteLine:
+      type:
+        - object
+      properties:
+        adjustment:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `adj_` adjustment whose money the line carries, or null. Set when the line credits a period that had late usage, which only an `adjustment` credit note does. A usage correction that only takes back usage voided after its period was invoiced names none.
+          example: null
+        amounts:
+          $ref: '#/components/schemas/CreditNoteLineAmounts'
+        description:
+          type:
+            - string
+            - 'null'
+          description: What the buyer sees on the line, or null when none was stored.
+          example: Contract review pages (2027 MSA)
+        invoiceLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `invl_` invoice line it credits, or null when it credits no single line (a credit note from a negative invoice, or one made in the dashboard with no invoice).
+          example: invl_2Hc9Ms
+        quantity:
+          type:
+            - string
+            - 'null'
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Units credited, as a decimal string, or null when the line credits an amount rather than units. Whole numbers today; expect fractions once credit notes can credit fractional usage.
+          example: null
+        servicePeriod:
+          $ref: '#/components/schemas/CreditNoteLineServicePeriod'
+      required:
+        - adjustment
+        - amounts
+        - description
+        - invoiceLine
+        - quantity
+        - servicePeriod
+      additionalProperties: false
+      title: CreditNoteLine
+      description: One line of a credit note.
+    CreditNote:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The credit note's ID.
+          example: cn_4Tz8Qe
+        object:
+          type:
+            - string
+          enum:
+            - creditNote
+          description: The type of object. Always `creditNote`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        amounts:
+          $ref: '#/components/schemas/CreditNoteAmounts'
+        currency:
+          type:
+            - string
+          description: Lowercase ISO 4217 currency code, e.g. `usd`.
+          example: usd
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `cus_` customer credited.
+          example: cus_9Aa2Bc
+        invoice:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `inv_` invoice it credits, or null for a credit note with no invoice (`source` is `negativeInvoice` or `manual`).
+          example: inv_7Rk2Pd
+        lines:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CreditNoteLine'
+          description: Every line, in the order they were issued.
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        memo:
+          type:
+            - string
+            - 'null'
+          description: The note printed on the document, or null.
+          example: Service credit for the 14–15 January outage
+        number:
+          type:
+            - string
+            - 'null'
+          description: The legal number from the account's credit note sequence. Never reused. Null on the few credit notes stored without one.
+          example: CN-0007
+        order:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `ord_` order it belongs to, or null.
+          example: ord_5Kp2Wz
+        reason:
+          type:
+            - string
+          enum:
+            - billingError
+            - disputedOutcome
+            - serviceIssue
+            - priceAdjustment
+            - goodwill
+            - orderChange
+            - usageCorrection
+            - other
+          description: 'Why it was issued, as printed on the document. `orderChange` and `usageCorrection` are billing''s own: an order change that left an invoice below zero, and usage of an invoiced period that went down (late usage taken back, or usage voided after the period was invoiced). Expect new values.'
+          example: serviceIssue
+        source:
+          type:
+            - string
+          enum:
+            - invoice
+            - negativeInvoice
+            - adjustment
+            - manual
+          description: 'What issued it. `invoice`: created against an issued invoice. `negativeInvoice`: billing turned an invoice that came to less than zero into this credit note, with no invoice of its own. `adjustment`: billing credited an already invoiced period when its usage went down, whether late usage was taken back or usage billed on time was voided after the period was invoiced. A line names the `adj_` adjustment when the period it credits had late usage; a correction that only takes back voided usage names none. `manual`: created in the dashboard with no invoice. Expect new values.'
+          example: invoice
+        status:
+          type:
+            - string
+          enum:
+            - issued
+            - voided
+          description: '`issued` from the moment it is created: a credit note has no drafts. `voided` once voided, which is final. Expect new values.'
+          example: issued
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+      required:
+        - id
+        - object
+        - createdAt
+        - amounts
+        - currency
+        - customer
+        - invoice
+        - lines
+        - livemode
+        - memo
+        - number
+        - order
+        - reason
+        - source
+        - status
+        - updatedAt
+      additionalProperties: false
+      title: CreditNote
+      description: A numbered legal document that reduces what a customer owes, or holds that amount as credit for their later invoices. It never edits the invoice it credits. Issued when created; `createdAt` is its issue date.
+    CreditNoteList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CreditNote'
+          description: The credit notes on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: CreditNoteList
+      description: A page of a list, newest first.
     CreatePaymentAllocationRequest:
       type:
         - object
@@ -38519,6 +39024,8 @@ tags:
     x-displayName: Credit currencies
   - name: credit-grants
     x-displayName: Credit grants
+  - name: credit-notes
+    x-displayName: Credit notes
   - name: credit-transactions
     x-displayName: Credit transactions
   - name: currencies
