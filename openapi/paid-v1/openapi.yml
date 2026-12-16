@@ -9129,6 +9129,8 @@ components:
             - `unknown_beta`: `Paid-Beta` names a beta that does not exist, or is malformed.
             - `beta_not_enabled`: The account is not enrolled in this private beta.
             - `idempotency_key_required`: The operation requires an Idempotency-Key, and the request did not send one.
+            - `meter_measure_changed`: A rate card version moves a meter to a later version in which a measure the earlier versions price is gone, or is calculated another way (a count became a sum, say). `param` is `meters`.
+            - `meter_version_tiered_rate`: A rate card version moves a meter to a later version while one of its rates prices that meter with graduated or volume tiers over the billing period. Tier progress can't yet carry across a meter version, so the move would start the tiers again mid-period. `param` is `meters`.
             - `beta_header_required`: A beta endpoint or field was used without opting in.
             - `invalid_idempotency_key`: `Idempotency-Key` is empty, longer than 255 characters, or not printable ASCII.
             - `idempotency_key_reused`: The `Idempotency-Key` was already used with a different request.
