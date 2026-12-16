@@ -13959,6 +13959,95 @@ components:
           type:
             - number
           description: Revenue share rate in basis points (100 is 1%).
+        rateCard:
+          type:
+            - object
+          properties:
+            key:
+              type:
+                - string
+              description: Rate card key.
+            name:
+              type:
+                - string
+              description: Rate card name.
+            version:
+              type:
+                - number
+              description: Pinned rate card version.
+            currency:
+              type:
+                - string
+              description: Currency the rates below are priced in.
+            rates:
+              type:
+                - array
+              items:
+                type:
+                  - object
+                properties:
+                  key:
+                    type:
+                      - string
+                    description: Rate key.
+                  name:
+                    type:
+                      - string
+                    description: Rate name, when it has one.
+                  meter:
+                    type:
+                      - string
+                    description: Key of the meter the rate prices.
+                  measure:
+                    type:
+                      - string
+                    description: Key of the meter measure the rate prices.
+                  type:
+                    type:
+                      - string
+                    description: 'Rate type: perUnit, graduated or volume.'
+                  unitAmount:
+                    type:
+                      - string
+                    description: 'Price per Per units, in cents (minor currency units) as a decimal string: $0.005 is "0.5". For a perUnit rate.'
+                  per:
+                    type:
+                      - string
+                    description: How many units a price is quoted per.
+                  tiers:
+                    type:
+                      - array
+                    items:
+                      type:
+                        - object
+                      properties:
+                        upTo:
+                          type:
+                            - string
+                          description: Upper bound of the tier as a decimal string. Absent for the open last tier.
+                        unitAmount:
+                          type:
+                            - string
+                          description: 'Price per Per units in the tier, in cents (minor currency units) as a decimal string: $0.005 is "0.5".'
+                        flatAmountMinor:
+                          type:
+                            - number
+                          description: Flat amount charged for the tier, in cents (minor currency units).
+                      required:
+                        - unitAmount
+                    description: Price tiers of a graduated or volume rate.
+                required:
+                  - key
+                  - meter
+                  - measure
+                  - type
+              description: The rates the version prices usage at.
+          required:
+            - key
+            - name
+            - version
+            - rates
+          description: Pinned rate card and its rates, for a rate-card line. Rate-card lines have no single unit price.
       required:
         - quantity
       additionalProperties: true
