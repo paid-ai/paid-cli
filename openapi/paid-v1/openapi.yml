@@ -16457,6 +16457,7 @@ components:
             - `rollback_window_expired`: The account tried to move its pinned version back after the rollback window closed.
             - `unknown_beta`: `Paid-Beta` names a beta that does not exist, or is malformed.
             - `beta_not_enabled`: The account is not enrolled in this private beta.
+            - `feature_not_enabled`: The request uses an early-access feature the account doesn't have. `param` names the field that needs it.
             - `lineage_not_covered`: The event, invoice, invoice line, usage line or window is from before lineage covers it. Lineage covers events received from 2026-08-05; events not counted for want of an active order (`status=notCounted` with `outcome=noActiveOrder`) from 2026-11-02T18:00:00Z; and a not-counted breakdown (`include=summary` with `status=notCounted`) only the hours since Paid began recording one. `param` names what's outside; the message gives the start.
             - `idempotency_key_required`: The operation requires an Idempotency-Key, and the request did not send one.
             - `meter_measure_changed`: A rate card version moves a meter to a later version in which a measure the earlier versions price is gone, or is calculated another way (a count became a sum, say). `param` is `meters`.
