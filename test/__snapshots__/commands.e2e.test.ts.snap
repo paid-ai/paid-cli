@@ -1062,6 +1062,7 @@ Resources:
   events                   list · create · create-batch · lineages · +2
   invoices                 list · create · update · finalize · lineages · +10
   meters                   list · create · update · archive · +5
+  metrics                  query · views
   migrations               list · create · update · delete · cancel · +5
   orders                   list · create · update · delete · activate · +5
   payment-allocations      list · create · update · retrieve · void
@@ -1202,6 +1203,7 @@ Resources:
   events                   list · create · create-batch · lineages · +2
   invoices                 list · create · update · finalize · lineages · +10
   meters                   list · create · update · archive · +5
+  metrics                  query · views
   migrations               list · create · update · delete · cancel · +5
   orders                   list · create · update · delete · activate · +5
   payment-allocations      list · create · update · retrieve · void
@@ -51664,6 +51666,575 @@ exports[`the CLI's commands > paid meters versions > required 1`] = `
       },
       "method": "GET",
       "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"view":"v_view"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "metrics=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/metrics/query",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"aggregations":{"k":"v","n":1},"elapsed":{"k":"v","n":1},"endsAt":"v_ends-at","filters":{"k":"v","n":1},"granularity":"hour","groupBy":["a b","c"],"groupLimit":42.5,"key":{"k":"v","n":1},"rankBy":{"k":"v","n":1},"startsAt":"v_starts-at","view":"v_view"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/metrics/query",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid metrics query [options] [body...]
+
+Query metrics
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --view <value>           Required. The view to read, by the \`key\` \`GET
+                           /v1/metrics/views\` lists: \`events\` (usage events),
+                           \`credits\` (credit spends, grants and expiry) or
+                           \`metadata\` (entities: one customer's events sharing a
+                           value of the payload key \`key\` names). More views may
+                           be added.
+  --aggregations <json>    The figures each row carries, 1 to 10, each pair
+                           once. Defaults to \`[{ "aggregation": "count" }]\`. On
+                           \`credits\`, a \`sum\` needs one credit currency: filter
+                           \`creditCurrency\` with \`eq\`, else \`invalid_request\`
+                           naming \`aggregations\`; or group by \`creditCurrency\`
+                           alone, with \`groupLimit\` at least the account's
+                           number of credit currencies, else \`invalid_request\`
+                           naming \`groupLimit\`. JSON, or set its fields with -d.
+  --elapsed <json>         The duration the field \`elapsed\` measures on
+                           \`metadata\`, between two of an entity's events by
+                           name. Only with \`view: "metadata"\`. Naming \`from\` or
+                           \`to\` needs \`key.from\`, holding the name. \`{}\`
+                           measures each entity from its first event to its
+                           last. JSON, or set its fields with -d.
+  --ends-at <value>        Exclusive end of the window, on a whole UTC hour and
+                           after \`startsAt\`. Leave it out to end at the first
+                           whole UTC hour after \`asOf\`, so the hour in progress
+                           is included.
+  --filters <json>         Conditions every counted event or credit movement
+                           meets, up to 20, all of which must hold. Any field of
+                           the view can be filtered on. On \`credits\`, no \`type\`
+                           filter reads spends, grants and expiry together.
+                           JSON, or set its fields with -d.
+  --granularity <value>    The length of each period. Leave it out to treat the
+                           whole window as one period. With it, the window holds
+                           at most 250 periods. One of: hour, day, week, month.
+  --group-by <value>       Fields to split the rows by, up to 20, each once. Any
+                           field of the view can be grouped by. Defaults to
+                           \`[]\`: one row per period. Repeat it for more.
+  --group-limit <number>   How many groups to keep, 1 to 10,000 without
+                           \`granularity\` and 1 to 1,000 with it (over is
+                           \`invalid_request\` naming \`groupLimit\`), ranked by
+                           \`rankBy\`, else by event (or movement) count, largest
+                           first, over the whole window, ties broken by the
+                           stored value. The rest fold into one remainder row
+                           per period, with \`remainder: true\` and every \`group\`
+                           value null. Defaults to 100. With \`groupBy\`,
+                           (\`groupLimit\` + 1) × periods can be at most 50,000
+                           rows; over it is \`invalid_request\` naming
+                           \`groupLimit\`.
+  --key <json>             The entity the \`metadata\` view folds events into.
+                           Required with \`view: "metadata"\`, and
+                           \`invalid_request\` naming \`key\` with any other view.
+                           JSON, or set its fields with -d.
+  --rank-by <json>         Which of the request's aggregations ranks the groups,
+                           and which way. Groups are ranked by that figure over
+                           the whole window (an \`avg\` as the window's sum over
+                           its count), ties broken by the stored value, a null
+                           figure (an \`avg\`, \`min\`, \`max\` or quantile over no
+                           numbers, or over no entity with a duration on
+                           \`elapsed\`) last either way: the first \`groupLimit\`
+                           are kept, and within a period rows come by that
+                           figure, then by group value, the remainder row last.
+                           Needs \`groupBy\`, and the pair must be one of
+                           \`aggregations\`; else \`invalid_request\` naming
+                           \`rankBy\`. Leave it out to rank by count, largest
+                           first. JSON, or set its fields with -d.
+  --starts-at <value>      Inclusive start of the window, on a whole UTC hour.
+                           Events count by their \`timestamp\`, when they
+                           happened; credit movements by when billing places
+                           them. Leave it out to start at the first hour the
+                           view holds data for the account; with \`endsAt\` left
+                           out too, the window is all time. The result's
+                           \`window\` says where it started.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  aggregations[][aggregation]  string
+  aggregations[][field]        string
+  elapsed[from]                string
+  elapsed[to]                  string
+  filters[][field]             string
+  filters[][op]                string
+  filters[][values]            list<string>
+  filters[][values[]]          string
+  key[field]                   string
+  key[fold]                    string
+  key[from]                    list<string>
+  key[from[]]                  string
+  rankBy[aggregation]          string
+  rankBy[direction]            string
+  rankBy[field]                string
+
+Example:
+  $ paid metrics query --view … -d aggregations[][aggregation]=…
+
+paid describe metrics query shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"view":"v_view"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/metrics/query",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --view
+  paid metrics query --view <value>
+  paid metrics query --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"view":"v_view"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/metrics/query",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics query > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"view":"v_view"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/metrics/query",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics views > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "metrics=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/metrics/views",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics views > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/metrics/views?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics views > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid metrics views [options]
+
+List metrics views
+
+Options:
+  --cursor <value>  query parameter.
+  --limit <value>   query parameter.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics views > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/metrics/views",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics views > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/metrics/views",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid metrics views > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "metrics=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/metrics/views",
     },
   ],
   "stderr": "",

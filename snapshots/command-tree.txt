@@ -77,6 +77,8 @@ paid meters retrieve  GET /meters/{meter}
 paid meters retrieve-version  GET /meters/{meter}/versions/{version}
 paid meters update  PATCH /meters/{meter}
 paid meters versions  GET /meters/{meter}/versions
+paid metrics query  POST /metrics/query
+paid metrics views  GET /metrics/views
 paid migrations cancel  POST /migrations/{migration}/cancel
 paid migrations commit  POST /migrations/{migration}/commit
 paid migrations create  POST /migrations

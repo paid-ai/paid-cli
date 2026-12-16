@@ -12453,6 +12453,167 @@ paths:
         cursor: $request.cursor
         next_cursor: $response.nextCursor
         results: $response.data
+  /metrics/query:
+    post:
+      description: 'Aggregates usage events (the `events` view) or credit movements (the `credits` view) over a window: counts, and on `credits` sums of `amount`, split by any field of the view and optionally by hour, day, week or month. Returns one result with every row and no cursor; a query that could return more than 50,000 rows (groups × periods) is refused before it runs with `invalid_request`, `param` naming what to narrow. Reads the narrowest pre-summed table that holds every grouped and filtered field (`eventName` aside), and raw events otherwise, with the window capped at 31 days, or 90 with a customer filter on a read by name; a `credits` query reads the credit ledger''s copy, about a minute behind it, with no window cap; a `metadata` query folds the raw events sharing a value of the payload key `key` names into entities, with the window capped at 31 days, or 90 with a customer filter. `readFrom` says which. A read, sent as a POST because the query is a structured body: it creates nothing and is safe to retry.'
+      summary: Query metrics
+      tags:
+        - metrics
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `metrics=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - metrics=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryMetricsRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsResult'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: queryMetrics
+      x-paid-required-scopes:
+        - metrics:read
+      x-paid-cli-command: metrics query
+      x-paid-stability: public-beta
+      x-paid-beta: metrics=v1
+      x-fern-sdk-group-name: metrics
+      x-fern-sdk-method-name: query
+      x-fern-idempotent: true
+  /metrics/views:
+    get:
+      description: 'Lists what a metrics query can read, `events`, `credits` and `metadata`: each view''s fields, the aggregations it supports, the field sets its pre-summed tables hold and the granularities it takes.'
+      summary: List metrics views
+      tags:
+        - metrics
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `metrics=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - metrics=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsViewList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listMetricsViews
+      x-paid-required-scopes:
+        - metrics:read
+      x-paid-stability: public-beta
+      x-paid-beta: metrics=v1
+      x-fern-sdk-group-name: metrics
+      x-fern-sdk-method-name: listViews
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
   /meters:
     post:
       description: Creates a meter at version 1. A meter turns raw events, or the derived events of an enrichment, into measures that a rate card prices. `inputs` names what the meter reads, `outputs.measures` what it calculates, and `outputs.dimensions` how every measure is split so that each value can have its own rate. A rate card names the meter by its `key`, which must be unique and cannot change.
@@ -30477,6 +30638,762 @@ components:
         - nextCursor
       title: MigrationOrderList
       description: A page of a list, newest first.
+    MetricsKey:
+      type:
+        - object
+      properties:
+        field:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The payload key whose value makes an entity, without the `payload.` prefix: a top-level key or a dotted path such as `run.id`, under the `events` view''s rules for payload keys. An event whose value for it is missing, empty, null, an object or an array is not in the view; a number or boolean reads as its JSON text.'
+          example: run_id
+        fold:
+          type:
+            - string
+          enum:
+            - latest
+            - earliest
+          description: 'Which event''s value an entity''s payload field takes when several of its events carry one: `latest` (the default), the latest non-empty value by arrival, or `earliest`, the earliest; ties by event ID, each event at its newest revision. It applies to every payload field of the request alike; `eventName`, `customer`, `credits` and the entity''s time are the same either way. More values may be added.'
+          example: earliest
+        from:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          minItems: 1
+          maxItems: 20
+          description: 'The event names an entity is made from, 1 to 20, each once: its fields, its `eventName` set and its first time come from its events of these names, so they decide which entities exist; the filters decide which are kept. Leave it out for every name that carried `field` in the window.'
+          example:
+            - workflow_run
+            - workflow
+      required:
+        - field
+      additionalProperties: false
+      title: MetricsKey
+      description: 'The entity the `metadata` view folds events into. Required with `view: "metadata"`, and `invalid_request` naming `key` with any other view.'
+      example:
+        field: run_id
+        from:
+          - workflow_run
+          - workflow
+    MetricsElapsed:
+      type:
+        - object
+      properties:
+        from:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The event name the duration starts at: the earliest effective time among the entity''s events of this name. One of `key.from`, which the request must send to name it. Leave it out to start at the entity''s first event read.'
+          example: workflow_step_completed
+        to:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The event name the duration ends at: the latest effective time among the entity''s events of this name. One of `key.from`, which the request must send to name it; it may be `from`''s own name. Leave it out to end at the entity''s last event read.'
+          example: workflow
+      additionalProperties: false
+      title: MetricsElapsed
+      description: 'The duration the field `elapsed` measures on `metadata`, between two of an entity''s events by name. Only with `view: "metadata"`. Naming `from` or `to` needs `key.from`, holding the name. `{}` measures each entity from its first event to its last.'
+      example:
+        from: workflow_step_completed
+        to: workflow
+    MetricsAggregationInput:
+      type:
+        - object
+      properties:
+        aggregation:
+          type:
+            - string
+          enum:
+            - count
+            - sum
+            - countDistinct
+            - avg
+            - min
+            - max
+            - p50
+            - p90
+            - p95
+            - p99
+          description: 'How rows are combined: `count` counts them (events, credit movements, or entities on `metadata`), or with a `payload.<key>` field the rows whose value is a number; `sum`, `avg`, `min`, `max` and the quantiles `p50`, `p90`, `p95` and `p99` take a numeric field (`payload.<key>` on every view, `amount` on `credits`, `credits` and `elapsed` on `metadata`; `count` of `elapsed` counts the entities with a duration), `p99` the number at nearest rank: the ⌈0.99·n⌉th of the n numbers, smallest first; `countDistinct` counts the distinct values of `field`, any field `groupBy` takes. A payload value is a number when it is a JSON number or a string holding one (`"42"`, `"1.5"`), of magnitude under 10^40; any other value is skipped, never an error. More values may be added.'
+          example: count
+        field:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The field to aggregate. Leave it out for `count` to count rows; every other aggregation needs one. The pair must be one the view lists; `sum`, `avg`, `min`, `max`, the quantiles and `count` take any `payload.<key>`, and `countDistinct` any field `groupBy` takes, a payload path the views list doesn't name included. On `metadata`, `elapsed` needs the request's `elapsed` object, else `invalid_request` naming this field.
+          example: payload.team_id
+      required:
+        - aggregation
+      additionalProperties: false
+      title: MetricsAggregationInput
+      description: One figure to compute for each row.
+      example:
+        aggregation: count
+    MetricsFilter:
+      type:
+        - object
+      properties:
+        field:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'A field of the view, as `GET /v1/metrics/views` lists it: a built-in such as `eventName`, `customer` or `product`, or, on `events`, a path into the event''s payload such as `payload.team_id`. A payload path the views list doesn''t name is accepted too. `credits` has `type`, `creditCurrency`, `customer`, `product`, `grantedBy`, `order`, `eventName`, `grantSource`, `grantCause`, `reason`, `grant` and `payload.<key>`, a field of the signal a spend paid for, and `amount`, which `sum`, `avg`, `min`, `max` and the quantiles take and a filter compares with `gt`, `gte`, `lt` or `lte`, but `groupBy` doesn''t; and the related fields `customer.name`, `customer.externalId`, `customer.status`, `product.name`, `product.externalId`, `grantedBy.name`, `grantedBy.externalId`, `order.name` and `order.externalId`, each the current value of the record its ID field names. On `credits`, `grantSource` (where the grant''s credits came from: `purchased`, `manual`, `promotion`, `lateUsage`), `grantCause` (what made the grant, such as `lateUsage`) and `grant` (its `cgr_` ID) describe the grant a movement moves credits on, and `reason` why the movement happened, named as a credit transaction''s `reason` is (`eventVoided`). On an account not yet on Paid''s new credit ledger, `grantSource`, `grantCause` and `grant` read `""` and `reason` reads as the old ledger records it. `events` also has `customer.name`, `customer.externalId`, `customer.status`, `product.name` and `product.externalId`, read through the event''s `customer` and `product`. `metadata` has `eventName` and `creditCurrency` (filters only), `customer` and its `customer.name`, `customer.externalId` and `customer.status`, `payload.<key>`, folded across the entity''s events, `credits`, which only `sum`, `avg`, `min`, `max` and the quantiles take, and `elapsed`, the seconds the request''s `elapsed` object measures per entity, which `count`, `sum`, `avg`, `min`, `max` and the quantiles take, `rankBy` ranks by and a filter compares with `gt`, `gte`, `lt` or `lte`, but `groupBy` and `countDistinct` don''t; a request names it only with the `elapsed` object.'
+          example: payload.team_id
+        op:
+          type:
+            - string
+          enum:
+            - eq
+            - ne
+            - in
+            - notIn
+            - gt
+            - gte
+            - lt
+            - lte
+            - startsWith
+            - notStartsWith
+            - eqField
+            - neField
+          description: '`eq` and `ne` compare with one value; `in` and `notIn` with a list. `gt`, `gte`, `lt` and `lte` compare a number with one value, on a numeric field only: `payload.<key>` on every view, read by the number rule `sum` reads by, `amount` on `credits` and `elapsed` on `metadata`, which takes no other operator, on either side; a value that is no number matches none of them, nor does an entity with no duration. `startsWith` keeps the values that begin with one non-empty value, exactly as written, case-sensitive, on `eventName`, `payload.<key>` (a number by its JSON text) and every related field the view takes (`customer.name`, …), by the record''s current value; never on an ID field (`customer`, `product`, `grantedBy`, `order`, `grant`). `notStartsWith` keeps the rest, on the same fields, a missing value (`""`) included. `eqField` and `neField` compare the field with another field of the same row, named by their one value as `groupBy` takes it: both read as text, so `7` equals `"7"` and a missing value is `""`; they take the fields `startsWith` takes, on both sides, but `eventName` on `metadata`. On `metadata` they compare the entity''s folded values, and the value may be `payload.<key.field>`, the entity''s key. More values may be added.'
+          example: ne
+        values:
+          type:
+            - array
+          items:
+            type:
+              - string
+            maxLength: 1024
+          minItems: 1
+          maxItems: 1000
+          description: 'The values to compare with, 1 to 1000; exactly one for `eq`, `ne`, `gt`, `gte`, `lt`, `lte`, `startsWith`, `notStartsWith`, `eqField` and `neField`. A comparison''s value is a decimal (`"10"`, `"-2.5"`, `"1e3"`), in seconds on `elapsed`; a `startsWith` or `notStartsWith` value can''t be empty; an `eqField` or `neField` value is the name of another field of the view, such as `payload.run_id`. A `customer`, `product`, `grantedBy` or `order` value takes a Paid ID or your own ID; a related field''s value (`customer.name`) is compared with the record''s current value exactly, case included; a `creditCurrency` value takes the credit currency''s `key`; a `type` value is `spend`, `grant` or `expire`. A value may be the empty string, which is how a missing or non-scalar payload value groups, and on `credits` how `product` and `order` read on a grant and on a spend with no usage line or a deleted one, and how a related field reads where its record has no value or there is no record. A `grant` value takes a credit grant''s `cgr_` ID, as `groupBy: ["grant"]` lists them; a value that names no credit grant of the account, one that isn''t a `cgr_` ID included, is refused with `reference_not_found`, as for `customer`, `product` and `order`. A `grant` value can''t be empty: `""` is how `grant` reads on the old ledger, names no grant and can''t be filtered on, as `grantedBy`''s `""` can''t. `grantSource`, `grantCause` and `reason` values are camelCase (`lateUsage`), as a credit transaction''s `reason` is, `""` where none is recorded; a value with an underscore is refused. A `grantedBy` value can''t be empty: a grant no product made groups under `""` but can''t be filtered on; ask for manual grants with `grantSource` `eq` `manual`.'
+          example:
+            - ingestion
+      required:
+        - field
+        - op
+        - values
+      additionalProperties: false
+      title: MetricsFilter
+      description: Keeps only the events or credit movements whose `field` matches.
+      example:
+        field: payload.trigger_source
+        op: ne
+        values:
+          - ingestion
+    MetricsRankBy:
+      type:
+        - object
+      properties:
+        aggregation:
+          type:
+            - string
+          enum:
+            - count
+            - sum
+            - countDistinct
+            - avg
+            - min
+            - max
+            - p50
+            - p90
+            - p95
+            - p99
+          description: 'How rows are combined: `count` counts them (events, credit movements, or entities on `metadata`), or with a `payload.<key>` field the rows whose value is a number; `sum`, `avg`, `min`, `max` and the quantiles `p50`, `p90`, `p95` and `p99` take a numeric field (`payload.<key>` on every view, `amount` on `credits`, `credits` and `elapsed` on `metadata`; `count` of `elapsed` counts the entities with a duration), `p99` the number at nearest rank: the ⌈0.99·n⌉th of the n numbers, smallest first; `countDistinct` counts the distinct values of `field`, any field `groupBy` takes. A payload value is a number when it is a JSON number or a string holding one (`"42"`, `"1.5"`), of magnitude under 10^40; any other value is skipped, never an error. More values may be added.'
+          example: count
+        direction:
+          default: desc
+          type:
+            - string
+          enum:
+            - desc
+            - asc
+          description: '`desc` (the default) keeps the groups with the largest figure, `asc` the smallest. On `credits` a spend is negative, so the biggest spenders by `sum` of `amount` are `asc`.'
+          example: desc
+        field:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The aggregation''s field, as in `aggregations`: left out for a `count` of rows. On `metadata`, `elapsed` ranks by a figure of the entities'' durations, and needs the request''s `elapsed` object, else `invalid_request` naming `rankBy.field`.'
+          example: payload.team_id
+      required:
+        - aggregation
+      additionalProperties: false
+      title: MetricsRankBy
+      description: 'Which of the request''s aggregations ranks the groups, and which way. Groups are ranked by that figure over the whole window (an `avg` as the window''s sum over its count), ties broken by the stored value, a null figure (an `avg`, `min`, `max` or quantile over no numbers, or over no entity with a duration on `elapsed`) last either way: the first `groupLimit` are kept, and within a period rows come by that figure, then by group value, the remainder row last. Needs `groupBy`, and the pair must be one of `aggregations`; else `invalid_request` naming `rankBy`. Leave it out to rank by count, largest first.'
+      example:
+        aggregation: sum
+        field: amount
+        direction: asc
+    QueryMetricsRequest:
+      type:
+        - object
+      properties:
+        view:
+          type:
+            - string
+          minLength: 1
+          maxLength: 128
+          description: 'The view to read, by the `key` `GET /v1/metrics/views` lists: `events` (usage events), `credits` (credit spends, grants and expiry) or `metadata` (entities: one customer''s events sharing a value of the payload key `key` names). More views may be added.'
+          example: events
+        aggregations:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsAggregationInput'
+          minItems: 1
+          maxItems: 10
+          description: 'The figures each row carries, 1 to 10, each pair once. Defaults to `[{ "aggregation": "count" }]`. On `credits`, a `sum` needs one credit currency: filter `creditCurrency` with `eq`, else `invalid_request` naming `aggregations`; or group by `creditCurrency` alone, with `groupLimit` at least the account''s number of credit currencies, else `invalid_request` naming `groupLimit`.'
+          example:
+            - aggregation: count
+        elapsed:
+          $ref: '#/components/schemas/MetricsElapsed'
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: Exclusive end of the window, on a whole UTC hour and after `startsAt`. Leave it out to end at the first whole UTC hour after `asOf`, so the hour in progress is included.
+          example: '2026-11-01T00:00:00Z'
+        filters:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsFilter'
+          maxItems: 20
+          description: Conditions every counted event or credit movement meets, up to 20, all of which must hold. Any field of the view can be filtered on. On `credits`, no `type` filter reads spends, grants and expiry together.
+          example:
+            - field: payload.trigger_source
+              op: ne
+              values:
+                - ingestion
+        granularity:
+          type:
+            - string
+          enum:
+            - hour
+            - day
+            - week
+            - month
+          description: The length of each period. Leave it out to treat the whole window as one period. With it, the window holds at most 250 periods.
+          example: day
+        groupBy:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            description: 'A field of the view, as `GET /v1/metrics/views` lists it: a built-in such as `eventName`, `customer` or `product`, or, on `events`, a path into the event''s payload such as `payload.team_id`. A payload path the views list doesn''t name is accepted too. `credits` has `type`, `creditCurrency`, `customer`, `product`, `grantedBy`, `order`, `eventName`, `grantSource`, `grantCause`, `reason`, `grant` and `payload.<key>`, a field of the signal a spend paid for, and `amount`, which `sum`, `avg`, `min`, `max` and the quantiles take and a filter compares with `gt`, `gte`, `lt` or `lte`, but `groupBy` doesn''t; and the related fields `customer.name`, `customer.externalId`, `customer.status`, `product.name`, `product.externalId`, `grantedBy.name`, `grantedBy.externalId`, `order.name` and `order.externalId`, each the current value of the record its ID field names. On `credits`, `grantSource` (where the grant''s credits came from: `purchased`, `manual`, `promotion`, `lateUsage`), `grantCause` (what made the grant, such as `lateUsage`) and `grant` (its `cgr_` ID) describe the grant a movement moves credits on, and `reason` why the movement happened, named as a credit transaction''s `reason` is (`eventVoided`). On an account not yet on Paid''s new credit ledger, `grantSource`, `grantCause` and `grant` read `""` and `reason` reads as the old ledger records it. `events` also has `customer.name`, `customer.externalId`, `customer.status`, `product.name` and `product.externalId`, read through the event''s `customer` and `product`. `metadata` has `eventName` and `creditCurrency` (filters only), `customer` and its `customer.name`, `customer.externalId` and `customer.status`, `payload.<key>`, folded across the entity''s events, `credits`, which only `sum`, `avg`, `min`, `max` and the quantiles take, and `elapsed`, the seconds the request''s `elapsed` object measures per entity, which `count`, `sum`, `avg`, `min`, `max` and the quantiles take, `rankBy` ranks by and a filter compares with `gt`, `gte`, `lt` or `lte`, but `groupBy` and `countDistinct` don''t; a request names it only with the `elapsed` object.'
+            example: payload.team_id
+          maxItems: 20
+          description: 'Fields to split the rows by, up to 20, each once. Any field of the view can be grouped by. Defaults to `[]`: one row per period.'
+          example:
+            - eventName
+            - customer
+        groupLimit:
+          default: 100
+          type:
+            - integer
+          minimum: 1
+          maximum: 10000
+          description: 'How many groups to keep, 1 to 10,000 without `granularity` and 1 to 1,000 with it (over is `invalid_request` naming `groupLimit`), ranked by `rankBy`, else by event (or movement) count, largest first, over the whole window, ties broken by the stored value. The rest fold into one remainder row per period, with `remainder: true` and every `group` value null. Defaults to 100. With `groupBy`, (`groupLimit` + 1) × periods can be at most 50,000 rows; over it is `invalid_request` naming `groupLimit`.'
+          example: 100
+        key:
+          $ref: '#/components/schemas/MetricsKey'
+        rankBy:
+          $ref: '#/components/schemas/MetricsRankBy'
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: Inclusive start of the window, on a whole UTC hour. Events count by their `timestamp`, when they happened; credit movements by when billing places them. Leave it out to start at the first hour the view holds data for the account; with `endsAt` left out too, the window is all time. The result's `window` says where it started.
+          example: '2026-10-01T00:00:00Z'
+      required:
+        - view
+      additionalProperties: false
+      title: QueryMetricsRequest
+      description: What to aggregate, over which window, split and filtered by which fields.
+    MetricsResultKey:
+      type:
+        - object
+        - 'null'
+      properties:
+        field:
+          type:
+            - string
+          description: The request's `key.field`.
+          example: run_id
+        fold:
+          type:
+            - string
+          enum:
+            - latest
+            - earliest
+          description: 'The fold the figures were made with: the request''s `key.fold`, else `latest`.'
+          example: latest
+        from:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: 'The event names read, in byte order: the request''s `key.from`, else every name that carried `field` in the window.'
+          example:
+            - workflow
+            - workflow_run
+      required:
+        - field
+        - fold
+        - from
+      additionalProperties: false
+      title: MetricsResultKey
+      description: On `metadata`, the request's `key` with `from` and `fold` resolved. Null on every other view.
+      example:
+        field: run_id
+        from:
+          - workflow
+          - workflow_run
+        fold: latest
+    MetricsResultElapsed:
+      type:
+        - object
+        - 'null'
+      properties:
+        from:
+          type:
+            - string
+            - 'null'
+          description: 'The request''s `elapsed.from`, or null when it was left out: the entity''s first event read.'
+          example: workflow_step_completed
+        to:
+          type:
+            - string
+            - 'null'
+          description: 'The request''s `elapsed.to`, or null when it was left out: the entity''s last event read.'
+          example: workflow
+        unit:
+          type:
+            - string
+          enum:
+            - second
+          description: 'The unit of every figure of `elapsed` and of a comparison''s value on it: `second`. More values may be added.'
+          example: second
+      required:
+        - from
+        - to
+        - unit
+      additionalProperties: false
+      title: MetricsResultElapsed
+      description: On `metadata`, the request's `elapsed` with each end left out as null, and its unit. Null when the request had none, and on every other view.
+      example:
+        from: workflow_step_completed
+        to: workflow
+        unit: second
+    MetricsWindow:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: 'Exclusive end of the window read: the request''s `endsAt`, else the first whole UTC hour after `asOf`.'
+          example: '2026-11-01T00:00:00Z'
+        startsAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: 'Inclusive start of the window read: the request''s `startsAt`, else the first hour the view holds data for the account. Null when it holds none, and `data` is empty.'
+          example: '2026-10-01T00:00:00Z'
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: MetricsWindow
+      description: 'The window the figures cover, as resolved from the request: what a query that left out `startsAt` or `endsAt` read.'
+    MetricsGroups:
+      type:
+        - object
+        - 'null'
+      properties:
+        kept:
+          type:
+            - integer
+          minimum: 0
+          description: Groups returned as their own rows.
+          example: 100
+        truncated:
+          type:
+            - integer
+          minimum: 0
+          description: Groups past `groupLimit`, folded into the remainder row.
+          example: 12
+      required:
+        - kept
+        - truncated
+      additionalProperties: false
+      title: MetricsGroups
+      description: How many groups the window held. Null when the request had no `groupBy`.
+      example:
+        kept: 100
+        truncated: 12
+    NullableMetricsPeriod:
+      type:
+        - object
+        - 'null'
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: Exclusive end of the period. The last period ends at the window's `endsAt`.
+          example: '2026-10-02T00:00:00Z'
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: Inclusive start of the period. The first period starts at the window's `startsAt`.
+          example: '2026-10-01T00:00:00Z'
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: NullableMetricsPeriod
+      description: 'The span the row covers. Null when the request had no `granularity`: the row covers the whole window.'
+      example:
+        startsAt: '2026-10-01T00:00:00Z'
+        endsAt: '2026-10-02T00:00:00Z'
+    MetricsRow:
+      type:
+        - object
+      properties:
+        group:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+              - 'null'
+          description: One entry per `groupBy` field, in request order, holding the group's value as a string. `customer`, `product`, `grantedBy` and `order` hold Paid IDs, `grant` the credit grant's `cgr_` ID (`""` on the old ledger), a related field such as `customer.name` the record's current value, except that events stored under an external ID or alias before the customer was known in Paid show that identifier, so one customer can appear under two values; a follow-up resolves them in the rollup. Every value is null on the remainder row. Empty when the request had no `groupBy`.
+          example:
+            eventName: workflow_run
+            customer: cus_8HqL2v
+        period:
+          $ref: '#/components/schemas/NullableMetricsPeriod'
+        remainder:
+          type:
+            - boolean
+          description: True on the row that folds every group past `groupLimit`, whose `group` values are all null. False on every other row, including a group whose field was absent on its events, which keeps the value the rollup stores for it (`""` or null).
+          example: false
+        values:
+          type:
+            - object
+          additionalProperties:
+            oneOf:
+              - type:
+                  - integer
+                minimum: 0
+              - type:
+                  - string
+                pattern: ^-?\d+(\.\d{1,15})?$
+                description: An exact decimal figure that may be negative, up to 15 fractional places.
+                example: '-12.5'
+              - type: 'null'
+          description: 'One entry per aggregation: `count`, or `<aggregation>_<field>` such as `sum_amount`. A count is a non-negative integer; a sum is a decimal string, and can be negative: on `credits`, a spend or an expiry is negative and a grant or a reversal positive, as in `sum_credits` on `metadata`, `"0"` for an entity with no spend. A `countDistinct` is a non-negative integer, exact: how many distinct values of the field the row''s events or movements hold, a missing or non-scalar payload value counting as one value, `""`, as it groups. On the remainder row it counts the distinct values of every folded group together, not the sum of their counts. A figure of a numeric field (`sum_payload.steps`, `avg_payload.steps`, `min_…`, `max_…`, `p50_…`, `p99_…`) is a decimal string rounded half away from zero to 6 places, over the rows whose value is a number, and `count_payload.steps` counts those rows. With none, `sum` is `"0"`, `count` is 0, and `avg`, `min`, `max` and the quantiles are null. `avg` is the exact sum over the count, rounded once; a quantile `p<P>` is the number at nearest rank ⌈P·n/100⌉ of the n numbers, smallest first, rounded once, and is exact today within the read''s limits; on the remainder row every figure is over the rows of every folded group together, never an average of averages or a quantile of quantiles. On `metadata`, a figure of `elapsed` (`p99_elapsed`) is seconds by the same rule, over the entities with a duration, which `count_elapsed` counts; the plain `count` counts every entity.'
+          example:
+            count: 48213
+      required:
+        - group
+        - period
+        - remainder
+        - values
+      additionalProperties: false
+      title: MetricsRow
+      description: One group's figures for one period. Part of a result, not an object of its own.
+    MetricsResult:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - metricsResult
+          description: The type of object. Always `metricsResult`.
+        asOf:
+          type:
+            - string
+          format: date-time
+          description: When the figures were computed.
+          example: '2026-11-09T17:02:11Z'
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsRow'
+          maxItems: 50000
+          description: 'Every row of the result, by period, then by `rankBy`''s figure (then group value), else by group value in byte order. The remainder row, the one with `remainder: true`, is the last of its period. At most 50,000.'
+        elapsed:
+          $ref: '#/components/schemas/MetricsResultElapsed'
+        granularity:
+          type:
+            - string
+            - 'null'
+          enum:
+            - hour
+            - day
+            - week
+            - month
+            - null
+          description: The request's `granularity`, or null when it had none and each group has one row for the whole window.
+          example: day
+        groups:
+          $ref: '#/components/schemas/MetricsGroups'
+        key:
+          $ref: '#/components/schemas/MetricsResultKey'
+        readFrom:
+          type:
+            - string
+          enum:
+            - rollup
+            - events
+            - ledger
+          description: '`rollup` when a pre-summed table answered the query; `events` when it was read from raw events, which caps the window at 31 days (90 with a customer filter on a read by name), as every `events` query with a `countDistinct`, or a `sum`, `avg`, `min`, `max`, quantile or `count` of a payload field, is. The figures are the same either way. `ledger` on every `credits` query: the credit ledger''s copy, about a minute behind it. `events` on every `metadata` query. More values may be added.'
+          example: rollup
+        view:
+          type:
+            - string
+          description: The view the rows were read from.
+          example: events
+        window:
+          $ref: '#/components/schemas/MetricsWindow'
+      required:
+        - object
+        - asOf
+        - data
+        - elapsed
+        - granularity
+        - groups
+        - key
+        - readFrom
+        - view
+        - window
+      additionalProperties: false
+      title: MetricsResult
+      description: 'The whole answer to one metrics query, computed when asked. It has no cursor and is never partial: a query that could return more than 50,000 rows is refused before it runs.'
+    MetricsViewField:
+      type:
+        - object
+      properties:
+        name:
+          type:
+            - string
+          description: The field's name, as `groupBy`, `filters` and `aggregations` take it, except `amount` on `credits`, which only `sum`, `avg`, `min`, `max` and the quantiles take and the filters `gt`, `gte`, `lt` and `lte` compare, `credits` on `metadata`, which only `sum`, `avg`, `min`, `max` and the quantiles take, and `elapsed` on `metadata`, which `count`, `sum`, `avg`, `min`, `max`, the quantiles and `rankBy` take and the filters `gt`, `gte`, `lt` and `lte` compare, never `groupBy` or `countDistinct`. A query names `elapsed` only with its `elapsed` object, which defines what it measures.
+          example: payload.team_id
+        type:
+          type:
+            - string
+          enum:
+            - string
+            - integer
+            - decimal
+          description: The field's type. Grouped values are returned as strings whatever the type. More values may be added.
+          example: string
+        values:
+          type:
+            - array
+            - 'null'
+          items:
+            type:
+              - string
+          description: 'The values Paid writes to the field, on a field whose values Paid decides: `type`, `grantSource`, `grantCause` and `reason` on `credits`. Treat the list as open: more values may come, and `""` is a value too where none is recorded. Null on a field whose values are yours or IDs, such as `grant` on `credits`, which holds credit grants'' `cgr_` IDs.'
+          example: null
+      required:
+        - name
+        - type
+        - values
+      additionalProperties: false
+      title: MetricsViewField
+      description: A field of a view.
+    MetricsAggregation:
+      type:
+        - object
+      properties:
+        aggregation:
+          type:
+            - string
+          enum:
+            - count
+            - sum
+            - countDistinct
+            - avg
+            - min
+            - max
+            - p50
+            - p90
+            - p95
+            - p99
+          description: 'How rows are combined: `count` counts them (events, credit movements, or entities on `metadata`), or with a `payload.<key>` field the rows whose value is a number; `sum`, `avg`, `min`, `max` and the quantiles `p50`, `p90`, `p95` and `p99` take a numeric field (`payload.<key>` on every view, `amount` on `credits`, `credits` and `elapsed` on `metadata`; `count` of `elapsed` counts the entities with a duration), `p99` the number at nearest rank: the ⌈0.99·n⌉th of the n numbers, smallest first; `countDistinct` counts the distinct values of `field`, any field `groupBy` takes. A payload value is a number when it is a JSON number or a string holding one (`"42"`, `"1.5"`), of magnitude under 10^40; any other value is skipped, never an error. More values may be added.'
+          example: count
+        field:
+          type:
+            - string
+            - 'null'
+          description: The field it aggregates, or null for `count`.
+          example: null
+      required:
+        - aggregation
+        - field
+      additionalProperties: false
+      title: MetricsAggregation
+      description: An aggregation a view supports, with the field it takes.
+    MetricsView:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - metricsView
+          description: The type of object. Always `metricsView`.
+        aggregations:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsAggregation'
+          description: 'The aggregation and field pairs a query on this view can ask for: on each view, one `countDistinct` for every field in `fields` that `groupBy` takes, and `sum`, `avg`, `min`, `max`, `p50`, `p90`, `p95`, `p99` and `count` of each payload path listed. Every one of those of a payload path not listed is accepted as well.'
+          example:
+            - aggregation: count
+              field: null
+            - aggregation: countDistinct
+              field: customer
+        fields:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsViewField'
+          description: 'Every field the view names: the built-ins and, on `events`, each payload path a pre-summed table holds. Any field can be grouped by or filtered on, except `amount` on `credits`, which only `sum`, `avg`, `min`, `max` and the quantiles take and the comparisons filter, `credits` on `metadata`, which only `sum`, `avg`, `min`, `max` and the quantiles take, and `elapsed` on `metadata`, the seconds a query''s `elapsed` object measures, which `count`, `sum`, `avg`, `min`, `max`, the quantiles and `rankBy` take and the comparisons filter, and which a query names only with that object; a payload path not listed here is accepted as well: on `credits`, every one, read from the signal each spend paid for.'
+          example:
+            - name: customer
+              type: string
+              values: null
+            - name: eventName
+              type: string
+              values: null
+            - name: payload.team_id
+              type: string
+              values: null
+            - name: payload.trigger_source
+              type: string
+              values: null
+            - name: product
+              type: string
+              values: null
+        granularities:
+          type:
+            - array
+          items:
+            type:
+              - string
+            enum:
+              - hour
+              - day
+              - week
+              - month
+            description: 'The length of each period: `hour`, `day`, `week` (Monday to Monday) or `month`, in UTC. More values may be added.'
+            example: day
+          description: The `granularity` values a query on this view takes.
+          example:
+            - hour
+            - day
+            - week
+            - month
+        key:
+          type:
+            - string
+          description: The view's key, as a query's `view` takes it.
+          example: events
+        rollups:
+          type:
+            - array
+          items:
+            type:
+              - array
+            items:
+              type:
+                - string
+          description: 'The field sets pre-summed tables hold, so you can predict which queries are fast: one whose grouped and filtered fields all sit in one of these sets (`eventName` aside, which every set holds) reads the rollup. `[]` is the org-total table, read by a query with no `groupBy` and no filter beyond `eventName`. Any other query, and any with a `countDistinct` or a figure of a payload field, reads raw events, with the window capped at 31 days, or 90 with a customer filter on a read by name. Informational: a query outside them isn''t refused. An empty list on `credits`, which has no pre-summed tables and reads the ledger''s copy.'
+          example:
+            - []
+            - - customer
+            - - payload.trigger_source
+            - - customer
+              - payload.team_id
+      required:
+        - object
+        - aggregations
+        - fields
+        - granularities
+        - key
+        - rollups
+      additionalProperties: false
+      title: MetricsView
+      description: 'Something a metrics query can read: its fields, aggregations and pre-summed field sets.'
+    MetricsViewList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        asOf:
+          type:
+            - string
+          format: date-time
+          description: When the list was computed from the account's live dimension sets.
+          example: '2026-11-09T17:02:11Z'
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsView'
+          description: The views this account can query.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - asOf
+        - data
+        - hasMore
+        - nextCursor
+      title: MetricsViewList
+      description: The views this account can query, computed when asked.
     MeteringFilter:
       type:
         - object
@@ -39018,6 +39935,8 @@ tags:
     x-displayName: Invoices
   - name: meters
     x-displayName: Meters
+  - name: metrics
+    x-displayName: Metrics
   - name: migrations
     x-displayName: Migrations
   - name: orders
