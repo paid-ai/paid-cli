@@ -1046,6 +1046,7 @@ For agents:
   describe <command...>    Describe a command's request shape, for agents
 
 Resources:
+  amendments               list · create · cancel · preview · retrieve
   api-version              Get API version · update
   betas                    list
   contacts                 list · create · update · archive · retrieve
@@ -1057,9 +1058,10 @@ Resources:
   customer-aliases         list · create · update · delete · archive · +2
   customer-units           list · create · update · archive · retrieve
   customers                list · create · update · archive · retrieve
-  events                   lineages · retrieve-lineage
-  invoices                 lineages
+  events                   list · create · create-batch · lineages · +2
+  invoices                 list · create · update · finalize · lineages · +9
   meters                   list · create · update · archive · +5
+  migrations               list · create · update · delete · cancel · +5
   orders                   list · create · update · delete · activate · +4
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
@@ -1071,6 +1073,7 @@ Resources:
   segments                 list · create · update · archive · retrieve
   tax-codes                list · update · retrieve
   tax-settings             update · retrieve
+  test-advances            create · retrieve
   webhook-endpoints        list · create · update · delete · retrieve · +2
   webhook-events           list · resend · retrieve
 
@@ -1182,6 +1185,7 @@ For agents:
   describe <command...>    Describe a command's request shape, for agents
 
 Resources:
+  amendments               list · create · cancel · preview · retrieve
   api-version              Get API version · update
   betas                    list
   contacts                 list · create · update · archive · retrieve
@@ -1193,9 +1197,10 @@ Resources:
   customer-aliases         list · create · update · delete · archive · +2
   customer-units           list · create · update · archive · retrieve
   customers                list · create · update · archive · retrieve
-  events                   lineages · retrieve-lineage
-  invoices                 lineages
+  events                   list · create · create-batch · lineages · +2
+  invoices                 list · create · update · finalize · lineages · +9
   meters                   list · create · update · archive · +5
+  migrations               list · create · update · delete · cancel · +5
   orders                   list · create · update · delete · activate · +4
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
@@ -1207,6 +1212,7 @@ Resources:
   segments                 list · create · update · archive · retrieve
   tax-codes                list · update · retrieve
   tax-settings             update · retrieve
+  test-advances            create · retrieve
   webhook-endpoints        list · create · update · delete · retrieve · +2
   webhook-events           list · resend · retrieve
 
@@ -1234,6 +1240,1215 @@ exports[`the CLI's commands > no credential 1`] = `
   "stderr": "Error: Not signed in to Paid. Run 'paid login', or use an API key: 'paid login -i', --api-key, or PAID_API_KEY.
 ",
   "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_order/amendments/id_amendment/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"expectedVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_order/amendments/id_amendment/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid amendments cancel [options] [body...]
+
+Cancel an amendment
+
+Arguments:
+  body                         key=value pairs (same as -d)
+
+Options:
+  --amendment <value>          path parameter. Required.
+  --order <value>              path parameter. Required.
+  --idempotency-key <key>      Idempotency-Key header. Defaults to a new UUID
+                               per request; reuse one to retry safely.
+  -h, --help                   Show help
+
+Body:
+  --expected-version <number>  The order \`version\` you read; a different current
+                               version is \`order_version_mismatch\`. Leave it out
+                               to cancel whatever the order's version.
+
+More ways to send the body:
+  -d, --data <key=value>       Set any field; nested as a[b]=value, lists as
+                               a[]=value. Repeatable.
+  --file <path>                Read the JSON body from a file
+  --stdin                      Read the JSON body from stdin
+
+Example:
+  $ paid amendments cancel
+
+paid describe amendments cancel shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_order/amendments/missing_amendment/cancel",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --amendment, --order
+  paid amendments cancel --amendment <amendment> --order <order>
+  paid amendments cancel --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_order/amendments/id_amendment/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments cancel > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_order/amendments/id_amendment/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1},"previewToken":"v_preview-token"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1},"commits":{"k":"v","n":1},"effectiveAt":"v_effective-at","expectedVersion":42.5,"metadata":{"k":"v","n":1},"previewToken":"v_preview-token","proration":"prorate"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid amendments create [options] [order] [body...]
+
+Create an amendment
+
+Arguments:
+  order                        The order (or --order)
+  body                         key=value pairs (same as -d)
+
+Options:
+  --order <value>              path parameter. Required.
+  --idempotency-key <key>      Idempotency-Key header. Defaults to a new UUID
+                               per request; reuse one to retry safely.
+  -h, --help                   Show help
+
+Body:
+  --changes <json>             Required. The changes to make, applied together
+                               in one amendment, in order. JSON, or set its
+                               fields with -d.
+  --preview-token <value>      Required. The \`previewToken\` from previewing
+                               exactly these changes.
+  --commits <json>             Commits to add with the amendment. Not taken yet:
+                               any is \`amendment_change_not_supported\`. JSON, or
+                               set its fields with -d.
+  --effective-at <value>       When the amendment takes effect: midnight UTC of
+                               a day from today to the order's \`endsAt\`. Any
+                               other time of day is refused, never rounded.
+                               Leave it out to apply the changes now. A later
+                               day schedules the amendment, which can be
+                               canceled until then. An amendment of negotiated
+                               pricing alone applies when it is created, each
+                               entry from its own dates: \`effectiveAt\` dates it,
+                               and may be any day from the start of the order's
+                               open billing period.
+  --expected-version <number>  The order \`version\` you read; a different current
+                               version is \`order_version_mismatch\`. Leave it out
+                               to amend whatever the version.
+  --metadata <json>            String key-value pairs of your own, such as a CRM
+                               deal or change ticket, up to 500 characters per
+                               value. Returned on the amendment. JSON, or set
+                               its fields with -d.
+  --proration <value>          \`prorate\` credits and charges recurring fees
+                               billed in advance for the part of the period the
+                               change covers; \`none\` changes them from
+                               \`effectiveAt\` with no credit or charge. One of:
+                               prorate, none.
+
+More ways to send the body:
+  -d, --data <key=value>       Set any field; nested as a[b]=value, lists as
+                               a[]=value. Repeatable.
+  --file <path>                Read the JSON body from a file
+  --stdin                      Read the JSON body from stdin
+
+Nested fields (set with -d):
+  changes[][addLine]                        one of: OrderLineInputPrice, OrderLineInputRateCard | object
+  changes[][addLine][displayName]           string
+  changes[][addLine][endsAt]                string (date-time)
+  changes[][addLine][invoice]               string
+  changes[][addLine][name]                  string
+  changes[][addLine][price]                 object
+  changes[][addLine][price][price]          string
+  changes[][addLine][price][quantity]       integer
+  changes[][addLine][price][quantityLimits]  object
+  changes[][addLine][price][quantityLimits][maximum]  integer
+  changes[][addLine][price][quantityLimits][minimum]  integer
+  changes[][addLine][rateCard]              object
+  changes[][addLine][rateCard][rateCard]    string
+  changes[][addLine][startsAt]              string (date-time)
+  changes[][addLine][type]                  string
+  changes[][addNegotiatedPricing]           one of: NegotiatedPricingAmendmentEntryInputContractedPrice, NegotiatedPricingAmendmentEntryInputDiscount, NegotiatedPricingAmendmentEntryInputSurcharge | object
+  changes[][addNegotiatedPricing][contractedPrice]  object
+  changes[][addNegotiatedPricing][contractedPrice][pricing]  one of: FixedPricingPerUnit, FixedPricingGraduated, FixedPricingVolume | object
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated]  object
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][per]  string
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers]  list<object>
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]]  object
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][flatAmount]  integer
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][unitAmount]  string
+  … 126 more: paid describe amendments create
+
+Example:
+  $ paid amendments create --changes '{…}' --preview-token … -d changes[][addLine]=…
+
+paid describe amendments create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1},"previewToken":"v_preview-token"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/amendments",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid amendments create <order>
+  paid amendments create --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1},"previewToken":"v_preview-token"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"changes":{"k":"v","n":1},"previewToken":"v_preview-token"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_1/amendments",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_1/amendments?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid amendments list [options] [order]
+
+List amendments
+
+Arguments:
+  order             The order (or --order)
+
+Options:
+  --order <value>   path parameter. Required.
+  --cursor <value>  query parameter.
+  --limit <value>   query parameter.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments list > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/missing_1/amendments",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments list > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid amendments list <order>
+  paid amendments list --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid amendments list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_1/amendments",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1},"commits":{"k":"v","n":1},"effectiveAt":"v_effective-at","expectedVersion":42.5,"proration":"prorate"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid amendments preview [options] [order] [body...]
+
+Preview an amendment
+
+Arguments:
+  order                        The order (or --order)
+  body                         key=value pairs (same as -d)
+
+Options:
+  --order <value>              path parameter. Required.
+  --idempotency-key <key>      Idempotency-Key header. Defaults to a new UUID
+                               per request; reuse one to retry safely.
+  -h, --help                   Show help
+
+Body:
+  --changes <json>             Required. The changes to make, applied together
+                               in one amendment, in order. JSON, or set its
+                               fields with -d.
+  --commits <json>             Commits to add with the amendment. Not taken yet:
+                               any is \`amendment_change_not_supported\`. JSON, or
+                               set its fields with -d.
+  --effective-at <value>       When the amendment takes effect: midnight UTC of
+                               a day from today to the order's \`endsAt\`. Any
+                               other time of day is refused, never rounded.
+                               Leave it out to apply the changes now. A later
+                               day schedules the amendment, which can be
+                               canceled until then. An amendment of negotiated
+                               pricing alone applies when it is created, each
+                               entry from its own dates: \`effectiveAt\` dates it,
+                               and may be any day from the start of the order's
+                               open billing period.
+  --expected-version <number>  The order \`version\` you read; a different current
+                               version is \`order_version_mismatch\`. Leave it out
+                               to amend whatever the version.
+  --proration <value>          \`prorate\` credits and charges recurring fees
+                               billed in advance for the part of the period the
+                               change covers; \`none\` changes them from
+                               \`effectiveAt\` with no credit or charge. One of:
+                               prorate, none.
+
+More ways to send the body:
+  -d, --data <key=value>       Set any field; nested as a[b]=value, lists as
+                               a[]=value. Repeatable.
+  --file <path>                Read the JSON body from a file
+  --stdin                      Read the JSON body from stdin
+
+Nested fields (set with -d):
+  changes[][addLine]                        one of: OrderLineInputPrice, OrderLineInputRateCard | object
+  changes[][addLine][displayName]           string
+  changes[][addLine][endsAt]                string (date-time)
+  changes[][addLine][invoice]               string
+  changes[][addLine][name]                  string
+  changes[][addLine][price]                 object
+  changes[][addLine][price][price]          string
+  changes[][addLine][price][quantity]       integer
+  changes[][addLine][price][quantityLimits]  object
+  changes[][addLine][price][quantityLimits][maximum]  integer
+  changes[][addLine][price][quantityLimits][minimum]  integer
+  changes[][addLine][rateCard]              object
+  changes[][addLine][rateCard][rateCard]    string
+  changes[][addLine][startsAt]              string (date-time)
+  changes[][addLine][type]                  string
+  changes[][addNegotiatedPricing]           one of: NegotiatedPricingAmendmentEntryInputContractedPrice, NegotiatedPricingAmendmentEntryInputDiscount, NegotiatedPricingAmendmentEntryInputSurcharge | object
+  changes[][addNegotiatedPricing][contractedPrice]  object
+  changes[][addNegotiatedPricing][contractedPrice][pricing]  one of: FixedPricingPerUnit, FixedPricingGraduated, FixedPricingVolume | object
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated]  object
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][per]  string
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers]  list<object>
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]]  object
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][flatAmount]  integer
+  changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][unitAmount]  string
+  … 126 more: paid describe amendments preview
+
+Example:
+  $ paid amendments preview --changes '{…}' -d changes[][addLine]=…
+
+paid describe amendments preview shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/amendments/preview",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid amendments preview <order>
+  paid amendments preview --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"changes":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments preview > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"changes":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/amendments/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_order/amendments/id_amendment",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_order/amendments/id_amendment",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid amendments retrieve [options]
+
+Retrieve an amendment
+
+Options:
+  --amendment <value>  path parameter. Required.
+  --order <value>      path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/missing_order/amendments/missing_amendment",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid amendments retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --amendment, --order
+  paid amendments retrieve --amendment <amendment> --order <order>
+  paid amendments retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid amendments retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "amendments=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_order/amendments/id_amendment",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
 }
 `;
 
@@ -10357,6 +11572,633 @@ exports[`the CLI's commands > paid customers update > shorthand and -d 1`] = `
 }
 `;
 
+exports[`the CLI's commands > paid events create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"customer":"v_customer","dedupeKey":"v_dedupe-key","eventName":"v_event-name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"cost":{"k":"v","n":1},"correlationId":"v_correlation-id","creditHold":"v_credit-hold","customer":"v_customer","customerUnit":"v_customer-unit","dedupeKey":"v_dedupe-key","eventName":"v_event-name","payload":{"k":"v","n":1},"product":"v_product","timestamp":"v_timestamp"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid events create [options] [body...]
+
+Create an event
+
+Arguments:
+  body                      key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>   Idempotency-Key header. Defaults to a new UUID per
+                            request; reuse one to retry safely.
+  -h, --help                Show help
+
+Body:
+  --customer <value>        Required. The customer the event is for: a \`cus_\`
+                            ID, your external ID or an alias. The response
+                            returns the \`cus_\` ID.
+  --dedupe-key <value>      Required. Your unique key for this event. An event
+                            whose key the account already used, on this API or
+                            the legacy one, or earlier in the same batch, is a
+                            duplicate and is not stored again. A key sent with a
+                            customer-scoped API key is kept apart for that
+                            customer: it is a duplicate only of one sent with a
+                            key scoped to the same customer, never of the same
+                            key sent with an account key.
+  --event-name <value>      Required. The event's name, such as \`chat_message\`.
+                            Meters and usage prices select events by it.
+  --product <value>         Required. The product the event is for: a \`prod_\` ID
+                            or your external ID. An archived product is
+                            accepted.
+  --correlation-id <value>  Groups related events, such as one agent run. Not
+                            accepted yet: an event that sends it is refused with
+                            \`invalid_request\`.
+  --cost <json>             Cost lines for the event. Not accepted yet: an event
+                            that sends it is refused with \`invalid_request\`.
+                            JSON, or set its fields with -d.
+  --credit-hold <value>     The \`hold_\` ID of a credit hold the event settles.
+                            Not accepted yet: an event that sends it is refused
+                            with \`invalid_request\`.
+  --customer-unit <value>   The customer's unit the event is for: a \`cu_\` ID,
+                            the unit's \`externalId\` or an alias that points at
+                            it. It must belong to \`customer\`; a deleted unit is
+                            \`reference_not_found\`. Omit it and the event goes
+                            where \`customer\` lands, as on the legacy API: by
+                            \`cus_\` ID, to the customer; by external ID or alias,
+                            to the unit that identifier belongs to, if any (an
+                            external ID's is the customer's root). If that unit
+                            is deleted, the event is refused as if you had named
+                            it, unless it is the customer's root: a deleted root
+                            still takes the event, because the legacy API can
+                            delete a live customer's root.
+  --payload <json>          Your event data. Keys Paid writes, and \`costData\`
+                            and \`total_cost\` (costs go in \`cost\`), are refused
+                            with \`invalid_request\`: the top-level keys
+                            \`_derived\`, \`_dims\`, \`_billing\`,
+                            \`historicalTimestamp\`, \`costData\` and \`total_cost\`;
+                            \`rawExternalCustomerId\` and
+                            \`rawExternalCustomerUnitId\` inside \`paid\` or
+                            \`paidMetadata\`; and any key starting with one of
+                            these and a dot. JSON, or set its fields with -d.
+  --timestamp <value>       When the event occurred, as an ISO 8601 time with
+                            \`Z\` or an offset (\`2026-12-02T10:00:00+01:00\`). It
+                            is stored and returned in UTC
+                            (\`2026-12-02T09:00:00.000Z\`). Defaults to when Paid
+                            receives it.
+
+More ways to send the body:
+  -d, --data <key=value>    Set any field; nested as a[b]=value, lists as
+                            a[]=value. Repeatable.
+  --file <path>             Read the JSON body from a file
+  --stdin                   Read the JSON body from stdin
+
+Nested fields (set with -d):
+  cost[][amount]                            object
+  cost[][amount][amount]                    string
+  cost[][amount][currency]                  string
+  cost[][compute]                           object
+  cost[][compute][duration]                 object
+  cost[][compute][duration][unit]           string
+  cost[][compute][duration][value]          string
+  cost[][compute][instanceType]             string
+  cost[][compute][resource]                 string
+  cost[][human]                             object
+  cost[][human][duration]                   object
+  cost[][human][duration][unit]             string
+  cost[][human][duration][value]            string
+  cost[][human][role]                       string
+  cost[][inference]                         object
+  cost[][inference][cacheCreationInputTokens]  integer
+  cost[][inference][cacheReadInputTokens]   integer
+  cost[][inference][inputTokens]            integer
+  cost[][inference][model]                  string
+  cost[][inference][operation]              string
+  cost[][inference][outputTokens]           integer
+  cost[][inference][provider]               string
+  cost[][inference][reasoningOutputTokens]  integer
+  cost[][inference][responseModel]          string
+  … 13 more: paid describe events create
+
+Example:
+  $ paid events create --customer … --dedupe-key … --event-name … --product … -d cost[][amount]=…
+
+paid describe events create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"customer":"v_customer","dedupeKey":"v_dedupe-key","eventName":"v_event-name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --customer, --dedupe-key, --event-name, --product
+  paid events create --customer <value> --dedupe-key <value> --event-name <value> --product <value>
+  paid events create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid events create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"customer":"v_customer","dedupeKey":"v_dedupe-key","eventName":"v_event-name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"customer":"v_customer","dedupeKey":"v_dedupe-key","eventName":"v_event-name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"events":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/events/batch",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"events":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events/batch",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid events create-batch [options] [body...]
+
+Create a batch of events
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --events <json>          Required. Up to 500 events, each with the same fields
+                           as a single create. JSON, or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  events[][correlationId]                   string
+  events[][cost]                            list<object>
+  events[][cost[]]                          one of: EventCostInputInference, EventCostInputCompute, EventCostInputStorage, EventCostInputThirdParty, EventCostInputHuman, EventCostInputOther | object
+  events[][cost[]][amount]                  object
+  events[][cost[]][amount][amount]          string
+  events[][cost[]][amount][currency]        string
+  events[][cost[]][compute]                 object
+  events[][cost[]][compute][duration]       object
+  events[][cost[]][compute][duration][unit]  string
+  events[][cost[]][compute][duration][value]  string
+  events[][cost[]][compute][instanceType]   string
+  events[][cost[]][compute][resource]       string
+  events[][cost[]][human]                   object
+  events[][cost[]][human][duration]         object
+  events[][cost[]][human][duration][unit]   string
+  events[][cost[]][human][duration][value]  string
+  events[][cost[]][human][role]             string
+  events[][cost[]][inference]               object
+  events[][cost[]][inference][cacheCreationInputTokens]  integer
+  events[][cost[]][inference][cacheReadInputTokens]  integer
+  events[][cost[]][inference][inputTokens]  integer
+  events[][cost[]][inference][model]        string
+  events[][cost[]][inference][operation]    string
+  events[][cost[]][inference][outputTokens]  integer
+  … 24 more: paid describe events create-batch
+
+Example:
+  $ paid events create-batch --events '{…}' -d events[][correlationId]=…
+
+paid describe events create-batch shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"events":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events/batch",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --events
+  paid events create-batch --events <json>
+  paid events create-batch --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"events":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events/batch",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events create-batch > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"events":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/events/batch",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid events lineages > betas and version 1`] = `
 {
   "exit": 0,
@@ -10593,6 +12435,417 @@ exports[`the CLI's commands > paid events lineages > required 1`] = `
 }
 `;
 
+exports[`the CLI's commands > paid events list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events?createdAt%5Bgte%5D=v_createdAt%5Bgte%5D&createdAt%5Blt%5D=v_createdAt%5Blt%5D&cursor=v_cursor&customer=v_customer&customerUnit=v_customerUnit&dedupeKey=v_dedupeKey&eventName=v_eventName&limit=v_limit&payload%5Bkey%5D=v_payload&product=v_product",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid events list [options]
+
+List events
+
+Options:
+  --created-at[gte] <value>  query parameter.
+  --created-at[lt] <value>   query parameter.
+  --cursor <value>           query parameter.
+  --customer <value>         query parameter.
+  --customer-unit <value>    query parameter.
+  --dedupe-key <value>       query parameter.
+  --event-name <value>       query parameter.
+  --limit <value>            query parameter.
+  --payload <key=value>      Repeatable. Sent as the payload[<key>]=<value>
+                             query parameter. (default: [])
+  --product <value>          query parameter.
+  -h, --help                 Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid events list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid events retrieve [options] [event]
+
+Retrieve an event
+
+Arguments:
+  event            The event (or --event)
+
+Options:
+  --event <value>  path parameter. Required.
+  -h, --help       Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <event>
+  paid events retrieve <event>
+  paid events retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid events retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "events=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/events/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid events retrieve-lineage > betas and version 1`] = `
 {
   "exit": 0,
@@ -10747,6 +13000,540 @@ exports[`the CLI's commands > paid events retrieve-lineage > required 1`] = `
       },
       "method": "GET",
       "url": "/v1/events/id_1/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"currency":"v_currency","customer":"v_customer","lines":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"lines":{"k":"v","n":1},"billingContacts":["a b","c"],"currency":"v_currency","customer":"v_customer","dueAt":"v_due-at","metadata":{"k":"v","n":1},"paymentTerms":"dueOnReceipt","purchaseOrderNumber":"v_purchase-order-number"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices create [options] [body...]
+
+Create an invoice
+
+Arguments:
+  body                             key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>          Idempotency-Key header. Defaults to a new
+                                   UUID per request; reuse one to retry safely.
+  -h, --help                       Show help
+
+Body:
+  --currency <value>               Required. The currency the invoice bills in,
+                                   as a lowercase ISO 4217 code, e.g. \`usd\`.
+                                   Must be one of the account's active
+                                   currencies.
+  --customer <value>               Required. The customer to bill: its \`cus_\`
+                                   ID, your \`externalId\`, or one of its aliases.
+  --lines <json>                   Required. The lines, 1 to 250. JSON, or set
+                                   its fields with -d.
+  --billing-contacts <value>       \`con_\` contacts of the customer who receive
+                                   it. Defaults to the customer's billing
+                                   contacts. Another customer's contact is
+                                   \`customer_mismatch\` and an archived one
+                                   \`resource_archived\`, both with \`param:
+                                   billingContacts[i]\`. Repeat it for more.
+  --due-at <value>                 When payment is due, overriding
+                                   \`paymentTerms\`. Must be on or after now.
+  --metadata <json>                String key-value pairs of your own, up to 500
+                                   characters per value. Always updatable. JSON,
+                                   or set its fields with -d.
+  --payment-terms <value>          Defaults to \`net30\`. One of: dueOnReceipt,
+                                   net15, net30, net45, net60, net90.
+  --purchase-order-number <value>  Printed on the document.
+
+More ways to send the body:
+  -d, --data <key=value>           Set any field; nested as a[b]=value, lists as
+                                   a[]=value. Repeatable.
+  --file <path>                    Read the JSON body from a file
+  --stdin                          Read the JSON body from stdin
+
+Nested fields (set with -d):
+  lines[][description]  string
+  lines[][quantity]     string
+  lines[][unitAmount]   string
+
+Example:
+  $ paid invoices create --currency … --customer … --lines '{…}' -d lines[][description]=…
+
+paid describe invoices create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"currency":"v_currency","customer":"v_customer","lines":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --currency, --customer, --lines
+  paid invoices create --currency <value> --customer <value> --lines <json>
+  paid invoices create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"currency":"v_currency","customer":"v_customer","lines":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"currency":"v_currency","customer":"v_customer","lines":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/finalize",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"send":false}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/finalize",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices finalize [options] [invoice] [body...]
+
+Finalize an invoice
+
+Arguments:
+  invoice                  The invoice (or --invoice)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --invoice <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --send [true|false]      Email it to \`billingContacts\` once finalized. Omit it
+                           to follow the order's \`invoiceSettings.autoSend\`
+                           (\`false\` for manual invoices).
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid invoices finalize
+
+paid describe invoices finalize shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/missing_1/finalize",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices finalize <invoice>
+  paid invoices finalize --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/finalize",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices finalize > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/finalize",
     },
   ],
   "stderr": "",
@@ -10974,6 +13761,2386 @@ exports[`the CLI's commands > paid invoices lineages > required 1`] = `
       },
       "method": "GET",
       "url": "/v1/invoices/lineage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices lines > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/id_1/lines",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices lines > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/id_1/lines?cursor=v_cursor&expand=v_expand&limit=v_limit&usageLine=v_usageLine",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices lines > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices lines [options] [invoice]
+
+List invoice lines
+
+Arguments:
+  invoice               The invoice (or --invoice)
+
+Options:
+  --invoice <value>     path parameter. Required.
+  --cursor <value>      query parameter.
+  --expand <value>      query parameter.
+  --limit <value>       query parameter.
+  --usage-line <value>  query parameter.
+  -h, --help            Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices lines > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/missing_1/lines",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices lines > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices lines <invoice>
+  paid invoices lines --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices lines > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/id_1/lines",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices?adjustment=v_adjustment&currency=v_currency&cursor=v_cursor&customer=v_customer&dueAt%5Bgte%5D=v_dueAt%5Bgte%5D&dueAt%5Blt%5D=v_dueAt%5Blt%5D&issuedAt%5Bgte%5D=v_issuedAt%5Bgte%5D&issuedAt%5Blt%5D=v_issuedAt%5Blt%5D&limit=v_limit&number=v_number&order=v_order&overdue=true&paymentStatus=unpaid&purchaseOrderNumber=v_purchaseOrderNumber&source=order&status=building",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices list [options]
+
+List invoices
+
+Options:
+  --adjustment <value>             query parameter.
+  --currency <value>               query parameter.
+  --cursor <value>                 query parameter.
+  --customer <value>               query parameter.
+  --due-at[gte] <value>            query parameter.
+  --due-at[lt] <value>             query parameter.
+  --issued-at[gte] <value>         query parameter.
+  --issued-at[lt] <value>          query parameter.
+  --limit <value>                  query parameter.
+  --number <value>                 query parameter.
+  --order <value>                  query parameter.
+  --overdue <value>                query parameter. One of: true, false.
+  --payment-status <value>         query parameter. One of: unpaid,
+                                   partiallyPaid, paid.
+  --purchase-order-number <value>  query parameter.
+  --source <value>                 query parameter. One of: order, manual.
+  --status <value>                 query parameter. One of: building, draft,
+                                   finalized, uncollectible, voided.
+  -h, --help                       Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices mark-uncollectible > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/mark-uncollectible",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices mark-uncollectible > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/mark-uncollectible",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices mark-uncollectible > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices mark-uncollectible [options] [invoice]
+
+Mark an invoice uncollectible
+
+Arguments:
+  invoice                  The invoice (or --invoice)
+
+Options:
+  --invoice <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices mark-uncollectible > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/missing_1/mark-uncollectible",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices mark-uncollectible > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices mark-uncollectible <invoice>
+  paid invoices mark-uncollectible --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices mark-uncollectible > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/mark-uncollectible",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/pay",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"paymentMethod":"v_payment-method"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/pay",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices pay [options] [invoice] [body...]
+
+Pay an invoice
+
+Arguments:
+  invoice                   The invoice (or --invoice)
+  body                      key=value pairs (same as -d)
+
+Options:
+  --invoice <value>         path parameter. Required.
+  --idempotency-key <key>   Idempotency-Key header. Defaults to a new UUID per
+                            request; reuse one to retry safely.
+  -h, --help                Show help
+
+Body:
+  --payment-method <value>  The \`pm_\` card to charge. It must belong to the
+                            customer the invoice charges. Defaults to that
+                            customer's default payment method.
+
+More ways to send the body:
+  -d, --data <key=value>    Set any field; nested as a[b]=value, lists as
+                            a[]=value. Repeatable.
+  --file <path>             Read the JSON body from a file
+  --stdin                   Read the JSON body from stdin
+
+Example:
+  $ paid invoices pay
+
+paid describe invoices pay shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/missing_1/pay",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices pay <invoice>
+  paid invoices pay --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/pay",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices pay > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/pay",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/preview?order=v_order",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/preview?order=v_order&expand=v_expand",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices preview [options]
+
+Preview an invoice
+
+Options:
+  --order <value>   query parameter. Required.
+  --expand <value>  query parameter.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/preview?order=v_order",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --order
+  paid invoices preview --order <order>
+  paid invoices preview --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/preview?order=v_order",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"order":"v_order","usage":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"usage":{"k":"v","n":1},"order":"v_order"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices preview-from-usage [options] [body...]
+
+Preview a draft order's first invoices
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --order <value>          Required. The \`ord_\` draft order whose first invoices
+                           to preview.
+  --usage <json>           Required. The usage to price, 1 to 1000 readings.
+                           Nothing is recorded. JSON, or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  usage[][at]          string (date-time)
+  usage[][dimensions]  object
+  usage[][quantity]    string
+  usage[][rate]        string
+  usage[][rateCard]    string
+
+Example:
+  $ paid invoices preview-from-usage --order … --usage '{…}' -d usage[][at]=…
+
+paid describe invoices preview-from-usage shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"order":"v_order","usage":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --order, --usage
+  paid invoices preview-from-usage --order <value> --usage <json>
+  paid invoices preview-from-usage --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"order":"v_order","usage":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices preview-from-usage > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"order":"v_order","usage":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices regenerate > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/regenerate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices regenerate > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/regenerate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices regenerate > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices regenerate [options] [invoice]
+
+Regenerate an invoice
+
+Arguments:
+  invoice                  The invoice (or --invoice)
+
+Options:
+  --invoice <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices regenerate > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/missing_1/regenerate",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices regenerate > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices regenerate <invoice>
+  paid invoices regenerate --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices regenerate > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/regenerate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices retrieve [options] [invoice]
+
+Retrieve an invoice
+
+Arguments:
+  invoice            The invoice (or --invoice)
+
+Options:
+  --invoice <value>  path parameter. Required.
+  -h, --help         Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices retrieve <invoice>
+  paid invoices retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/send",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"to":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/send",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices send [options] [invoice] [body...]
+
+Send an invoice
+
+Arguments:
+  invoice                  The invoice (or --invoice)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --invoice <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --to <json>              Up to 10 addresses to send it to instead of
+                           \`billingContacts\`. JSON, or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid invoices send
+
+paid describe invoices send shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/missing_1/send",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices send <invoice>
+  paid invoices send --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/send",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices send > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/send",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"lines":{"k":"v","n":1},"billingContacts":["a b","c"],"dueAt":"v_due-at","metadata":{"k":"v","n":1},"paymentTerms":"dueOnReceipt","purchaseOrderNumber":"v_purchase-order-number"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices update [options] [invoice] [body...]
+
+Update an invoice
+
+Arguments:
+  invoice                          The invoice (or --invoice)
+  body                             key=value pairs (same as -d)
+
+Options:
+  --invoice <value>                path parameter. Required.
+  --idempotency-key <key>          Idempotency-Key header. Defaults to a new
+                                   UUID per request; reuse one to retry safely.
+  -h, --help                       Show help
+
+Body:
+  --billing-contacts <value>       Any status. Replaces the list; \`[]\` clears
+                                   it. An archived contact the invoice already
+                                   names may stay, but can't be added
+                                   (\`resource_archived\`). Repeat it for more.
+  --due-at <value>                 Drafts only.
+  --lines <json>                   Manual drafts only: the full new list. Order
+                                   drafts are rebuilt with \`regenerate\`. JSON,
+                                   or set its fields with -d.
+  --metadata <json>                String key-value pairs of your own, up to 500
+                                   characters per value. Always updatable. JSON,
+                                   or set its fields with -d.
+  --payment-terms <value>          Manual drafts only. One of: dueOnReceipt,
+                                   net15, net30, net45, net60, net90.
+  --purchase-order-number <value>  Drafts only. \`null\` clears it.
+
+More ways to send the body:
+  -d, --data <key=value>           Set any field; nested as a[b]=value, lists as
+                                   a[]=value. Repeatable.
+  --file <path>                    Read the JSON body from a file
+  --stdin                          Read the JSON body from stdin
+
+Nested fields (set with -d):
+  lines[][description]  string
+  lines[][quantity]     string
+  lines[][unitAmount]   string
+
+Example:
+  $ paid invoices update -d lines[][description]=…
+
+paid describe invoices update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/invoices/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices update <invoice>
+  paid invoices update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices void > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/void",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices void > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/void",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices void > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices void [options] [invoice]
+
+Void an invoice
+
+Arguments:
+  invoice                  The invoice (or --invoice)
+
+Options:
+  --invoice <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices void > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/missing_1/void",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices void > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <invoice>
+  paid invoices void <invoice>
+  paid invoices void --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid invoices void > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/id_1/void",
     },
   ],
   "stderr": "",
@@ -45498,6 +50665,2369 @@ exports[`the CLI's commands > paid meters versions > required 1`] = `
 }
 `;
 
+exports[`the CLI's commands > paid migrations cancel > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations cancel > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"orders":["a b","c"]}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations cancel > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations cancel [options] [migration] [body...]
+
+Cancel a migration
+
+Arguments:
+  migration                The migration (or --migration)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --migration <value>      path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --orders <value>         1 to 1000 orders whose move to cancel. Without it,
+                           every move not yet in effect is cancelled. A move
+                           already in effect stays. Repeat it for more.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid migrations cancel
+
+paid describe migrations cancel shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations cancel > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/missing_1/cancel",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations cancel > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations cancel <migration>
+  paid migrations cancel --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations cancel > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations cancel > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations commit [options] [migration] [body...]
+
+Commit a migration
+
+Arguments:
+  migration                The migration (or --migration)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --migration <value>      path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --revision <number>      Required. The revision you reviewed. The commit fails
+                           with 409 if the draft has a later revision, so what
+                           becomes binding is exactly what you previewed.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid migrations commit --revision …
+
+paid describe migrations commit shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/missing_1/commit",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations commit <migration>
+  paid migrations commit --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations commit > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"orders":{"k":"v","n":1},"toVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"choices":{"k":"v","n":1},"dealCollisions":"flag","invoiceTiming":"nextScheduledInvoice","metadata":{"k":"v","n":1},"name":"v_name","orders":{"k":"v","n":1},"orderTimings":{"k":"v","n":1},"pricing":{"k":"v","n":1},"rateMap":{"k":"v","n":1},"skipBlocked":false,"timing":{"k":"v","n":1},"toVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations create [options] [body...]
+
+Create a migration
+
+Arguments:
+  body                         key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>      Idempotency-Key header. Defaults to a new UUID
+                               per request; reuse one to retry safely.
+  -h, --help                   Show help
+
+Body:
+  --orders <json>              Required. Which orders move: those an \`include\`
+                               target matches, minus those an \`exclude\` target
+                               matches. JSON, or set its fields with -d.
+  --to-version <number>        Required. The version of \`pricing\` that orders
+                               move to. Every selected order is on an earlier
+                               version; a migration only goes forward.
+  --choices <json>             Up to 1000 keep or drop choices for negotiated
+                               pricing entries. Commit needs a choice for every
+                               entry of every selected order, from a default or
+                               for the order. An update replaces the whole list.
+                               JSON, or set its fields with -d.
+  --deal-collisions <value>    How to handle negotiated prices that collide on
+                               the target version. The flag setting asks you
+                               which entry to keep for each order. More values
+                               may be added. One of: flag.
+  --invoice-timing <value>     How a move partway through a billing period is
+                               billed. \`nextScheduledInvoice\`: the charges
+                               before and after the move go on the order's next
+                               scheduled invoice, so the customer gets one
+                               invoice for the period. \`atChange\`: Paid invoices
+                               the charges up to the move when the order moves;
+                               not built yet, it is refused with 400
+                               \`invalid_request\`. A move at the start of a
+                               billing period bills the same either way. More
+                               values may be added. One of:
+                               nextScheduledInvoice, atChange.
+  --metadata <json>            String key-value pairs of your own, up to 500
+                               characters per value. Always updatable. JSON, or
+                               set its fields with -d.
+  --name <value>               An internal label for the migration. Your
+                               customers never see it.
+  --order-timings <json>       Up to 1000 timings for single orders, in place of
+                               \`timing\`. An update replaces the whole list.
+                               JSON, or set its fields with -d.
+  --pricing <json>             The pricing object whose orders move: a rate card
+                               or a price. Only a rate card is built today; a
+                               price is refused with 400 \`invalid_request\`. More
+                               types may be added. JSON, or set its fields with
+                               -d.
+  --rate-map <json>            Where kept negotiated pricing carries across rate
+                               versions. A rate still present under the same key
+                               carries to itself unless explicitly mapped. Each
+                               source can appear once. An update replaces the
+                               whole list. JSON, or set its fields with -d.
+  --skip-blocked [true|false]  Whether orders that can't move with their timing
+                               are left on their version, each listed with its
+                               reason, instead of needing an \`orderTimings\`
+                               entry or an exclusion. Defaults to \`false\`.
+  --timing <json>              When an order moves to the target version:
+                               \`immediate\`, \`date\`, \`nextBillingPeriod\` or
+                               \`earliestAllowed\`. Only \`date\` is built today;
+                               the others are refused with 400
+                               \`invalid_request\`. More types may be added. JSON,
+                               or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>       Set any field; nested as a[b]=value, lists as
+                               a[]=value. Repeatable.
+  --file <path>                Read the JSON body from a file
+  --stdin                      Read the JSON body from stdin
+
+Nested fields (set with -d):
+  choices[][action]                       string
+  choices[][entry]                        string
+  choices[][order]                        string
+  orders[exclude]                         list<object>
+  orders[exclude[]]                       one of: MigrationOrderTargetInputOrders, MigrationOrderTargetInputCustomers, MigrationOrderTargetInputOnVersion | object
+  orders[exclude[]][customers]            list<string>
+  orders[exclude[]][customers[]]          string
+  orders[exclude[]][onVersion]            object
+  orders[exclude[]][onVersion][version]   integer
+  orders[exclude[]][orders]               list<string>
+  orders[exclude[]][orders[]]             string
+  orders[exclude[]][type]                 string
+  orders[include]                         list<object>
+  orders[include[]]                       one of: MigrationOrderTargetInputOrders, MigrationOrderTargetInputCustomers, MigrationOrderTargetInputOnVersion | object
+  orders[include[]][customers]            list<string>
+  orders[include[]][customers[]]          string
+  orders[include[]][onVersion]            object
+  orders[include[]][onVersion][version]   integer
+  orders[include[]][orders]               list<string>
+  orders[include[]][orders[]]             string
+  orders[include[]][type]                 string
+  orderTimings[][order]                   string
+  orderTimings[][timing]                  one of: MigrationTimingImmediate, MigrationTimingDate, MigrationTimingNextBillingPeriod, MigrationTimingEarliestAllowed | object
+  orderTimings[][timing][date]            object
+  … 11 more: paid describe migrations create
+
+Example:
+  $ paid migrations create --orders '{…}' --to-version … -d choices[][action]=…
+
+paid describe migrations create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"orders":{"k":"v","n":1},"toVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --orders, --to-version
+  paid migrations create --orders <json> --to-version <value>
+  paid migrations create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"orders":{"k":"v","n":1},"toVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"orders":{"k":"v","n":1},"toVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations delete > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations delete > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations delete > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations delete [options] [migration]
+
+Delete a migration
+
+Arguments:
+  migration            The migration (or --migration)
+
+Options:
+  --migration <value>  path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations delete > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/migrations/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations delete > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations delete <migration>
+  paid migrations delete --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations delete > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations?cursor=v_cursor&limit=v_limit&status=draft",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations list [options]
+
+List migrations
+
+Options:
+  --cursor <value>  query parameter.
+  --limit <value>   query parameter.
+  --status <value>  query parameter. One of: draft, scheduled, active,
+                    completed, canceled.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations orders > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations orders > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1/orders?cursor=v_cursor&limit=v_limit&status=planned",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations orders > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations orders [options] [migration]
+
+List a migration's orders
+
+Arguments:
+  migration            The migration (or --migration)
+
+Options:
+  --migration <value>  path parameter. Required.
+  --cursor <value>     query parameter.
+  --limit <value>      query parameter.
+  --status <value>     query parameter. One of: planned, blocked, skipped,
+                       scheduled, inEffect, canceled, failed.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations orders > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/missing_1/orders",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations orders > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations orders <migration>
+  paid migrations orders --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations orders > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations preview > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations preview > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1/preview?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations preview > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations preview [options] [migration]
+
+Preview a migration
+
+Arguments:
+  migration            The migration (or --migration)
+
+Options:
+  --migration <value>  path parameter. Required.
+  --cursor <value>     query parameter.
+  --limit <value>      query parameter.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations preview > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/missing_1/preview",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations preview > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations preview <migration>
+  paid migrations preview --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations preview > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations restore [options] [migration] [body...]
+
+Restore a migration revision
+
+Arguments:
+  migration                The migration (or --migration)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --migration <value>      path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --revision <number>      Required. An earlier revision of this draft. Its
+                           content becomes a new, latest revision, so restoring
+                           is undone by restoring again.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid migrations restore --revision …
+
+paid describe migrations restore shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/missing_1/restore",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations restore <migration>
+  paid migrations restore --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations restore > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/migrations/id_1/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations retrieve [options] [migration]
+
+Retrieve a migration
+
+Arguments:
+  migration            The migration (or --migration)
+
+Options:
+  --migration <value>  path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations retrieve <migration>
+  paid migrations retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"choices":{"k":"v","n":1},"dealCollisions":"flag","invoiceTiming":"nextScheduledInvoice","metadata":{"k":"v","n":1},"name":"v_name","orders":{"k":"v","n":1},"orderTimings":{"k":"v","n":1},"pricing":{"k":"v","n":1},"rateMap":{"k":"v","n":1},"skipBlocked":false,"timing":{"k":"v","n":1},"toVersion":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid migrations update [options] [migration] [body...]
+
+Update a migration
+
+Arguments:
+  migration                    The migration (or --migration)
+  body                         key=value pairs (same as -d)
+
+Options:
+  --migration <value>          path parameter. Required.
+  --idempotency-key <key>      Idempotency-Key header. Defaults to a new UUID
+                               per request; reuse one to retry safely.
+  -h, --help                   Show help
+
+Body:
+  --choices <json>             Up to 1000 keep or drop choices for negotiated
+                               pricing entries. Commit needs a choice for every
+                               entry of every selected order, from a default or
+                               for the order. An update replaces the whole list.
+                               JSON, or set its fields with -d.
+  --deal-collisions <value>    How to handle negotiated prices that collide on
+                               the target version. The flag setting asks you
+                               which entry to keep for each order. More values
+                               may be added. One of: flag.
+  --invoice-timing <value>     How a move partway through a billing period is
+                               billed. \`nextScheduledInvoice\`: the charges
+                               before and after the move go on the order's next
+                               scheduled invoice, so the customer gets one
+                               invoice for the period. \`atChange\`: Paid invoices
+                               the charges up to the move when the order moves;
+                               not built yet, it is refused with 400
+                               \`invalid_request\`. A move at the start of a
+                               billing period bills the same either way. More
+                               values may be added. One of:
+                               nextScheduledInvoice, atChange.
+  --metadata <json>            String key-value pairs of your own, up to 500
+                               characters per value. Always updatable. JSON, or
+                               set its fields with -d.
+  --name <value>               An internal label for the migration. Your
+                               customers never see it.
+  --orders <json>              Which orders move: those an \`include\` target
+                               matches, minus those an \`exclude\` target matches.
+                               JSON, or set its fields with -d.
+  --order-timings <json>       Up to 1000 timings for single orders, in place of
+                               \`timing\`. An update replaces the whole list.
+                               JSON, or set its fields with -d.
+  --pricing <json>             The pricing object whose orders move: a rate card
+                               or a price. Only a rate card is built today; a
+                               price is refused with 400 \`invalid_request\`. More
+                               types may be added. JSON, or set its fields with
+                               -d.
+  --rate-map <json>            Where kept negotiated pricing carries across rate
+                               versions. A rate still present under the same key
+                               carries to itself unless explicitly mapped. Each
+                               source can appear once. An update replaces the
+                               whole list. JSON, or set its fields with -d.
+  --skip-blocked [true|false]  Whether orders that can't move with their timing
+                               are left on their version, each listed with its
+                               reason, instead of needing an \`orderTimings\`
+                               entry or an exclusion. Defaults to \`false\`.
+  --timing <json>              When an order moves to the target version:
+                               \`immediate\`, \`date\`, \`nextBillingPeriod\` or
+                               \`earliestAllowed\`. Only \`date\` is built today;
+                               the others are refused with 400
+                               \`invalid_request\`. More types may be added. JSON,
+                               or set its fields with -d.
+  --to-version <number>        The version of \`pricing\` that orders move to.
+                               Every selected order is on an earlier version; a
+                               migration only goes forward.
+
+More ways to send the body:
+  -d, --data <key=value>       Set any field; nested as a[b]=value, lists as
+                               a[]=value. Repeatable.
+  --file <path>                Read the JSON body from a file
+  --stdin                      Read the JSON body from stdin
+
+Nested fields (set with -d):
+  choices[][action]                       string
+  choices[][entry]                        string
+  choices[][order]                        string
+  orders[exclude]                         list<object>
+  orders[exclude[]]                       one of: MigrationOrderTargetInputOrders, MigrationOrderTargetInputCustomers, MigrationOrderTargetInputOnVersion | object
+  orders[exclude[]][customers]            list<string>
+  orders[exclude[]][customers[]]          string
+  orders[exclude[]][onVersion]            object
+  orders[exclude[]][onVersion][version]   integer
+  orders[exclude[]][orders]               list<string>
+  orders[exclude[]][orders[]]             string
+  orders[exclude[]][type]                 string
+  orders[include]                         list<object>
+  orders[include[]]                       one of: MigrationOrderTargetInputOrders, MigrationOrderTargetInputCustomers, MigrationOrderTargetInputOnVersion | object
+  orders[include[]][customers]            list<string>
+  orders[include[]][customers[]]          string
+  orders[include[]][onVersion]            object
+  orders[include[]][onVersion][version]   integer
+  orders[include[]][orders]               list<string>
+  orders[include[]][orders[]]             string
+  orders[include[]][type]                 string
+  orderTimings[][order]                   string
+  orderTimings[][timing]                  one of: MigrationTimingImmediate, MigrationTimingDate, MigrationTimingNextBillingPeriod, MigrationTimingEarliestAllowed | object
+  orderTimings[][timing][date]            object
+  … 11 more: paid describe migrations update
+
+Example:
+  $ paid migrations update -d choices[][action]=…
+
+paid describe migrations update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/migrations/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <migration>
+  paid migrations update <migration>
+  paid migrations update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid migrations update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "migrations=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/migrations/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid orders activate > betas and version 1`] = `
 {
   "exit": 0,
@@ -59590,6 +67120,467 @@ exports[`the CLI's commands > paid tax-settings update > shorthand and -d 1`] = 
       },
       "method": "PATCH",
       "url": "/v1/tax-settings",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"advanceTo":"v_advance-to","expectedEvents":42.5,"order":"v_order"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "test_advances=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/test-advances",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"advanceTo":"v_advance-to","expectedEvents":42.5,"order":"v_order"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/test-advances",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid test-advances create [options] [body...]
+
+Create a test advance
+
+Arguments:
+  body                        key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>     Idempotency-Key header. Defaults to a new UUID per
+                              request; reuse one to retry safely.
+  -h, --help                  Show help
+
+Body:
+  --advance-to <value>        Required. The day to advance the order to,
+                              \`YYYY-MM-DD\`. The advance runs to the start of
+                              this day in the account's billing timezone (UTC
+                              unless the account sets one), and bills every
+                              billing period of the order that ends by then. No
+                              earlier than today (UTC), no later than the day
+                              after the order's end date, and no more than 24
+                              months past the later of today and the order's
+                              earliest open billing period.
+  --expected-events <number>  Required. How many of the order's events billing
+                              must have processed before it bills anything:
+                              every event you have sent for this order so far,
+                              whatever its date. An event is processed once
+                              billing has either billed it on one of the order's
+                              fees or found that it matches none of the order's
+                              fees. An event billing can't tie to the order,
+                              such as one sent for another customer, is never
+                              processed, so the advance waits for it until
+                              \`deadlineAt\`. 0 to 1,000,000.
+  --order <value>             Required. The order to advance, by its \`ord_\` ID.
+                              It must be active, on a test-mode account.
+
+More ways to send the body:
+  -d, --data <key=value>      Set any field; nested as a[b]=value, lists as
+                              a[]=value. Repeatable.
+  --file <path>               Read the JSON body from a file
+  --stdin                     Read the JSON body from stdin
+
+Example:
+  $ paid test-advances create --advance-to … --expected-events … --order …
+
+paid describe test-advances create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"advanceTo":"v_advance-to","expectedEvents":42.5,"order":"v_order"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/test-advances",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --advance-to, --expected-events, --order
+  paid test-advances create --advance-to <value> --expected-events <value> --order <value>
+  paid test-advances create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"advanceTo":"v_advance-to","expectedEvents":42.5,"order":"v_order"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/test-advances",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"advanceTo":"v_advance-to","expectedEvents":42.5,"order":"v_order"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/test-advances",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "test_advances=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/test-advances/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/test-advances/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid test-advances retrieve [options] [test-advance]
+
+Retrieve a test advance
+
+Arguments:
+  test-advance            The test advance (or --test-advance)
+
+Options:
+  --test-advance <value>  path parameter. Required.
+  -h, --help              Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/test-advances/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <test-advance>
+  paid test-advances retrieve <test-advance>
+  paid test-advances retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid test-advances retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "test_advances=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/test-advances/id_1",
     },
   ],
   "stderr": "",
