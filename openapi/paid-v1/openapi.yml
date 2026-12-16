@@ -8765,7 +8765,7 @@ paths:
       x-fern-idempotent: true
   /events:
     post:
-      description: 'Records one usage event. `customer` takes a `cus_` ID, your external ID or an alias, `product` a `prod_` ID or your external ID, and `customerUnit` a `cu_` ID, the unit''s `externalId` or an alias; the response returns Paid IDs, with what you sent in `sentAs`. A reference that names nothing is `reference_not_found`, an archived customer `resource_archived`; nothing is created for you. Answers `201` with the event, built from the request: it is readable through list and retrieve shortly after, usually within seconds. A `dedupeKey` the account already used, on this API or the legacy one (a customer-scoped key''s own keys are kept apart for its customer), stores nothing and answers `200` with `duplicate: true`, the original event''s `id` and `createdAt`, and the rest from this request. `correlationId`, `creditHold` and `cost` are not accepted yet: an event that sends one is refused with `invalid_request`. The `Idempotency-Key` header is checked for format only and has no replay effect: `dedupeKey` is what makes a resend safe.'
+      description: 'Records one usage event. `customer` takes a `cus_` ID, your external ID or an alias, `product` a `prod_` ID or your external ID, and `customerUnit` a `cu_` ID, the unit''s `externalId` or an alias; the response returns Paid IDs, with what you sent in `sentAs`. A reference that names nothing is `reference_not_found`, an archived customer `resource_archived`; nothing is created for you. Answers `201` with the event, built from the request: it is readable through list and retrieve shortly after, usually within seconds. A `dedupeKey` the account already used, on this API or the legacy one (a customer-scoped key''s own keys are kept apart for its customer), stores nothing and answers `200` with `duplicate: true`, the original event''s `id` and `createdAt`, and the rest from this request. `creditHold` and `cost` are not accepted yet: an event that sends one is refused with `invalid_request`. The `Idempotency-Key` header is checked for format only and has no replay effect: `dedupeKey` is what makes a resend safe.'
       summary: Create an event
       tags:
         - events
@@ -25577,12 +25577,6 @@ components:
           maxLength: 255
           description: 'The product the event is for: a `prod_` ID or your external ID. An archived product is accepted.'
           example: prod_4Vn1Rq
-        correlationId:
-          type:
-            - string
-          minLength: 1
-          maxLength: 255
-          description: 'Groups related events, such as one agent run. Not accepted yet: an event that sends it is refused with `invalid_request`.'
         cost:
           type:
             - array
@@ -25792,14 +25786,6 @@ components:
           format: date-time
           description: When Paid received the event. On a duplicate, when it received the original, to the second (read from its ID), or this request when `id` is null.
           example: '2026-10-16T10:15:02Z'
-        correlationId:
-          type:
-            - string
-            - 'null'
-          minLength: 1
-          maxLength: 255
-          description: Groups related events, such as one agent run. Always null for now.
-          example: conv_42
         customer:
           type:
             - string
@@ -25900,7 +25886,6 @@ components:
         - id
         - object
         - createdAt
-        - correlationId
         - customer
         - dedupeKey
         - derived
@@ -26062,14 +26047,6 @@ components:
           format: date-time
           description: When the object was created.
           example: '2026-10-16T10:15:02Z'
-        correlationId:
-          type:
-            - string
-            - 'null'
-          minLength: 1
-          maxLength: 255
-          description: Groups related events, such as one agent run. Always null for now.
-          example: conv_42
         customer:
           type:
             - string
@@ -26170,7 +26147,6 @@ components:
         - id
         - object
         - createdAt
-        - correlationId
         - customer
         - dedupeKey
         - derived

@@ -12342,7 +12342,7 @@ exports[`the CLI's commands > paid events create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"cost":{"k":"v","n":1},"correlationId":"v_correlation-id","creditHold":"v_credit-hold","customer":"v_customer","customerUnit":"v_customer-unit","dedupeKey":"v_dedupe-key","eventName":"v_event-name","payload":{"k":"v","n":1},"product":"v_product","timestamp":"v_timestamp"}",
+      "body": "{"cost":{"k":"v","n":1},"creditHold":"v_credit-hold","customer":"v_customer","customerUnit":"v_customer-unit","dedupeKey":"v_dedupe-key","eventName":"v_event-name","payload":{"k":"v","n":1},"product":"v_product","timestamp":"v_timestamp"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -12390,71 +12390,66 @@ exports[`the CLI's commands > paid events create > help 1`] = `
 Create an event
 
 Arguments:
-  body                      key=value pairs (same as -d)
+  body                     key=value pairs (same as -d)
 
 Options:
-  --idempotency-key <key>   Idempotency-Key header. Defaults to a new UUID per
-                            request; reuse one to retry safely.
-  -h, --help                Show help
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
 
 Body:
-  --customer <value>        Required. The customer the event is for: a \`cus_\`
-                            ID, your external ID or an alias. The response
-                            returns the \`cus_\` ID.
-  --dedupe-key <value>      Required. Your unique key for this event. An event
-                            whose key the account already used, on this API or
-                            the legacy one, or earlier in the same batch, is a
-                            duplicate and is not stored again. A key sent with a
-                            customer-scoped API key is kept apart for that
-                            customer: it is a duplicate only of one sent with a
-                            key scoped to the same customer, never of the same
-                            key sent with an account key.
-  --event-name <value>      Required. The event's name, such as \`chat_message\`.
-                            Meters and usage prices select events by it.
-  --product <value>         Required. The product the event is for: a \`prod_\` ID
-                            or your external ID. An archived product is
-                            accepted.
-  --correlation-id <value>  Groups related events, such as one agent run. Not
-                            accepted yet: an event that sends it is refused with
-                            \`invalid_request\`.
-  --cost <json>             Cost lines for the event. Not accepted yet: an event
-                            that sends it is refused with \`invalid_request\`.
-                            JSON, or set its fields with -d.
-  --credit-hold <value>     The \`hold_\` ID of a credit hold the event settles.
-                            Not accepted yet: an event that sends it is refused
-                            with \`invalid_request\`.
-  --customer-unit <value>   The customer's unit the event is for: a \`cu_\` ID,
-                            the unit's \`externalId\` or an alias that points at
-                            it. It must belong to \`customer\`; a deleted unit is
-                            \`reference_not_found\`. Omit it and the event goes
-                            where \`customer\` lands, as on the legacy API: by
-                            \`cus_\` ID, to the customer; by external ID or alias,
-                            to the unit that identifier belongs to, if any (an
-                            external ID's is the customer's root). If that unit
-                            is deleted, the event is refused as if you had named
-                            it, unless it is the customer's root: a deleted root
-                            still takes the event, because the legacy API can
-                            delete a live customer's root.
-  --payload <json>          Your event data. Keys Paid writes, and \`costData\`
-                            and \`total_cost\` (costs go in \`cost\`), are refused
-                            with \`invalid_request\`: the top-level keys
-                            \`_derived\`, \`_dims\`, \`_billing\`,
-                            \`historicalTimestamp\`, \`costData\` and \`total_cost\`;
-                            \`rawExternalCustomerId\` and
-                            \`rawExternalCustomerUnitId\` inside \`paid\` or
-                            \`paidMetadata\`; and any key starting with one of
-                            these and a dot. JSON, or set its fields with -d.
-  --timestamp <value>       When the event occurred, as an ISO 8601 time with
-                            \`Z\` or an offset (\`2026-12-02T10:00:00+01:00\`). It
-                            is stored and returned in UTC
-                            (\`2026-12-02T09:00:00.000Z\`). Defaults to when Paid
-                            receives it.
+  --customer <value>       Required. The customer the event is for: a \`cus_\` ID,
+                           your external ID or an alias. The response returns
+                           the \`cus_\` ID.
+  --dedupe-key <value>     Required. Your unique key for this event. An event
+                           whose key the account already used, on this API or
+                           the legacy one, or earlier in the same batch, is a
+                           duplicate and is not stored again. A key sent with a
+                           customer-scoped API key is kept apart for that
+                           customer: it is a duplicate only of one sent with a
+                           key scoped to the same customer, never of the same
+                           key sent with an account key.
+  --event-name <value>     Required. The event's name, such as \`chat_message\`.
+                           Meters and usage prices select events by it.
+  --product <value>        Required. The product the event is for: a \`prod_\` ID
+                           or your external ID. An archived product is accepted.
+  --cost <json>            Cost lines for the event. Not accepted yet: an event
+                           that sends it is refused with \`invalid_request\`.
+                           JSON, or set its fields with -d.
+  --credit-hold <value>    The \`hold_\` ID of a credit hold the event settles.
+                           Not accepted yet: an event that sends it is refused
+                           with \`invalid_request\`.
+  --customer-unit <value>  The customer's unit the event is for: a \`cu_\` ID, the
+                           unit's \`externalId\` or an alias that points at it. It
+                           must belong to \`customer\`; a deleted unit is
+                           \`reference_not_found\`. Omit it and the event goes
+                           where \`customer\` lands, as on the legacy API: by
+                           \`cus_\` ID, to the customer; by external ID or alias,
+                           to the unit that identifier belongs to, if any (an
+                           external ID's is the customer's root). If that unit
+                           is deleted, the event is refused as if you had named
+                           it, unless it is the customer's root: a deleted root
+                           still takes the event, because the legacy API can
+                           delete a live customer's root.
+  --payload <json>         Your event data. Keys Paid writes, and \`costData\` and
+                           \`total_cost\` (costs go in \`cost\`), are refused with
+                           \`invalid_request\`: the top-level keys \`_derived\`,
+                           \`_dims\`, \`_billing\`, \`historicalTimestamp\`,
+                           \`costData\` and \`total_cost\`; \`rawExternalCustomerId\`
+                           and \`rawExternalCustomerUnitId\` inside \`paid\` or
+                           \`paidMetadata\`; and any key starting with one of
+                           these and a dot. JSON, or set its fields with -d.
+  --timestamp <value>      When the event occurred, as an ISO 8601 time with \`Z\`
+                           or an offset (\`2026-12-02T10:00:00+01:00\`). It is
+                           stored and returned in UTC
+                           (\`2026-12-02T09:00:00.000Z\`). Defaults to when Paid
+                           receives it.
 
 More ways to send the body:
-  -d, --data <key=value>    Set any field; nested as a[b]=value, lists as
-                            a[]=value. Repeatable.
-  --file <path>             Read the JSON body from a file
-  --stdin                   Read the JSON body from stdin
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
 
 Nested fields (set with -d):
   cost[][amount]                            object
@@ -12746,7 +12741,6 @@ More ways to send the body:
   --stdin                  Read the JSON body from stdin
 
 Nested fields (set with -d):
-  events[][correlationId]                   string
   events[][cost]                            list<object>
   events[][cost[]]                          one of: EventCostInputInference, EventCostInputCompute, EventCostInputStorage, EventCostInputThirdParty, EventCostInputHuman, EventCostInputOther | object
   events[][cost[]][amount]                  object
@@ -12770,10 +12764,11 @@ Nested fields (set with -d):
   events[][cost[]][inference][model]        string
   events[][cost[]][inference][operation]    string
   events[][cost[]][inference][outputTokens]  integer
-  … 24 more: paid describe events create-batch
+  events[][cost[]][inference][provider]     string
+  … 23 more: paid describe events create-batch
 
 Example:
-  $ paid events create-batch --events '{…}' -d events[][correlationId]=…
+  $ paid events create-batch --events '{…}' -d events[][cost]=…
 
 paid describe events create-batch shows the full schema.
 ",
