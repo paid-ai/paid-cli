@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Paid API
-  version: '2026-11-01'
+  version: '2026-12-16'
   description: The Paid REST API on api.paid.ai. Requests use your account's pinned API version unless they send a `Paid-Version` header.
 servers:
   - url: https://api.paid.ai/v1
@@ -160,15 +160,7 @@ paths:
       summary: Create a customer
       tags:
         - customers
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customers=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -226,8 +218,8 @@ paths:
       operationId: createCustomer
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customers=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customers=v1
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -237,14 +229,6 @@ paths:
       tags:
         - customers
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customers=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -356,8 +340,8 @@ paths:
       operationId: listCustomers
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customers=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customers=v1
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -370,15 +354,7 @@ paths:
       summary: Search customers
       tags:
         - customers
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customers=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -436,8 +412,8 @@ paths:
       operationId: searchCustomers
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customers=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customers=v1
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: search
       x-fern-idempotent: true
@@ -461,14 +437,6 @@ paths:
             minLength: 1
             example: cus_8HqL2xT
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customers=v1
         - name: expand
           in: query
           description: References to return as full objects instead of IDs. Repeat it for several, up to 4. A reference that cannot be read with this key stays an ID.
@@ -534,8 +502,8 @@ paths:
       operationId: retrieveCustomer
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customers=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customers=v1
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: retrieve
     patch:
@@ -553,14 +521,6 @@ paths:
             minLength: 1
             example: cus_8HqL2xT
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customers=v1
       requestBody:
         description: Body
         content:
@@ -624,8 +584,8 @@ paths:
       operationId: updateCustomer
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customers=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customers=v1
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -645,14 +605,6 @@ paths:
             minLength: 1
             example: cus_8HqL2xT
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customers=v1
       responses:
         '200':
           description: '200'
@@ -710,8 +662,8 @@ paths:
       operationId: archiveCustomer
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customers=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customers=v1
       x-fern-sdk-group-name: customers
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -732,14 +684,6 @@ paths:
             maxLength: 255
             example: cus_4Lp9Hd
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_units=v1
       requestBody:
         description: Body
         content:
@@ -803,8 +747,8 @@ paths:
       operationId: createCustomerUnit
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_units=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_units=v1
       x-fern-sdk-group-name: customer-units
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -824,14 +768,6 @@ paths:
             maxLength: 255
             example: cus_4Lp9Hd
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_units=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -923,8 +859,8 @@ paths:
       operationId: listCustomerUnits
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customer_units=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_units=v1
       x-fern-sdk-group-name: customer-units
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -948,14 +884,6 @@ paths:
             maxLength: 255
             example: cus_4Lp9Hd
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_units=v1
         - name: unit
           in: path
           required: true
@@ -1011,8 +939,8 @@ paths:
       operationId: retrieveCustomerUnit
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customer_units=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_units=v1
       x-fern-sdk-group-name: customer-units
       x-fern-sdk-method-name: retrieve
     patch:
@@ -1031,14 +959,6 @@ paths:
             maxLength: 255
             example: cus_4Lp9Hd
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_units=v1
         - name: unit
           in: path
           required: true
@@ -1112,8 +1032,8 @@ paths:
       operationId: updateCustomerUnit
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_units=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_units=v1
       x-fern-sdk-group-name: customer-units
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -1134,14 +1054,6 @@ paths:
             maxLength: 255
             example: cus_4Lp9Hd
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_units=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_units=v1
         - name: unit
           in: path
           required: true
@@ -1209,8 +1121,8 @@ paths:
       operationId: archiveCustomerUnit
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_units=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_units=v1
       x-fern-sdk-group-name: customer-units
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -1231,14 +1143,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
       requestBody:
         description: Body
         content:
@@ -1302,8 +1206,8 @@ paths:
       operationId: createCustomerAlias
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -1323,14 +1227,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -1422,8 +1318,8 @@ paths:
       operationId: listCustomerAliases
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -1457,14 +1353,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
       responses:
         '200':
           description: '200'
@@ -1510,8 +1398,8 @@ paths:
       operationId: retrieveCustomerAlias
       x-paid-required-scopes:
         - customers:read
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: retrieve
     patch:
@@ -1540,14 +1428,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
       requestBody:
         description: Body
         content:
@@ -1611,8 +1491,8 @@ paths:
       operationId: updateCustomerAlias
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -1642,14 +1522,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
       responses:
         '200':
           description: '200'
@@ -1713,8 +1585,8 @@ paths:
       operationId: deleteCustomerAlias
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: delete
   /customers/{customer}/aliases/{alias}/archive:
@@ -1744,14 +1616,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
       responses:
         '200':
           description: '200'
@@ -1809,8 +1673,8 @@ paths:
       operationId: archiveCustomerAlias
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -1841,14 +1705,6 @@ paths:
             maxLength: 255
             example: cus_Ac3mE9
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `customer_aliases=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - customer_aliases=v1
       responses:
         '200':
           description: '200'
@@ -1906,8 +1762,8 @@ paths:
       operationId: unarchiveCustomerAlias
       x-paid-required-scopes:
         - customers:write
-      x-paid-stability: public-beta
-      x-paid-beta: customer_aliases=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: customer_aliases=v1
       x-fern-sdk-group-name: customer-aliases
       x-fern-sdk-method-name: unarchive
       x-fern-idempotent: true
@@ -1917,15 +1773,7 @@ paths:
       summary: Create a contact
       tags:
         - contacts
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `contacts=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - contacts=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -1989,8 +1837,8 @@ paths:
       operationId: createContact
       x-paid-required-scopes:
         - contacts:write
-      x-paid-stability: public-beta
-      x-paid-beta: contacts=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: contacts=v1
       x-fern-sdk-group-name: contacts
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -2000,14 +1848,6 @@ paths:
       tags:
         - contacts
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `contacts=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - contacts=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -2118,8 +1958,8 @@ paths:
       operationId: listContacts
       x-paid-required-scopes:
         - contacts:read
-      x-paid-stability: public-beta
-      x-paid-beta: contacts=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: contacts=v1
       x-fern-sdk-group-name: contacts
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -2143,14 +1983,6 @@ paths:
             maxLength: 255
             example: con_4Ld8Qe
           description: The contact's `con_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `contacts=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - contacts=v1
       responses:
         '200':
           description: '200'
@@ -2208,8 +2040,8 @@ paths:
       operationId: retrieveContact
       x-paid-required-scopes:
         - contacts:read
-      x-paid-stability: public-beta
-      x-paid-beta: contacts=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: contacts=v1
       x-fern-sdk-group-name: contacts
       x-fern-sdk-method-name: retrieve
     patch:
@@ -2228,14 +2060,6 @@ paths:
             maxLength: 255
             example: con_4Ld8Qe
           description: The contact's `con_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `contacts=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - contacts=v1
       requestBody:
         description: Body
         content:
@@ -2299,8 +2123,8 @@ paths:
       operationId: updateContact
       x-paid-required-scopes:
         - contacts:write
-      x-paid-stability: public-beta
-      x-paid-beta: contacts=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: contacts=v1
       x-fern-sdk-group-name: contacts
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -2321,14 +2145,6 @@ paths:
             maxLength: 255
             example: con_4Ld8Qe
           description: The contact's `con_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `contacts=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - contacts=v1
       responses:
         '200':
           description: '200'
@@ -2386,8 +2202,8 @@ paths:
       operationId: archiveContact
       x-paid-required-scopes:
         - contacts:write
-      x-paid-stability: public-beta
-      x-paid-beta: contacts=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: contacts=v1
       x-fern-sdk-group-name: contacts
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -2397,15 +2213,7 @@ paths:
       summary: Create an invoice
       tags:
         - invoices
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -2487,8 +2295,8 @@ paths:
       operationId: createInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -2498,14 +2306,6 @@ paths:
       tags:
         - invoices
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
         - name: adjustment
           in: query
           description: 'Only invoices with a line carrying this `adj_` adjustment''s money, drafts included. Requires `Paid-Beta: adjustments=v1`.'
@@ -2713,8 +2513,8 @@ paths:
       x-paid-required-scopes:
         - invoices:read
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -2727,15 +2527,7 @@ paths:
       summary: Search invoices
       tags:
         - invoices
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -2794,8 +2586,8 @@ paths:
       x-paid-required-scopes:
         - invoices:read
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: search
       x-fern-idempotent: true
@@ -2820,14 +2612,6 @@ paths:
             minLength: 1
             maxLength: 255
             example: ord_5Kp2Wz
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
         - name: expand
           in: query
           description: References to return as full objects instead of IDs. Repeat it for several, up to 4. A reference that cannot be read with this key stays an ID.
@@ -2916,8 +2700,8 @@ paths:
       x-paid-required-scopes:
         - invoices:read
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: preview
     post:
@@ -2925,15 +2709,7 @@ paths:
       summary: Preview a draft order's first invoices
       tags:
         - invoices
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -3021,8 +2797,8 @@ paths:
       operationId: previewInvoiceFromUsage
       x-paid-required-scopes:
         - invoices:read
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: previewFromUsage
       x-fern-idempotent: true
@@ -3033,14 +2809,6 @@ paths:
       tags:
         - invoices
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoice_lineage=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoice_lineage=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -3170,8 +2938,8 @@ paths:
       operationId: listInvoiceLineages
       x-paid-required-scopes:
         - invoices:read
-      x-paid-stability: public-beta
-      x-paid-beta: invoice_lineage=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoice_lineage=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: listLineages
       x-fern-pagination:
@@ -3194,14 +2962,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       responses:
         '200':
           description: '200'
@@ -3278,8 +3038,8 @@ paths:
       x-paid-required-scopes:
         - invoices:read
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: retrieve
     patch:
@@ -3297,14 +3057,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       requestBody:
         description: Body
         content:
@@ -3386,8 +3138,8 @@ paths:
       operationId: updateInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -3407,14 +3159,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -3526,8 +3270,8 @@ paths:
       x-paid-required-scopes:
         - invoices:read
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: listLines
       x-fern-pagination:
@@ -3550,14 +3294,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       requestBody:
         description: Body
         content:
@@ -3639,8 +3375,8 @@ paths:
       operationId: finalizeInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: finalize
       x-fern-idempotent: true
@@ -3660,14 +3396,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       requestBody:
         description: Body
         content:
@@ -3749,8 +3477,8 @@ paths:
       operationId: sendInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: send
       x-fern-idempotent: true
@@ -3770,14 +3498,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       requestBody:
         description: Body
         content:
@@ -3859,8 +3579,8 @@ paths:
       operationId: payInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: pay
       x-fern-idempotent: true
@@ -3880,14 +3600,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       responses:
         '200':
           description: '200'
@@ -3963,8 +3675,8 @@ paths:
       operationId: voidInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: void
       x-fern-idempotent: true
@@ -3984,14 +3696,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       responses:
         '200':
           description: '200'
@@ -4067,8 +3771,8 @@ paths:
       operationId: markInvoiceUncollectible
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: markUncollectible
       x-fern-idempotent: true
@@ -4088,14 +3792,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The invoice's `inv_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - invoices=v1
       responses:
         '200':
           description: '200'
@@ -4171,8 +3867,8 @@ paths:
       operationId: regenerateInvoice
       x-paid-required-scopes:
         - invoices:write
-      x-paid-stability: public-beta
-      x-paid-beta: invoices=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: invoices=v1
       x-fern-sdk-group-name: invoices
       x-fern-sdk-method-name: regenerate
       x-fern-idempotent: true
@@ -4183,14 +3879,6 @@ paths:
       tags:
         - orders
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -4308,8 +3996,8 @@ paths:
       operationId: listOrders
       x-paid-required-scopes:
         - orders:read
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -4321,15 +4009,7 @@ paths:
       summary: Create a rate card order
       tags:
         - orders
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -4405,8 +4085,8 @@ paths:
       operationId: createOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -4416,15 +4096,7 @@ paths:
       summary: Search orders
       tags:
         - orders
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -4488,8 +4160,8 @@ paths:
       operationId: searchOrders
       x-paid-required-scopes:
         - orders:read
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: search
       x-fern-idempotent: true
@@ -4513,14 +4185,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
       responses:
         '200':
           description: '200'
@@ -4572,8 +4236,8 @@ paths:
       operationId: retrieveOrder
       x-paid-required-scopes:
         - orders:read
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: retrieve
     patch:
@@ -4591,14 +4255,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
       requestBody:
         description: Body
         content:
@@ -4668,8 +4324,8 @@ paths:
       operationId: updateOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -4688,14 +4344,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
       responses:
         '200':
           description: '200'
@@ -4759,8 +4407,8 @@ paths:
       operationId: deleteOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: delete
   /orders/{order}/pause:
@@ -4779,14 +4427,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
       requestBody:
         description: Body
         content:
@@ -4856,8 +4496,8 @@ paths:
       operationId: pauseOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: pause
       x-fern-idempotent: true
@@ -4877,14 +4517,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
       responses:
         '200':
           description: '200'
@@ -4948,8 +4580,8 @@ paths:
       operationId: resumeOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: resume
       x-fern-idempotent: true
@@ -4969,14 +4601,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
       responses:
         '200':
           description: '200'
@@ -5046,8 +4670,8 @@ paths:
       operationId: activateOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: activate
       x-fern-idempotent: true
@@ -5067,14 +4691,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - orders=v1
       responses:
         '200':
           description: '200'
@@ -5138,8 +4754,8 @@ paths:
       operationId: deactivateOrder
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: orders=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: deactivate
       x-fern-idempotent: true
@@ -5160,14 +4776,6 @@ paths:
             maxLength: 255
             example: ord_5Kp2Wz
           description: The order's `ord_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `amendments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - amendments=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -5246,8 +4854,8 @@ paths:
       operationId: listAmendments
       x-paid-required-scopes:
         - orders:read
-      x-paid-stability: public-beta
-      x-paid-beta: amendments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: amendments=v1
       x-fern-sdk-group-name: amendments
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -5270,14 +4878,6 @@ paths:
             maxLength: 255
             example: ord_5Kp2Wz
           description: The order's `ord_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `amendments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - amendments=v1
       requestBody:
         description: Body
         content:
@@ -5347,8 +4947,8 @@ paths:
       operationId: createAmendment
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: amendments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: amendments=v1
       x-fern-sdk-group-name: amendments
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -5379,14 +4979,6 @@ paths:
             maxLength: 255
             example: ord_5Kp2Wz
           description: The order's `ord_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `amendments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - amendments=v1
       responses:
         '200':
           description: '200'
@@ -5450,8 +5042,8 @@ paths:
       operationId: retrieveAmendment
       x-paid-required-scopes:
         - orders:read
-      x-paid-stability: public-beta
-      x-paid-beta: amendments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: amendments=v1
       x-fern-sdk-group-name: amendments
       x-fern-sdk-method-name: retrieve
   /orders/{order}/amendments/preview:
@@ -5471,14 +5063,6 @@ paths:
             maxLength: 255
             example: ord_5Kp2Wz
           description: The order's `ord_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `amendments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - amendments=v1
       requestBody:
         description: Body
         content:
@@ -5548,8 +5132,8 @@ paths:
       operationId: previewAmendment
       x-paid-required-scopes:
         - orders:read
-      x-paid-stability: public-beta
-      x-paid-beta: amendments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: amendments=v1
       x-fern-sdk-group-name: amendments
       x-fern-sdk-method-name: preview
       x-fern-idempotent: true
@@ -5580,14 +5164,6 @@ paths:
             maxLength: 255
             example: ord_5Kp2Wz
           description: The order's `ord_` ID or your `externalId`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `amendments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - amendments=v1
       requestBody:
         description: Body
         content:
@@ -5657,8 +5233,8 @@ paths:
       operationId: cancelAmendment
       x-paid-required-scopes:
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: amendments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: amendments=v1
       x-fern-sdk-group-name: amendments
       x-fern-sdk-method-name: cancel
       x-fern-idempotent: true
@@ -5668,15 +5244,7 @@ paths:
       summary: Create a product
       tags:
         - products
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `products=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - products=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -5740,8 +5308,8 @@ paths:
       operationId: createProduct
       x-paid-required-scopes:
         - products:write
-      x-paid-stability: public-beta
-      x-paid-beta: products=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -5751,14 +5319,6 @@ paths:
       tags:
         - products
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `products=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - products=v1
         - name: active
           in: query
           description: Filter by availability.
@@ -5845,8 +5405,8 @@ paths:
       operationId: listProducts
       x-paid-required-scopes:
         - products:read
-      x-paid-stability: public-beta
-      x-paid-beta: products=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -5859,15 +5419,7 @@ paths:
       summary: Search products
       tags:
         - products
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `products=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - products=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -5925,8 +5477,8 @@ paths:
       operationId: searchProducts
       x-paid-required-scopes:
         - products:read
-      x-paid-stability: public-beta
-      x-paid-beta: products=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: search
       x-fern-idempotent: true
@@ -5941,14 +5493,6 @@ paths:
       tags:
         - products
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `products=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - products=v1
         - name: product
           in: path
           required: true
@@ -6003,8 +5547,8 @@ paths:
       operationId: retrieveProduct
       x-paid-required-scopes:
         - products:read
-      x-paid-stability: public-beta
-      x-paid-beta: products=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: retrieve
     patch:
@@ -6013,14 +5557,6 @@ paths:
       tags:
         - products
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `products=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - products=v1
         - name: product
           in: path
           required: true
@@ -6093,8 +5629,8 @@ paths:
       operationId: updateProduct
       x-paid-required-scopes:
         - products:write
-      x-paid-stability: public-beta
-      x-paid-beta: products=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -6105,14 +5641,6 @@ paths:
       tags:
         - products
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `products=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - products=v1
         - name: product
           in: path
           required: true
@@ -6179,8 +5707,8 @@ paths:
       operationId: archiveProduct
       x-paid-required-scopes:
         - products:write
-      x-paid-stability: public-beta
-      x-paid-beta: products=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -6190,15 +5718,7 @@ paths:
       summary: Create a segment
       tags:
         - segments
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - segments=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -6256,8 +5776,8 @@ paths:
       operationId: createSegment
       x-paid-required-scopes:
         - segments:write
-      x-paid-stability: public-beta
-      x-paid-beta: segments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: segments=v1
       x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -6267,14 +5787,6 @@ paths:
       tags:
         - segments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - segments=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -6344,8 +5856,8 @@ paths:
       operationId: listSegments
       x-paid-required-scopes:
         - segments:read
-      x-paid-stability: public-beta
-      x-paid-beta: segments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: segments=v1
       x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -6359,14 +5871,6 @@ paths:
       tags:
         - segments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - segments=v1
         - name: segment
           in: path
           required: true
@@ -6422,8 +5926,8 @@ paths:
       operationId: retrieveSegment
       x-paid-required-scopes:
         - segments:read
-      x-paid-stability: public-beta
-      x-paid-beta: segments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: segments=v1
       x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: retrieve
     patch:
@@ -6432,14 +5936,6 @@ paths:
       tags:
         - segments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - segments=v1
         - name: segment
           in: path
           required: true
@@ -6513,8 +6009,8 @@ paths:
       operationId: updateSegment
       x-paid-required-scopes:
         - segments:write
-      x-paid-stability: public-beta
-      x-paid-beta: segments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: segments=v1
       x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -6525,14 +6021,6 @@ paths:
       tags:
         - segments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `segments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - segments=v1
         - name: segment
           in: path
           required: true
@@ -6600,8 +6088,8 @@ paths:
       operationId: archiveSegment
       x-paid-required-scopes:
         - segments:write
-      x-paid-stability: public-beta
-      x-paid-beta: segments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: segments=v1
       x-fern-sdk-group-name: segments
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -7068,15 +6556,7 @@ paths:
       summary: Create a credit currency
       tags:
         - credit-currencies
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credits=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credits=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -7134,8 +6614,8 @@ paths:
       operationId: createCreditCurrency
       x-paid-required-scopes:
         - credit-currencies:write
-      x-paid-stability: public-beta
-      x-paid-beta: credits=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credits=v1
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -7145,14 +6625,6 @@ paths:
       tags:
         - credit-currencies
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credits=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credits=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -7222,8 +6694,8 @@ paths:
       operationId: listCreditCurrencies
       x-paid-required-scopes:
         - credit-currencies:read
-      x-paid-stability: public-beta
-      x-paid-beta: credits=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credits=v1
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -7247,14 +6719,6 @@ paths:
             maxLength: 255
             example: framewise_credits
           description: The credit currency's `cc_` ID or its `key`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credits=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credits=v1
       responses:
         '200':
           description: '200'
@@ -7300,8 +6764,8 @@ paths:
       operationId: retrieveCreditCurrency
       x-paid-required-scopes:
         - credit-currencies:read
-      x-paid-stability: public-beta
-      x-paid-beta: credits=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credits=v1
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: retrieve
     patch:
@@ -7320,14 +6784,6 @@ paths:
             maxLength: 255
             example: framewise_credits
           description: The credit currency's `cc_` ID or its `key`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credits=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credits=v1
       requestBody:
         description: Body
         content:
@@ -7391,8 +6847,8 @@ paths:
       operationId: updateCreditCurrency
       x-paid-required-scopes:
         - credit-currencies:write
-      x-paid-stability: public-beta
-      x-paid-beta: credits=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credits=v1
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -7413,14 +6869,6 @@ paths:
             maxLength: 255
             example: framewise_credits
           description: The credit currency's `cc_` ID or its `key`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credits=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credits=v1
       responses:
         '200':
           description: '200'
@@ -7478,8 +6926,8 @@ paths:
       operationId: archiveCreditCurrency
       x-paid-required-scopes:
         - credit-currencies:write
-      x-paid-stability: public-beta
-      x-paid-beta: credits=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credits=v1
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -7500,14 +6948,6 @@ paths:
             maxLength: 255
             example: framewise_credits
           description: The credit currency's `cc_` ID or its `key`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credits=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credits=v1
       responses:
         '200':
           description: '200'
@@ -7565,8 +7005,8 @@ paths:
       operationId: unarchiveCreditCurrency
       x-paid-required-scopes:
         - credit-currencies:write
-      x-paid-stability: public-beta
-      x-paid-beta: credits=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credits=v1
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: unarchive
       x-fern-idempotent: true
@@ -7577,14 +7017,6 @@ paths:
       tags:
         - credit-balances
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_ledger=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_ledger=v1
         - name: available[lte]
           in: query
           description: Only balances with `available` at or below this amount. Unlimited balances never match.
@@ -7721,8 +7153,8 @@ paths:
       operationId: listCreditBalances
       x-paid-required-scopes:
         - credit-balances:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_ledger=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_ledger=v1
       x-fern-sdk-group-name: credit-balances
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -7735,15 +7167,7 @@ paths:
       summary: Create a manual credit grant
       tags:
         - credit-grants
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_grants=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -7807,8 +7231,8 @@ paths:
       operationId: createCreditGrant
       x-paid-required-scopes:
         - credit-grants:write
-      x-paid-stability: public-beta
-      x-paid-beta: credit_grants=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_grants=v1
       x-fern-sdk-group-name: credit-grants
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -7818,14 +7242,6 @@ paths:
       tags:
         - credit-grants
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_grants=v1
         - name: creditCurrency
           in: query
           description: Filter to one credit currency, by key or `cc_` ID.
@@ -7938,8 +7354,8 @@ paths:
       operationId: listCreditGrants
       x-paid-required-scopes:
         - credit-grants:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_grants=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_grants=v1
       x-fern-sdk-group-name: credit-grants
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -7963,14 +7379,6 @@ paths:
             maxLength: 255
             example: cgr_9xT1aB
           description: The credit grant's `cgr_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_grants=v1
       responses:
         '200':
           description: '200'
@@ -8028,8 +7436,8 @@ paths:
       operationId: retrieveCreditGrant
       x-paid-required-scopes:
         - credit-grants:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_grants=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_grants=v1
       x-fern-sdk-group-name: credit-grants
       x-fern-sdk-method-name: retrieve
   /credit-grants/{creditGrant}/void:
@@ -8049,14 +7457,6 @@ paths:
             maxLength: 255
             example: cgr_9xT1aB
           description: The credit grant's `cgr_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_grants=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_grants=v1
       requestBody:
         description: Body
         content:
@@ -8126,8 +7526,8 @@ paths:
       operationId: voidCreditGrant
       x-paid-required-scopes:
         - credit-grants:write
-      x-paid-stability: public-beta
-      x-paid-beta: credit_grants=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_grants=v1
       x-fern-sdk-group-name: credit-grants
       x-fern-sdk-method-name: void
       x-fern-idempotent: true
@@ -8138,14 +7538,6 @@ paths:
       tags:
         - credit-transactions
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_ledger=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_ledger=v1
         - name: createdAt[gte]
           in: query
           description: 'Only entries listed at or after this time: the date each entry is listed at, the same value as its `createdAt`, not `occurredAt`.'
@@ -8257,8 +7649,8 @@ paths:
       operationId: listCreditTransactions
       x-paid-required-scopes:
         - credit-transactions:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_ledger=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_ledger=v1
       x-fern-sdk-group-name: credit-transactions
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -8281,14 +7673,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The credit transaction's `ctxn_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_ledger=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_ledger=v1
       responses:
         '200':
           description: '200'
@@ -8334,8 +7718,8 @@ paths:
       operationId: retrieveCreditTransaction
       x-paid-required-scopes:
         - credit-transactions:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_ledger=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_ledger=v1
       x-fern-sdk-group-name: credit-transactions
       x-fern-sdk-method-name: retrieve
   /webhook-endpoints:
@@ -8344,15 +7728,7 @@ paths:
       summary: Create a webhook endpoint
       tags:
         - webhook-endpoints
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -8410,8 +7786,8 @@ paths:
       operationId: createWebhookEndpoint
       x-paid-required-scopes:
         - webhook-endpoints:write
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -8421,14 +7797,6 @@ paths:
       tags:
         - webhook-endpoints
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -8498,8 +7866,8 @@ paths:
       operationId: listWebhookEndpoints
       x-paid-required-scopes:
         - webhook-endpoints:read
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -8513,14 +7881,6 @@ paths:
       tags:
         - webhook-endpoints
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEndpoint
           in: path
           required: true
@@ -8575,8 +7935,8 @@ paths:
       operationId: retrieveWebhookEndpoint
       x-paid-required-scopes:
         - webhook-endpoints:read
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: retrieve
     patch:
@@ -8585,14 +7945,6 @@ paths:
       tags:
         - webhook-endpoints
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEndpoint
           in: path
           required: true
@@ -8659,8 +8011,8 @@ paths:
       operationId: updateWebhookEndpoint
       x-paid-required-scopes:
         - webhook-endpoints:write
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -8670,14 +8022,6 @@ paths:
       tags:
         - webhook-endpoints
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEndpoint
           in: path
           required: true
@@ -8732,8 +8076,8 @@ paths:
       operationId: deleteWebhookEndpoint
       x-paid-required-scopes:
         - webhook-endpoints:write
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: delete
   /webhook-endpoints/{webhookEndpoint}/roll-secret:
@@ -8743,14 +8087,6 @@ paths:
       tags:
         - webhook-endpoints
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEndpoint
           in: path
           required: true
@@ -8817,8 +8153,8 @@ paths:
       operationId: rollWebhookEndpointSecret
       x-paid-required-scopes:
         - webhook-endpoints:write
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: rollSecret
       x-fern-idempotent: true
@@ -8829,14 +8165,6 @@ paths:
       tags:
         - webhook-endpoints
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEndpoint
           in: path
           required: true
@@ -8897,8 +8225,8 @@ paths:
       operationId: testWebhookEndpoint
       x-paid-required-scopes:
         - webhook-endpoints:write
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-endpoints
       x-fern-sdk-method-name: test
       x-fern-idempotent: true
@@ -8909,14 +8237,6 @@ paths:
       tags:
         - webhook-events
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: object
           in: query
           description: Only webhook events about this object, by its Paid ID. Credit balance events are filed under their customer's `cus_` ID.
@@ -9047,8 +8367,8 @@ paths:
       operationId: listWebhookEvents
       x-paid-required-scopes:
         - webhook-events:read
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-events
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -9062,14 +8382,6 @@ paths:
       tags:
         - webhook-events
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEvent
           in: path
           required: true
@@ -9124,8 +8436,8 @@ paths:
       operationId: retrieveWebhookEvent
       x-paid-required-scopes:
         - webhook-events:read
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-events
       x-fern-sdk-method-name: retrieve
   /webhook-events/{webhookEvent}/resend:
@@ -9135,14 +8447,6 @@ paths:
       tags:
         - webhook-events
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - webhooks=v1
         - name: webhookEvent
           in: path
           required: true
@@ -9215,8 +8519,8 @@ paths:
       operationId: resendWebhookEvent
       x-paid-required-scopes:
         - webhook-events:write
-      x-paid-stability: public-beta
-      x-paid-beta: webhooks=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: webhooks=v1
       x-fern-sdk-group-name: webhook-events
       x-fern-sdk-method-name: resend
       x-fern-idempotent: true
@@ -9226,15 +8530,7 @@ paths:
       summary: Create an event
       tags:
         - events
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `events=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - events=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -9305,8 +8601,8 @@ paths:
       x-paid-required-scopes:
         - events:write
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: events=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: events=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -9316,14 +8612,6 @@ paths:
       tags:
         - events
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `events=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - events=v1
         - name: createdAt[gte]
           in: query
           description: Inclusive start of the receive window. Defaults to 7 days before `createdAt[lt]`; at most 31 days before it.
@@ -9453,8 +8741,8 @@ paths:
       operationId: listEvents
       x-paid-required-scopes:
         - events:read
-      x-paid-stability: public-beta
-      x-paid-beta: events=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: events=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -9467,15 +8755,7 @@ paths:
       summary: Create a batch of events
       tags:
         - events
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `events=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - events=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -9540,8 +8820,8 @@ paths:
       x-paid-required-scopes:
         - events:write
       x-paid-customer-key: true
-      x-paid-stability: public-beta
-      x-paid-beta: events=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: events=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: createBatch
       x-fern-idempotent: true
@@ -9552,14 +8832,6 @@ paths:
       tags:
         - events
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `event_lineage=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - event_lineage=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -9752,8 +9024,8 @@ paths:
       operationId: listEventLineages
       x-paid-required-scopes:
         - event-lineages:read
-      x-paid-stability: public-beta
-      x-paid-beta: event_lineage=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: event_lineage=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: listLineages
       x-fern-pagination:
@@ -9776,14 +9048,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `events=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - events=v1
       responses:
         '200':
           description: '200'
@@ -9835,8 +9099,8 @@ paths:
       operationId: retrieveEvent
       x-paid-required-scopes:
         - events:read
-      x-paid-stability: public-beta
-      x-paid-beta: events=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: events=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: retrieve
   /events/{event}/lineage:
@@ -9855,14 +9119,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: A Paid ID, external ID or resource key, as supported by the referenced resource.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `event_lineage=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - event_lineage=v1
         - name: expand
           in: query
           description: References to return as full objects instead of IDs. Repeat it for several, up to 4. A reference that cannot be read with this key stays an ID.
@@ -9926,8 +9182,8 @@ paths:
       operationId: retrieveEventLineage
       x-paid-required-scopes:
         - event-lineages:read
-      x-paid-stability: public-beta
-      x-paid-beta: event_lineage=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: event_lineage=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: retrieveLineage
   /credit-notes:
@@ -9937,14 +9193,6 @@ paths:
       tags:
         - credit-notes
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_notes=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_notes=v1
         - name: adjustment
           in: query
           description: Only credit notes with a line carrying this `adj_` adjustment's money.
@@ -10048,8 +9296,8 @@ paths:
       operationId: listCreditNotes
       x-paid-required-scopes:
         - credit-notes:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_notes=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_notes=v1
       x-fern-sdk-group-name: credit-notes
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -10072,14 +9320,6 @@ paths:
             minLength: 1
             maxLength: 255
           description: The credit note's `cn_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `credit_notes=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - credit_notes=v1
       responses:
         '200':
           description: '200'
@@ -10131,8 +9371,8 @@ paths:
       operationId: retrieveCreditNote
       x-paid-required-scopes:
         - credit-notes:read
-      x-paid-stability: public-beta
-      x-paid-beta: credit_notes=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_notes=v1
       x-fern-sdk-group-name: credit-notes
       x-fern-sdk-method-name: retrieve
   /payment-allocations:
@@ -10141,15 +9381,7 @@ paths:
       summary: Create a payment allocation
       tags:
         - payment-allocations
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -10219,8 +9451,8 @@ paths:
       operationId: createPaymentAllocation
       x-paid-required-scopes:
         - payment-allocations:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-allocations
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -10230,14 +9462,6 @@ paths:
       tags:
         - payment-allocations
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -10354,8 +9578,8 @@ paths:
       operationId: listPaymentAllocations
       x-paid-required-scopes:
         - payment-allocations:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-allocations
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -10369,14 +9593,6 @@ paths:
       tags:
         - payment-allocations
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentAllocation
           in: path
           required: true
@@ -10461,8 +9677,8 @@ paths:
       operationId: retrievePaymentAllocation
       x-paid-required-scopes:
         - payment-allocations:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-allocations
       x-fern-sdk-method-name: retrieve
     patch:
@@ -10471,14 +9687,6 @@ paths:
       tags:
         - payment-allocations
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentAllocation
           in: path
           required: true
@@ -10557,8 +9765,8 @@ paths:
       operationId: updatePaymentAllocation
       x-paid-required-scopes:
         - payment-allocations:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-allocations
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -10569,14 +9777,6 @@ paths:
       tags:
         - payment-allocations
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentAllocation
           in: path
           required: true
@@ -10649,8 +9849,8 @@ paths:
       operationId: voidPaymentAllocation
       x-paid-required-scopes:
         - payment-allocations:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-allocations
       x-fern-sdk-method-name: void
       x-fern-idempotent: true
@@ -10660,15 +9860,7 @@ paths:
       summary: Create a payment method setup
       tags:
         - payment-method-setups
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -10738,8 +9930,8 @@ paths:
       operationId: createPaymentMethodSetup
       x-paid-required-scopes:
         - payment-method-setups:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-method-setups
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -10750,14 +9942,6 @@ paths:
       tags:
         - payment-method-setups
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentMethodSetup
           in: path
           required: true
@@ -10830,8 +10014,8 @@ paths:
       operationId: retrievePaymentMethodSetup
       x-paid-required-scopes:
         - payment-method-setups:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-method-setups
       x-fern-sdk-method-name: retrieve
   /payment-method-setups/{paymentMethodSetup}/cancel:
@@ -10841,14 +10025,6 @@ paths:
       tags:
         - payment-method-setups
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentMethodSetup
           in: path
           required: true
@@ -10921,8 +10097,8 @@ paths:
       operationId: cancelPaymentMethodSetup
       x-paid-required-scopes:
         - payment-method-setups:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-method-setups
       x-fern-sdk-method-name: cancel
       x-fern-idempotent: true
@@ -10932,15 +10108,7 @@ paths:
       summary: Create a payment method
       tags:
         - payment-methods
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -11016,8 +10184,8 @@ paths:
       operationId: createPaymentMethod
       x-paid-required-scopes:
         - payment-methods:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-methods
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -11037,14 +10205,6 @@ paths:
             minLength: 1
             maxLength: 255
             example: cus_W4bT3c
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -11143,8 +10303,8 @@ paths:
       operationId: listPaymentMethods
       x-paid-required-scopes:
         - payment-methods:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-methods
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -11158,14 +10318,6 @@ paths:
       tags:
         - payment-methods
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentMethod
           in: path
           required: true
@@ -11238,8 +10390,8 @@ paths:
       operationId: retrievePaymentMethod
       x-paid-required-scopes:
         - payment-methods:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-methods
       x-fern-sdk-method-name: retrieve
   /payment-methods/{paymentMethod}/archive:
@@ -11249,14 +10401,6 @@ paths:
       tags:
         - payment-methods
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: paymentMethod
           in: path
           required: true
@@ -11329,8 +10473,8 @@ paths:
       operationId: archivePaymentMethod
       x-paid-required-scopes:
         - payment-methods:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payment-methods
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -11340,15 +10484,7 @@ paths:
       summary: Create a payment
       tags:
         - payments
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -11418,8 +10554,8 @@ paths:
       operationId: createPayment
       x-paid-required-scopes:
         - payments:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payments
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -11429,14 +10565,6 @@ paths:
       tags:
         - payments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: amountUnallocated[gt]
           in: query
           description: More than this left to apply. `0` finds every payment with money left.
@@ -11604,8 +10732,8 @@ paths:
       operationId: listPayments
       x-paid-required-scopes:
         - payments:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payments
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -11619,14 +10747,6 @@ paths:
       tags:
         - payments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: payment
           in: path
           required: true
@@ -11699,8 +10819,8 @@ paths:
       operationId: retrievePayment
       x-paid-required-scopes:
         - payments:read
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payments
       x-fern-sdk-method-name: retrieve
     patch:
@@ -11709,14 +10829,6 @@ paths:
       tags:
         - payments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: payment
           in: path
           required: true
@@ -11795,8 +10907,8 @@ paths:
       operationId: updatePayment
       x-paid-required-scopes:
         - payments:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payments
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -11807,14 +10919,6 @@ paths:
       tags:
         - payments
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `payments=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - payments=v1
         - name: payment
           in: path
           required: true
@@ -11887,8 +10991,8 @@ paths:
       operationId: voidPayment
       x-paid-required-scopes:
         - payments:write
-      x-paid-stability: public-beta
-      x-paid-beta: payments=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: payments=v1
       x-fern-sdk-group-name: payments
       x-fern-sdk-method-name: void
       x-fern-idempotent: true
@@ -11898,15 +11002,7 @@ paths:
       summary: Create a migration
       tags:
         - migrations
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -11976,8 +11072,8 @@ paths:
       operationId: createMigration
       x-paid-required-scopes:
         - migrations:write
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -11987,14 +11083,6 @@ paths:
       tags:
         - migrations
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -12085,8 +11173,8 @@ paths:
       operationId: listMigrations
       x-paid-required-scopes:
         - migrations:read
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -12110,14 +11198,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
       responses:
         '200':
           description: '200'
@@ -12181,8 +11261,8 @@ paths:
       operationId: retrieveMigration
       x-paid-required-scopes:
         - migrations:read
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: retrieve
     patch:
@@ -12201,14 +11281,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
       requestBody:
         description: Body
         content:
@@ -12278,8 +11350,8 @@ paths:
       operationId: updateMigration
       x-paid-required-scopes:
         - migrations:write
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -12299,14 +11371,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
       responses:
         '200':
           description: '200'
@@ -12370,8 +11434,8 @@ paths:
       operationId: deleteMigration
       x-paid-required-scopes:
         - migrations:write
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: delete
   /migrations/{migration}/restore:
@@ -12391,14 +11455,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
       requestBody:
         description: Body
         content:
@@ -12468,8 +11524,8 @@ paths:
       operationId: restoreMigration
       x-paid-required-scopes:
         - migrations:write
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: restore
       x-fern-idempotent: true
@@ -12490,14 +11546,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -12576,8 +11624,8 @@ paths:
       operationId: previewMigration
       x-paid-required-scopes:
         - migrations:read
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: preview
       x-fern-pagination:
@@ -12601,14 +11649,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
       requestBody:
         description: Body
         content:
@@ -12679,8 +11719,8 @@ paths:
       x-paid-required-scopes:
         - migrations:write
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: commit
       x-fern-idempotent: true
@@ -12701,14 +11741,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
       requestBody:
         description: Body
         content:
@@ -12779,8 +11811,8 @@ paths:
       x-paid-required-scopes:
         - migrations:write
         - orders:write
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: cancel
       x-fern-idempotent: true
@@ -12801,14 +11833,6 @@ paths:
             maxLength: 255
             example: mig_4Rt8Vn
           description: The migration's `mig_` ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `migrations=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - migrations=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -12902,8 +11926,8 @@ paths:
       operationId: listMigrationOrders
       x-paid-required-scopes:
         - migrations:read
-      x-paid-stability: public-beta
-      x-paid-beta: migrations=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: migrations=v1
       x-fern-sdk-group-name: migrations
       x-fern-sdk-method-name: listOrders
       x-fern-pagination:
@@ -13970,14 +12994,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: cursor
           in: query
           description: The `nextCursor` of the previous page. Omit it for the first page.
@@ -14065,8 +13081,8 @@ paths:
       operationId: listRateCards
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -14078,15 +13094,7 @@ paths:
       summary: Create a rate card
       tags:
         - rate-cards
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -14156,8 +13164,8 @@ paths:
       operationId: createRateCard
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -14168,14 +13176,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14242,8 +13242,8 @@ paths:
       operationId: retrieveRateCard
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: retrieve
     patch:
@@ -14252,14 +13252,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14332,8 +13324,8 @@ paths:
       operationId: updateRateCard
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -14344,14 +13336,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14418,8 +13402,8 @@ paths:
       operationId: archiveRateCard
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: archive
       x-fern-idempotent: true
@@ -14430,14 +13414,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14538,8 +13514,8 @@ paths:
       operationId: listRateCardVersions
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: listVersions
       x-fern-pagination:
@@ -14552,14 +13528,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14638,8 +13606,8 @@ paths:
       operationId: createRateCardVersion
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: createVersion
       x-fern-idempotent: true
@@ -14650,14 +13618,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14733,8 +13693,8 @@ paths:
       operationId: retrieveRateCardVersion
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: retrieveVersion
     patch:
@@ -14743,14 +13703,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14838,8 +13790,8 @@ paths:
       operationId: updateRateCardVersion
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: updateVersion
       x-fern-idempotent: true
@@ -14849,14 +13801,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -14938,8 +13882,8 @@ paths:
       operationId: deleteRateCardVersion
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: deleteVersion
   /rate-cards/{rateCard}/versions/{version}/restore:
@@ -14949,14 +13893,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15044,8 +13980,8 @@ paths:
       operationId: restoreRateCardVersion
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: restoreVersion
       x-fern-idempotent: true
@@ -15056,14 +13992,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15160,8 +14088,8 @@ paths:
       operationId: previewRateCardVersion
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: previewVersion
       x-fern-pagination:
@@ -15175,14 +14103,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15270,8 +14190,8 @@ paths:
       operationId: commitRateCardVersion
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: commitVersion
       x-fern-idempotent: true
@@ -15282,14 +14202,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15377,8 +14289,8 @@ paths:
       operationId: cancelRateCardVersion
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: cancelVersion
       x-fern-idempotent: true
@@ -15389,14 +14301,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15490,8 +14394,8 @@ paths:
       operationId: createBacktest
       x-paid-required-scopes:
         - rate-cards:write
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: createBacktest
       x-fern-idempotent: true
@@ -15501,14 +14405,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15605,8 +14501,8 @@ paths:
       operationId: listBacktests
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: listBacktests
       x-fern-pagination:
@@ -15628,14 +14524,6 @@ paths:
               - string
             example: bt_5Tn2Wq
           description: The backtest's ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15711,8 +14599,8 @@ paths:
       operationId: retrieveBacktest
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: retrieveBacktest
   /rate-cards/{rateCard}/versions/{version}/backtests/{backtest}/results:
@@ -15730,14 +14618,6 @@ paths:
               - string
             example: bt_5Tn2Wq
           description: The backtest's ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15834,8 +14714,8 @@ paths:
       operationId: listBacktestResults
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: listBacktestResults
       x-fern-pagination:
@@ -15857,14 +14737,6 @@ paths:
               - string
             example: bt_5Tn2Wq
           description: The backtest's ID.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -15978,8 +14850,8 @@ paths:
       operationId: listBacktestCustomers
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: listBacktestCustomers
       x-fern-pagination:
@@ -15993,14 +14865,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -16098,8 +14962,8 @@ paths:
       operationId: listUnpricedUsage
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: listUnpricedUsage
       x-fern-pagination:
@@ -16113,14 +14977,6 @@ paths:
       tags:
         - rate-cards
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `rate_cards=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - rate_cards=v1
         - name: rateCard
           in: path
           required: true
@@ -16259,8 +15115,8 @@ paths:
       operationId: listUnpricedUsageOrders
       x-paid-required-scopes:
         - rate-cards:read
-      x-paid-stability: public-beta
-      x-paid-beta: rate_cards=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: rate_cards=v1
       x-fern-sdk-group-name: rate-cards
       x-fern-sdk-method-name: listUnpricedUsageOrders
       x-fern-pagination:
@@ -16274,14 +15130,6 @@ paths:
       tags:
         - request-logs
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `request_logs=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - request_logs=v1
         - name: apiKey
           in: query
           description: Requests made with the API key of this Paid ID.
@@ -16421,8 +15269,8 @@ paths:
       operationId: listRequestLogs
       x-paid-required-scopes:
         - request-logs:read
-      x-paid-stability: public-beta
-      x-paid-beta: request_logs=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: request_logs=v1
       x-fern-sdk-group-name: request-logs
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -16436,14 +15284,6 @@ paths:
       tags:
         - request-logs
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `request_logs=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - request_logs=v1
         - name: requestLog
           in: path
           required: true
@@ -16504,8 +15344,8 @@ paths:
       operationId: retrieveRequestLog
       x-paid-required-scopes:
         - request-logs:read
-      x-paid-stability: public-beta
-      x-paid-beta: request_logs=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: request_logs=v1
       x-fern-sdk-group-name: request-logs
       x-fern-sdk-method-name: retrieve
   /tax-codes:
@@ -16515,14 +15355,6 @@ paths:
       tags:
         - tax-codes
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - tax=v1
         - name: active
           in: query
           description: '`true` lists only the account''s own codes, answered without calling the provider. `false` lists only the provider''s codes the account doesn''t have, so a page may hold fewer than `limit`. Omit it for the provider''s whole catalog.'
@@ -16620,8 +15452,8 @@ paths:
       operationId: listTaxCodes
       x-paid-required-scopes:
         - tax-codes:read
-      x-paid-stability: public-beta
-      x-paid-beta: tax=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: tax=v1
       x-fern-sdk-group-name: tax-codes
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -16635,14 +15467,6 @@ paths:
       tags:
         - tax-codes
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - tax=v1
         - name: taxCode
           in: path
           required: true
@@ -16710,8 +15534,8 @@ paths:
       operationId: retrieveTaxCode
       x-paid-required-scopes:
         - tax-codes:read
-      x-paid-stability: public-beta
-      x-paid-beta: tax=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: tax=v1
       x-fern-sdk-group-name: tax-codes
       x-fern-sdk-method-name: retrieve
     patch:
@@ -16720,14 +15544,6 @@ paths:
       tags:
         - tax-codes
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - tax=v1
         - name: taxCode
           in: path
           required: true
@@ -16807,8 +15623,8 @@ paths:
       operationId: updateTaxCode
       x-paid-required-scopes:
         - tax-codes:write
-      x-paid-stability: public-beta
-      x-paid-beta: tax=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: tax=v1
       x-fern-sdk-group-name: tax-codes
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -16818,15 +15634,7 @@ paths:
       summary: Retrieve tax settings
       tags:
         - tax-settings
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - tax=v1
+      parameters: []
       responses:
         '200':
           description: '200'
@@ -16872,8 +15680,8 @@ paths:
       operationId: retrieveTaxSettings
       x-paid-required-scopes:
         - tax-settings:read
-      x-paid-stability: public-beta
-      x-paid-beta: tax=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: tax=v1
       x-fern-sdk-group-name: tax-settings
       x-fern-sdk-method-name: retrieve
     patch:
@@ -16881,15 +15689,7 @@ paths:
       summary: Update tax settings
       tags:
         - tax-settings
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - tax=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -16947,8 +15747,8 @@ paths:
       operationId: updateTaxSettings
       x-paid-required-scopes:
         - tax-settings:write
-      x-paid-stability: public-beta
-      x-paid-beta: tax=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: tax=v1
       x-fern-sdk-group-name: tax-settings
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -16959,14 +15759,6 @@ paths:
       tags:
         - currencies
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `currencies=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - currencies=v1
         - name: active
           in: query
           description: '`true` lists only the account''s active currencies, `false` only the ones it doesn''t have active. Omit it for every currency Paid supports.'
@@ -17042,8 +15834,8 @@ paths:
       operationId: listCurrencies
       x-paid-required-scopes:
         - currencies:read
-      x-paid-stability: public-beta
-      x-paid-beta: currencies=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: currencies=v1
       x-fern-sdk-group-name: currencies
       x-fern-sdk-method-name: list
       x-fern-pagination:
@@ -17066,14 +15858,6 @@ paths:
             pattern: ^[a-z]{3}$
             example: eur
           description: The currency's lowercase ISO 4217 code. A code that isn't a currency Paid supports is `resource_missing`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `currencies=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - currencies=v1
       responses:
         '200':
           description: '200'
@@ -17125,8 +15909,8 @@ paths:
       operationId: retrieveCurrency
       x-paid-required-scopes:
         - currencies:read
-      x-paid-stability: public-beta
-      x-paid-beta: currencies=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: currencies=v1
       x-fern-sdk-group-name: currencies
       x-fern-sdk-method-name: retrieve
     patch:
@@ -17144,14 +15928,6 @@ paths:
             pattern: ^[a-z]{3}$
             example: eur
           description: The currency's lowercase ISO 4217 code. A code that isn't a currency Paid supports is `resource_missing`.
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `currencies=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - currencies=v1
       requestBody:
         description: Body
         content:
@@ -17215,8 +15991,8 @@ paths:
       operationId: updateCurrency
       x-paid-required-scopes:
         - currencies:write
-      x-paid-stability: public-beta
-      x-paid-beta: currencies=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: currencies=v1
       x-fern-sdk-group-name: currencies
       x-fern-sdk-method-name: update
       x-fern-idempotent: true
@@ -17226,15 +16002,7 @@ paths:
       summary: Create a test advance
       tags:
         - test-advances
-      parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `test_advances=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - test_advances=v1
+      parameters: []
       requestBody:
         description: Body
         content:
@@ -17286,8 +16054,8 @@ paths:
       operationId: createTestAdvance
       x-paid-required-scopes:
         - test-advances:write
-      x-paid-stability: public-beta
-      x-paid-beta: test_advances=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: test_advances=v1
       x-fern-sdk-group-name: test-advances
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
@@ -17298,14 +16066,6 @@ paths:
       tags:
         - test-advances
       parameters:
-        - name: Paid-Beta
-          in: header
-          required: true
-          description: This endpoint is in the `test_advances=v1` beta. Send this header to use it.
-          schema:
-            type: string
-            enum:
-              - test_advances=v1
         - name: testAdvance
           in: path
           required: true
@@ -17360,8 +16120,8 @@ paths:
       operationId: retrieveTestAdvance
       x-paid-required-scopes:
         - test-advances:read
-      x-paid-stability: public-beta
-      x-paid-beta: test_advances=v1
+      x-paid-stability: ga
+      x-paid-graduated-beta: test_advances=v1
       x-fern-sdk-group-name: test-advances
       x-fern-sdk-method-name: retrieve
 components:
@@ -17954,8 +16714,6 @@ components:
             - type:
                 - 'null'
           x-paid-expandable: paymentMethod
-          x-paid-stability: public-beta
-          x-paid-beta: payments=v1
       required:
         - id
         - object
@@ -19496,8 +18254,6 @@ components:
             - 'null'
           format: date-time
           description: 'On a draft, its scheduled issue date: the billing date that created it, or the date set on a manual draft. It can be in the past: a draft stays a draft until it is finalized, which issues it then and sets `issuedAt`, the legal issue date, which may be later. `null` on every other status. Only with `Paid-Beta: invoice_lineage=v1`; omitted otherwise.'
-          x-paid-stability: public-beta
-          x-paid-beta: invoice_lineage=v1
       required:
         - id
         - object
@@ -21139,8 +19895,6 @@ components:
             - 'null'
           format: date-time
           description: 'The scheduled issue date of the invoice this previews: the billing date that will create it, the same date its draft will carry in `issuesAt`. It is issued when that draft is finalized, which may be later. `null` when billing doesn''t say. Always returned on a draft order''s previews, which are told apart by it; on the preview of an order''s next invoice, only with `Paid-Beta: invoice_lineage=v1`.'
-          x-paid-stability: public-beta
-          x-paid-beta: invoice_lineage=v1
         usageNotIncluded:
           type:
             - array
@@ -25431,8 +24185,6 @@ components:
           maxLength: 255
           description: 'The `cgr_` ID of the credit grant this entry moved credits on, or `null` for entries on a grant that pays for late usage, which `/v1/credit-grants` doesn''t list. Requires `Paid-Beta: credit_grants=v1`.'
           example: cgr_7hQ2wE
-          x-paid-stability: public-beta
-          x-paid-beta: credit_grants=v1
       required:
         - id
         - object
@@ -25522,7 +24274,7 @@ components:
               - string
             pattern: ^[a-z][a-z0-9_]*=v\d+$
           maxItems: 50
-          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape. A type that is generally available on the endpoint's `apiVersion` needs no entry.
           example:
             - credit_grants=v1
         description:
@@ -25581,7 +24333,7 @@ components:
               - string
             pattern: ^[a-z][a-z0-9_]*=v\d+$
           maxItems: 50
-          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape. A type that is generally available on the endpoint's `apiVersion` needs no entry.
           example:
             - credit_grants=v1
         description:
@@ -25717,7 +24469,7 @@ components:
               - string
             pattern: ^[a-z][a-z0-9_]*=v\d+$
           maxItems: 50
-          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape. A type that is generally available on the endpoint's `apiVersion` needs no entry.
           example:
             - credit_grants=v1
         description:
@@ -25866,7 +24618,7 @@ components:
               - string
             pattern: ^[a-z][a-z0-9_]*=v\d+$
           maxItems: 50
-          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape. A type that is generally available on the endpoint's `apiVersion` needs no entry.
           example:
             - credit_grants=v1
         description:
@@ -26646,8 +25398,6 @@ components:
           maxLength: 255
           description: The `cu_` ID of the customer unit the event is for, or null when it names none.
           example: cu_7f3k2m9x
-          x-paid-stability: public-beta
-          x-paid-beta: customer_units=v1
       required:
         - id
         - object
@@ -26915,8 +25665,6 @@ components:
           maxLength: 255
           description: The `cu_` ID of the customer unit the event is for, or null when it names none.
           example: cu_7f3k2m9x
-          x-paid-stability: public-beta
-          x-paid-beta: customer_units=v1
       required:
         - id
         - object
@@ -40777,9 +39525,10 @@ components:
       additionalProperties: false
 x-fern-version:
   header: Paid-Version
-  default: '2026-11-01'
+  default: '2026-12-16'
   values:
     - '2026-11-01'
+    - '2026-12-16'
 x-fern-idempotency-headers:
   - header: Idempotency-Key
     name: idempotencyKey

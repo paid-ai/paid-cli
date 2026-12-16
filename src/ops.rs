@@ -66,6 +66,8 @@ pub struct CliOperation {
     pub dynamic_query_prefix: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub beta: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub graduated_beta: Option<String>,
 }
 
 impl CliOperation {

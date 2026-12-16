@@ -274,6 +274,11 @@ pub fn operations_from_document(document: &Record, api: &str) -> Result<Vec<CliO
                 } else {
                     None
                 },
+                graduated_beta: if api == "v1" {
+                    string_value(operation.get("x-paid-graduated-beta"))
+                } else {
+                    None
+                },
             });
         }
     }

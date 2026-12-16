@@ -323,6 +323,9 @@ pub fn build_request(
         let version = trimmed(dated.api_version)
             .or_else(|| trimmed(std::env::var("PAID_API_VERSION").ok().as_deref()))
             .or_else(|| trimmed(Some(dated.spec_version)));
+        let is_before_spec = version
+            .as_deref()
+            .is_some_and(|version| version < dated.spec_version);
         if let Some(version) = version {
             set_header(&mut headers, "Paid-Version", version);
         }
@@ -342,8 +345,13 @@ pub fn build_request(
                 "--beta expects name=vN, the header value \"paid betas list\" shows (for example customers=v1), got \"{malformed}\"."
             );
         }
+        let graduated = operation
+            .graduated_beta
+            .as_deref()
+            .filter(|_| is_before_spec);
+        let own = trimmed(operation.beta.as_deref()).or_else(|| trimmed(graduated));
         let mut sent: Vec<String> = Vec::new();
-        for beta in trimmed(operation.beta.as_deref()).into_iter().chain(betas) {
+        for beta in own.into_iter().chain(betas) {
             if !sent.contains(&beta) {
                 sent.push(beta);
             }
