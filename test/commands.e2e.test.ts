@@ -254,6 +254,9 @@ function scenarios(operation: CliOperation): Scenario[] {
     parameters.flatMap((parameter) => {
       if (parameter === positional) return [];
       if (!all && !parameter.required) return [];
+      if (parameter.in === "query" && parameter.schemaType === "object") {
+        return [`--${flagName(parameter.name)}`, `key=v_${parameter.name}`];
+      }
       const value =
         parameter.in === "path"
           ? `${id}_${parameter.name}`

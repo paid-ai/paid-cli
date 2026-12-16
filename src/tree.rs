@@ -388,6 +388,19 @@ fn add_operation(
             format!(" One of: {}.", js_join(&parameter.enum_values, ", "))
         };
         let required = if parameter.required { " Required." } else { "" };
+        if parameter.location == "query" && parameter.schema_type == "object" {
+            let mut option = Opt::new(
+                &format!("--{} <key=value>", flag_name(&parameter.name)),
+                &format!(
+                    "Repeatable. Sent as the {}[<key>]=<value> query parameter.{required}",
+                    parameter.name
+                ),
+            )
+            .repeatable();
+            option.default_list = true;
+            cmd.options.push(option);
+            continue;
+        }
         cmd.options.push(Opt::new(
             &format!("--{} <value>", flag_name(&parameter.name)),
             &format!("{} parameter.{required}{enum_hint}", parameter.location),

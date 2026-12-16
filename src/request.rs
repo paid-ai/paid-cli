@@ -247,6 +247,23 @@ pub fn build_request(
             }
             continue;
         }
+        if parameter.schema_type == "object" {
+            let entries: Vec<String> = match value.unwrap() {
+                OptValue::List(items) => items.clone(),
+                other => vec![other.to_js_string()],
+            };
+            let flag = flag_name(&parameter.name);
+            for entry in entries {
+                match entry.find('=').filter(|i| *i > 0) {
+                    Some(separator) => query.push((
+                        format!("{}[{}]", parameter.name, &entry[..separator]),
+                        entry[separator + 1..].to_string(),
+                    )),
+                    None => bail!("--{flag} expects <key>=<value>, got \"{entry}\"."),
+                }
+            }
+            continue;
+        }
         let items: Vec<String> = match value.unwrap() {
             OptValue::List(items) => items.clone(),
             OptValue::Str(text) if text.contains(',') => {

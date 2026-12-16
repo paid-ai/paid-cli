@@ -1059,11 +1059,14 @@ Resources:
   customers                list · create · update · archive · retrieve
   events                   lineages · retrieve-lineage
   invoices                 lineages
+  meters                   list · create · update · archive · +5
+  orders                   list · create · update · delete · activate · +4
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
   payment-methods          list · create · archive · retrieve
   payments                 list · create · update · retrieve · void
   products                 list · create · update · archive · retrieve
+  rate-cards               list · create · update · archive · +17
   request-logs             list · retrieve · tail
   segments                 list · create · update · archive · retrieve
   tax-codes                list · update · retrieve
@@ -1192,11 +1195,14 @@ Resources:
   customers                list · create · update · archive · retrieve
   events                   lineages · retrieve-lineage
   invoices                 lineages
+  meters                   list · create · update · archive · +5
+  orders                   list · create · update · delete · activate · +4
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
   payment-methods          list · create · archive · retrieve
   payments                 list · create · update · retrieve · void
   products                 list · create · update · archive · retrieve
+  rate-cards               list · create · update · archive · +17
   request-logs             list · retrieve · tail
   segments                 list · create · update · archive · retrieve
   tax-codes                list · update · retrieve
@@ -43433,6 +43439,4073 @@ exports[`the CLI's commands > paid legacy webhook update > shorthand and -d 1`] 
 }
 `;
 
+exports[`the CLI's commands > paid meters archive > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters archive > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters archive > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters archive [options] [meter]
+
+Archive a meter
+
+Arguments:
+  meter                    The meter (or --meter)
+
+Options:
+  --meter <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters archive > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/missing_1/archive",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters archive > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <meter>
+  paid meters archive <meter>
+  paid meters archive --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters archive > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_meter/versions/id_version/backfill",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_meter/versions/id_version/backfill",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters backfill-version [options] [body...]
+
+Backfill a meter version
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --meter <value>          path parameter. Required.
+  --version <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --starts-at <value>      Required. The time to calculate the version back to.
+                           It can't be further back than the backfill limit, or
+                           earlier than what the version it reads is backfilled
+                           from.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid meters backfill-version --starts-at …
+
+paid describe meters backfill-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/missing_meter/versions/missing_version/backfill",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --meter, --version
+  paid meters backfill-version --meter <meter> --version <version>
+  paid meters backfill-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_meter/versions/id_version/backfill",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters backfill-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_meter/versions/id_version/backfill",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"inputs":{"enrichment":7,"k":"v","n":1},"description":"v_description","key":"v_key","metadata":{"k":"v","n":1},"name":"v_name","outputs":{"k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters create [options] [body...]
+
+Create a meter
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --description <value>    What the meter is for. Defaults to null.
+  --inputs <json>          The raw events an object reads, as one or more
+                           inputs. The enrichment whose derived events the meter
+                           reads. JSON, or set its fields with -d.
+  --key <value>            The meter's key, unique on the account. A rate card
+                           names the meter by it. It cannot change.
+  --metadata <json>        String key-value pairs of your own, up to 500
+                           characters per value. Always updatable. JSON, or set
+                           its fields with -d.
+  --name <value>           A name for the meter, for people. It has no effect on
+                           what is calculated. Defaults to null.
+  --outputs <json>         What a meter calculates, and how it is split for
+                           pricing. JSON, or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  inputs[enrichment]                        object
+  inputs[enrichment][key]                   string
+  inputs[enrichment][version]               integer
+  inputs[events]                            list<object>
+  inputs[events[]]                          object
+  inputs[events[]][eventNames]              list<string>
+  inputs[events[]][eventNames[]]            string
+  inputs[events[]][filters]                 list<object>
+  inputs[events[]][filters[]]               object
+  inputs[events[]][filters[]][includeInMissing]  list<string>
+  inputs[events[]][filters[]][includeInMissing[]]  string
+  inputs[events[]][filters[]][op]           string
+  inputs[events[]][filters[]][path]         string
+  inputs[events[]][filters[]][value]        one of: variants | string | list<string>
+  inputs[events[]][filters[]][value[]]      string
+  inputs[events[]][key]                     string
+  inputs[type]                              string
+  outputs[dimensions]                       list<object>
+  outputs[dimensions[]]                     object
+  outputs[dimensions[]][field]              string
+  outputs[dimensions[]][input]              string
+  outputs[dimensions[]][key]                string
+  outputs[dimensions[]][path]               string
+  outputs[dimensions[]][values]             list<string>
+  … 32 more: paid describe meters create
+
+Example:
+  $ paid meters create -d inputs[enrichment]=…
+
+paid describe meters create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"copy":{"version":7,"k":"v","n":1},"definition":{"k":"v","n":1},"type":"definition"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters create-version [options] [meter] [body...]
+
+Create a meter version
+
+Arguments:
+  meter                    The meter (or --meter)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --meter <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --copy <json>            The version to copy. JSON, or set its fields with -d.
+  --definition <json>      The whole definition of the next version. \`inputs\`
+                           decides the form of the outputs: a meter over raw
+                           events names an input and a \`path\` in its pricing
+                           dimensions, measures and filters, and a meter over an
+                           enrichment names a derived \`field\`. The definition of
+                           a meter over raw events. The definition of a meter
+                           over an enrichment. JSON, or set its fields with -d.
+  --type <value>           Makes the next version from a whole definition. Makes
+                           the next version as a copy of an earlier one. One of:
+                           definition, copy.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  copy[version]                             integer
+  definition[inputs]                        object
+  definition[inputs][enrichment]            object
+  definition[inputs][enrichment][key]       string
+  definition[inputs][enrichment][version]   integer
+  definition[inputs][events]                list<object>
+  definition[inputs][events[]]              object
+  definition[inputs][events[]][eventNames]  list<string>
+  definition[inputs][events[]][eventNames[]]  string
+  definition[inputs][events[]][filters]     list<object>
+  definition[inputs][events[]][filters[]]   object
+  definition[inputs][events[]][filters[]][includeInMissing]  list<string>
+  definition[inputs][events[]][filters[]][includeInMissing[]]  string
+  definition[inputs][events[]][filters[]][op]  string
+  definition[inputs][events[]][filters[]][path]  string
+  definition[inputs][events[]][filters[]][value]  one of: variants | string | list<string>
+  definition[inputs][events[]][filters[]][value[]]  string
+  definition[inputs][events[]][key]         string
+  definition[inputs][type]                  string
+  definition[outputs]                       object
+  definition[outputs][dimensions]           list<object>
+  definition[outputs][dimensions[]]         object
+  definition[outputs][dimensions[]][field]  string
+  definition[outputs][dimensions[]][input]  string
+  … 35 more: paid describe meters create-version
+
+Example:
+  $ paid meters create-version -d copy[version]=…
+
+paid describe meters create-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/missing_1/versions",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <meter>
+  paid meters create-version <meter>
+  paid meters create-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters create-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters?cursor=v_cursor&includeArchived=true&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters list [options]
+
+List meters
+
+Options:
+  --cursor <value>            query parameter.
+  --include-archived <value>  query parameter. One of: true, false.
+  --limit <value>             query parameter.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters retrieve [options] [meter]
+
+Retrieve a meter
+
+Arguments:
+  meter            The meter (or --meter)
+
+Options:
+  --meter <value>  path parameter. Required.
+  -h, --help       Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <meter>
+  paid meters retrieve <meter>
+  paid meters retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_meter/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_meter/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters retrieve-version [options]
+
+Retrieve a meter version
+
+Options:
+  --meter <value>    path parameter. Required.
+  --version <value>  path parameter. Required.
+  -h, --help         Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/missing_meter/versions/missing_version",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --meter, --version
+  paid meters retrieve-version --meter <meter> --version <version>
+  paid meters retrieve-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters retrieve-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_meter/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"description":"v_description","metadata":{"k":"v","n":1},"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters update [options] [meter] [body...]
+
+Update a meter
+
+Arguments:
+  meter                    The meter (or --meter)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --meter <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --description <value>    What the meter is for. Defaults to null.
+  --metadata <json>        String key-value pairs of your own, up to 500
+                           characters per value. Always updatable. JSON, or set
+                           its fields with -d.
+  --name <value>           A name for the meter, for people. It has no effect on
+                           what is calculated. Defaults to null.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid meters update
+
+paid describe meters update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/meters/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <meter>
+  paid meters update <meter>
+  paid meters update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/meters/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters versions > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters versions > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_1/versions?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters versions > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid meters versions [options] [meter]
+
+List a meter's versions
+
+Arguments:
+  meter             The meter (or --meter)
+
+Options:
+  --meter <value>   path parameter. Required.
+  --cursor <value>  query parameter.
+  --limit <value>   query parameter.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters versions > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/missing_1/versions",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid meters versions > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <meter>
+  paid meters versions <meter>
+  paid meters versions --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid meters versions > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "meters=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/meters/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders activate > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/activate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders activate > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/activate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders activate > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders activate [options] [order]
+
+Activate an order
+
+Arguments:
+  order                    The order (or --order)
+
+Options:
+  --order <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders activate > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/activate",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders activate > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders activate <order>
+  paid orders activate --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders activate > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/activate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"currency":"v_currency","customer":"v_customer","lines":["a b","c"],"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"billingCycle":{"anchorDay":7,"k":"v","n":1},"billingContacts":["a b","c"],"currency":"v_currency","customer":"v_customer","endsAt":"v_ends-at","externalId":"v_external-id","invoiceSettings":{"k":"v","n":1},"lines":["a b","c"],"metadata":{"k":"v","n":1},"name":"v_name","negotiatedPricing":{"k":"v","n":1},"paymentTerms":"dueOnReceipt","purchaseOrderNumber":"v_purchase-order-number","startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders create [options] [body...]
+
+Create a rate card order
+
+Arguments:
+  body                             key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>          Idempotency-Key header. Defaults to a new
+                                   UUID per request; reuse one to retry safely.
+  -h, --help                       Show help
+
+Body:
+  --currency <value>               Required. Required. The currency the order
+                                   bills in, as a lowercase ISO 4217 code, e.g.
+                                   \`usd\`. Must be one of the account's active
+                                   currencies; an order keeps its currency if
+                                   the currency is made inactive later.
+  --customer <value>               Required. A Paid ID, external ID or resource
+                                   key, as supported by the referenced resource.
+  --lines <value>                  Required. The rate card lines assigned before
+                                   activation, and any recurring price lines,
+                                   such as a flat platform fee or a price that
+                                   grants credits. At least one rate card line
+                                   is required, and a price can appear once.
+                                   Repeat it for more.
+  --starts-at <value>              Required. When billing starts.
+  --billing-contacts <value>       Up to 100 \`con_\` contacts of the customer who
+                                   pays (the customer's \`parent\`, else the
+                                   customer), who receive the order's invoice
+                                   emails. Left out or \`[]\`, the order lists
+                                   none and its emails go to the customer's
+                                   billing and accounts payable contacts.
+                                   Another customer's contact is
+                                   \`customer_mismatch\` and an archived one
+                                   \`resource_archived\`, both with \`param:
+                                   billingContacts[i]\`. Repeat it for more.
+  --billing-cycle <json>           When the order invoices: every calendar
+                                   month, on \`anchorDay\`, or on the day it
+                                   starts when \`anchorDay\` is left out. JSON, or
+                                   set its fields with -d.
+  --ends-at <value>                Exclusive end; null means no end.
+  --external-id <value>            Your stable identifier, 1 to 255 characters.
+  --invoice-settings <json>        How the order's invoices are finalized, sent
+                                   and printed; a setting left out takes the
+                                   account's. JSON, or set its fields with -d.
+  --metadata <json>                String key-value pairs of your own, up to 500
+                                   characters per value. Always updatable. JSON,
+                                   or set its fields with -d.
+  --name <value>                   The resource name.
+  --negotiated-pricing <json>      Changes to the list price for this deal:
+                                   contracted prices, discounts and surcharges.
+                                   They belong to the order: deleting a draft
+                                   order deletes them, and on a running order
+                                   only an amendment adds or ends entries.
+                                   Defaults to none. JSON, or set its fields
+                                   with -d.
+  --payment-terms <value>          Invoice payment terms. One of: dueOnReceipt,
+                                   net15, net30, net45, net60, net90.
+  --purchase-order-number <value>  Purchase-order number printed on invoices.
+
+More ways to send the body:
+  -d, --data <key=value>           Set any field; nested as a[b]=value, lists as
+                                   a[]=value. Repeatable.
+  --file <path>                    Read the JSON body from a file
+  --stdin                          Read the JSON body from stdin
+
+Nested fields (set with -d):
+  billingCycle[anchorDay]                   integer
+  billingCycle[interval]                    string
+  billingCycle[intervalCount]               number
+  invoiceSettings[autoFinalize]             boolean
+  invoiceSettings[autoSend]                 boolean
+  invoiceSettings[includePaymentInstructions]  boolean
+  invoiceSettings[includePaymentLink]       boolean
+  invoiceSettings[includeVirtualBankAccount]  boolean
+  invoiceSettings[sendPaymentConfirmations]  boolean
+  lines[][endsAt]                           string (date-time)
+  lines[][name]                             string
+  lines[][price]                            object
+  lines[][price][price]                     string
+  lines[][rateCard]                         object
+  lines[][rateCard][rateCard]               string
+  lines[][startsAt]                         string (date-time)
+  lines[][type]                             string
+  negotiatedPricing[][contractedPrice]      object
+  negotiatedPricing[][contractedPrice][pricing]  one of: FixedPricingPerUnit, FixedPricingGraduated, FixedPricingVolume | object
+  negotiatedPricing[][contractedPrice][pricing][graduated]  object
+  negotiatedPricing[][contractedPrice][pricing][graduated][per]  string
+  negotiatedPricing[][contractedPrice][pricing][graduated][tiers]  list<object>
+  negotiatedPricing[][contractedPrice][pricing][graduated][tiers[]]  object
+  negotiatedPricing[][contractedPrice][pricing][graduated][tiers[]][flatAmount]  integer
+  … 84 more: paid describe orders create
+
+Example:
+  $ paid orders create --currency … --customer … --lines … --starts-at … -d billingCycle[anchorDay]=…
+
+paid describe orders create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"currency":"v_currency","customer":"v_customer","lines":["a b","c"],"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --currency, --customer, --lines, --starts-at
+  paid orders create --currency <value> --customer <value> --lines <value> --starts-at <value>
+  paid orders create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"currency":"v_currency","customer":"v_customer","lines":["a b","c"],"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"currency":"v_currency","customer":"v_customer","lines":["a b","c"],"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders deactivate > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/deactivate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders deactivate > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/deactivate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders deactivate > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders deactivate [options] [order]
+
+Deactivate an order
+
+Arguments:
+  order                    The order (or --order)
+
+Options:
+  --order <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders deactivate > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/deactivate",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders deactivate > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders deactivate <order>
+  paid orders deactivate --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders deactivate > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/deactivate",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders delete > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders delete > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders delete > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders delete [options] [order]
+
+Delete an order
+
+Arguments:
+  order            The order (or --order)
+
+Options:
+  --order <value>  path parameter. Required.
+  -h, --help       Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders delete > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/orders/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders delete > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders delete <order>
+  paid orders delete --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders delete > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders?cursor=v_cursor&customer=v_customer&endsAt%5Blt%5D=v_endsAt%5Blt%5D&externalId=v_externalId&includeEnded=true&limit=v_limit&startsAt%5Bgte%5D=v_startsAt%5Bgte%5D&status=draft",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders list [options]
+
+List orders
+
+Options:
+  --cursor <value>          query parameter.
+  --customer <value>        query parameter.
+  --ends-at[lt] <value>     query parameter.
+  --external-id <value>     query parameter.
+  --include-ended <value>   query parameter. One of: true, false.
+  --limit <value>           query parameter.
+  --starts-at[gte] <value>  query parameter.
+  --status <value>          query parameter. One of: draft, activating, active,
+                            paused, ended.
+  -h, --help                Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/pause",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"reason":"v_reason"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/pause",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders pause [options] [order] [body...]
+
+Pause an order
+
+Arguments:
+  order                    The order (or --order)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --order <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --reason <value>         Why invoicing is paused, recorded with the pause and
+                           in the audit log. Up to 500 characters. When none is
+                           sent, \`Paused through the API\` is recorded.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid orders pause
+
+paid describe orders pause shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/pause",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders pause <order>
+  paid orders pause --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/pause",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders pause > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/pause",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders resume > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/resume",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders resume > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/resume",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders resume > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders resume [options] [order]
+
+Resume an order
+
+Arguments:
+  order                    The order (or --order)
+
+Options:
+  --order <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders resume > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/resume",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders resume > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders resume <order>
+  paid orders resume --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders resume > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/resume",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders retrieve [options] [order]
+
+Retrieve an order
+
+Arguments:
+  order            The order (or --order)
+
+Options:
+  --order <value>  path parameter. Required.
+  -h, --help       Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders retrieve <order>
+  paid orders retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"invoiceSettings":{"autoFinalize":true,"k":"v","n":1},"billingContacts":["a b","c"],"billTo":"v_bill-to","externalId":"v_external-id","metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"dueOnReceipt","purchaseOrderNumber":"v_purchase-order-number"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders update [options] [order] [body...]
+
+Update an order
+
+Arguments:
+  order                            The order (or --order)
+  body                             key=value pairs (same as -d)
+
+Options:
+  --order <value>                  path parameter. Required.
+  --idempotency-key <key>          Idempotency-Key header. Defaults to a new
+                                   UUID per request; reuse one to retry safely.
+  -h, --help                       Show help
+
+Body:
+  --billing-contacts <value>       Replaces the list, up to 100: \`con_\` contacts
+                                   of the customer who pays, who receive its
+                                   invoice emails from now on, including later
+                                   emails about invoices already made; \`[]\`
+                                   removes them all. Another customer's contact
+                                   is \`customer_mismatch\` and an archived one
+                                   not already listed \`resource_archived\`, both
+                                   with \`param: billingContacts[i]\`. Repeat it
+                                   for more.
+  --bill-to <value>                The customer who pays for invoices issued
+                                   from now on; null bills the order's customer.
+  --external-id <value>            Your stable identifier, 1 to 255 characters;
+                                   null removes it. One another order of the
+                                   account holds for overlapping dates is
+                                   \`resource_exists\`.
+  --invoice-settings <json>        Invoice settings to change; a setting left
+                                   out keeps its value. JSON, or set its fields
+                                   with -d.
+  --metadata <json>                Replaces the whole map; \`{}\` removes every
+                                   key. Values up to 500 characters. JSON, or
+                                   set its fields with -d.
+  --name <value>                   The resource name.
+  --payment-terms <value>          Payment terms of invoices issued from now on.
+                                   An order that stores none bills on net30. One
+                                   of: dueOnReceipt, net15, net30, net45, net60,
+                                   net90.
+  --purchase-order-number <value>  Purchase-order number printed on invoices
+                                   issued from now on; null removes it.
+
+More ways to send the body:
+  -d, --data <key=value>           Set any field; nested as a[b]=value, lists as
+                                   a[]=value. Repeatable.
+  --file <path>                    Read the JSON body from a file
+  --stdin                          Read the JSON body from stdin
+
+Nested fields (set with -d):
+  invoiceSettings[autoFinalize]             boolean
+  invoiceSettings[autoSend]                 boolean
+  invoiceSettings[includePaymentInstructions]  boolean
+  invoiceSettings[includePaymentLink]       boolean
+  invoiceSettings[includeVirtualBankAccount]  boolean
+  invoiceSettings[sendPaymentConfirmations]  boolean
+
+Example:
+  $ paid orders update -d invoiceSettings[autoFinalize]=…
+
+paid describe orders update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/orders/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders update <order>
+  paid orders update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid payment-allocations create > betas and version 1`] = `
 {
   "exit": 0,
@@ -48316,6 +52389,4500 @@ exports[`the CLI's commands > paid products update > shorthand and -d 1`] = `
       },
       "method": "PATCH",
       "url": "/v1/products/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards archive > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards archive > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards archive > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards archive [options] [rate-card]
+
+Archive a rate card
+
+Arguments:
+  rate-card                The rate card (or --rate-card)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards archive > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/missing_1/archive",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards archive > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>
+  paid rate-cards archive <rate-card>
+  paid rate-cards archive --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards archive > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-customers > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest/customers",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-customers > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest/customers?cursor=v_cursor&limit=v_limit&minChangeAmount=v_minChangeAmount&minChangePercent=v_minChangePercent",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-customers > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards backtest-customers [options]
+
+List backtest customers
+
+Options:
+  --backtest <value>            path parameter. Required.
+  --rate-card <value>           path parameter. Required.
+  --version <value>             path parameter. Required.
+  --cursor <value>              query parameter.
+  --limit <value>               query parameter.
+  --min-change-amount <value>   query parameter.
+  --min-change-percent <value>  query parameter.
+  -h, --help                    Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-customers > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/backtests/missing_backtest/customers",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-customers > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --backtest, --rate-card, --version
+  paid rate-cards backtest-customers --backtest <backtest> --rate-card <rateCard> --version <version>
+  paid rate-cards backtest-customers --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-customers > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest/customers",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-results > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest/results",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-results > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest/results?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-results > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards backtest-results [options]
+
+List backtest results
+
+Options:
+  --backtest <value>   path parameter. Required.
+  --rate-card <value>  path parameter. Required.
+  --version <value>    path parameter. Required.
+  --cursor <value>     query parameter.
+  --limit <value>      query parameter.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-results > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/backtests/missing_backtest/results",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-results > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --backtest, --rate-card, --version
+  paid rate-cards backtest-results --backtest <backtest> --rate-card <rateCard> --version <version>
+  paid rate-cards backtest-results --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtest-results > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest/results",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtests > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtests > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtests > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards backtests [options]
+
+List backtests
+
+Options:
+  --rate-card <value>  path parameter. Required.
+  --version <value>    path parameter. Required.
+  --cursor <value>     query parameter.
+  --limit <value>      query parameter.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtests > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/backtests",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtests > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards backtests --rate-card <rateCard> --version <version>
+  paid rate-cards backtests --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards backtests > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards cancel-version [options] [body...]
+
+Cancel a rate card version
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --version <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid rate-cards cancel-version
+
+paid describe rate-cards cancel-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/cancel",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards cancel-version --rate-card <rateCard> --version <version>
+  paid rate-cards cancel-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards cancel-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/cancel",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards commit-version [options] [body...]
+
+Commit a rate card version
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --version <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --revision <number>      Required. The revision you reviewed. The commit fails
+                           with 409 if the draft has a later revision, so what
+                           becomes binding is exactly what you previewed.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid rate-cards commit-version --revision …
+
+paid describe rate-cards commit-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/commit",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards commit-version --rate-card <rateCard> --version <version>
+  paid rate-cards commit-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards commit-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/commit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"key":"v_key","name":"v_name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"pricedIn":{"additionalCurrencies":"7","k":"v","n":1},"key":"v_key","name":"v_name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards create [options] [body...]
+
+Create a rate card
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --key <value>            Required. The rate card's key: 1 to 64 lowercase
+                           letters, digits or underscores, unique in the
+                           account. It can't change.
+  --name <value>           Required. The resource name.
+  --product <value>        Required. The ID of the product the rate card prices.
+  --priced-in <json>       What the rate card prices in. It can't change. JSON,
+                           or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  pricedIn[additionalCurrencies]    list<string>
+  pricedIn[additionalCurrencies[]]  string
+  pricedIn[creditCurrency]          string
+  pricedIn[currency]                string
+  pricedIn[type]                    string
+
+Example:
+  $ paid rate-cards create --key … --name … --product … -d pricedIn[additionalCurrencies]=…
+
+paid describe rate-cards create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"key":"v_key","name":"v_name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --key, --name, --product
+  paid rate-cards create --key <value> --name <value> --product <value>
+  paid rate-cards create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"key":"v_key","name":"v_name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"key":"v_key","name":"v_name","product":"v_product"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards create-backtest [options] [body...]
+
+Create a backtest
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --version <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --starts-at <value>      Required. Where the backtest starts. It can't be
+                           earlier than what the meter versions the draft names
+                           have computed back to.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid rate-cards create-backtest --starts-at …
+
+paid describe rate-cards create-backtest shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/backtests",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards create-backtest --rate-card <rateCard> --version <version>
+  paid rate-cards create-backtest --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-backtest > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"meters":{"k":"v","n":1},"copiedFrom":42.5,"displayName":"v_display-name","modifiers":{"k":"v","n":1},"rates":{"k":"v","n":1},"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards create-version [options] [rate-card] [body...]
+
+Create a rate card version
+
+Arguments:
+  rate-card                The rate card (or --rate-card)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --copied-from <number>   A version of this card to copy into the draft. The
+                           copy is made once and holds everything but
+                           \`startsAt\`: its meters, rates and display name. A
+                           version is frozen, so it can't change afterwards.
+  --display-name <value>   What your customers see on invoices, credit notes,
+                           checkout and the portal; null uses the resource name.
+  --meters <json>          The meter versions the version prices, each meter at
+                           most once. Every target's meter is listed. A later
+                           version of the card keeps every meter, at the same or
+                           a later meter version, and a later meter version
+                           keeps each priced measure's key and aggregation, and
+                           isn't priced with billing-period tiers. JSON, or set
+                           its fields with -d.
+  --modifiers <json>       The version's modifiers. JSON, or set its fields with
+                           -d.
+  --rates <json>           The version's rates. JSON, or set its fields with -d.
+  --starts-at <value>      When the version takes effect. Commit rejects one in
+                           the past, or equal to another version's of the card.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  meters[][meter]                           string
+  meters[][version]                         integer
+  modifiers[][displayName]                  string
+  modifiers[][key]                          string
+  modifiers[][multiply]                     string
+  modifiers[][name]                         string
+  modifiers[][targets]                      list<object>
+  modifiers[][targets[]]                    object
+  modifiers[][targets[]][match]             list<object>
+  modifiers[][targets[]][match[]]           one of: MatchConditionEq, MatchConditionIn, MatchConditionPrefix | object
+  modifiers[][targets[]][match[]][dimension]  string
+  modifiers[][targets[]][match[]][op]       string
+  modifiers[][targets[]][match[]][value]    string | list<string>
+  modifiers[][targets[]][match[]][value[]]  string
+  modifiers[][targets[]][measure]           string
+  modifiers[][targets[]][meter]             string
+  modifiers[][when]                         object
+  modifiers[][when][measure]                string
+  modifiers[][when][meter]                  string
+  modifiers[][when][op]                     string
+  modifiers[][when][value]                  string
+  rates[][currencyOptions]                  object
+  rates[][displayName]                      string
+  rates[][key]                              string
+  … 32 more: paid describe rate-cards create-version
+
+Example:
+  $ paid rate-cards create-version -d meters[][meter]=…
+
+paid describe rate-cards create-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/missing_1/versions",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>
+  paid rate-cards create-version <rate-card>
+  paid rate-cards create-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards create-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards delete-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards delete-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards delete-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards delete-version [options]
+
+Delete a rate card version
+
+Options:
+  --rate-card <value>  path parameter. Required.
+  --version <value>    path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards delete-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards delete-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards delete-version --rate-card <rateCard> --version <version>
+  paid rate-cards delete-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards delete-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards?cursor=v_cursor&includeArchived=true&limit=v_limit&product=v_product",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards list [options]
+
+List rate cards
+
+Options:
+  --cursor <value>            query parameter.
+  --include-archived <value>  query parameter. One of: true, false.
+  --limit <value>             query parameter.
+  --product <value>           query parameter.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards preview-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards preview-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/preview?cursor=v_cursor&limit=v_limit",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards preview-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards preview-version [options]
+
+Preview a rate card version
+
+Options:
+  --rate-card <value>  path parameter. Required.
+  --version <value>    path parameter. Required.
+  --cursor <value>     query parameter.
+  --limit <value>      query parameter.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards preview-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/preview",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards preview-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards preview-version --rate-card <rateCard> --version <version>
+  paid rate-cards preview-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards preview-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/preview",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards restore-version [options] [body...]
+
+Restore a rate card version revision
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --version <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --revision <number>      Required. An earlier revision of this draft. Its
+                           content becomes a new, latest revision, so restoring
+                           is undone by restoring again.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid rate-cards restore-version --revision …
+
+paid describe rate-cards restore-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/restore",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards restore-version --rate-card <rateCard> --version <version>
+  paid rate-cards restore-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards restore-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"revision":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/restore",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards retrieve [options] [rate-card]
+
+Retrieve a rate card
+
+Arguments:
+  rate-card            The rate card (or --rate-card)
+
+Options:
+  --rate-card <value>  path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>
+  paid rate-cards retrieve <rate-card>
+  paid rate-cards retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-backtest > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-backtest > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-backtest > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards retrieve-backtest [options]
+
+Retrieve a backtest
+
+Options:
+  --backtest <value>   path parameter. Required.
+  --rate-card <value>  path parameter. Required.
+  --version <value>    path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-backtest > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version/backtests/missing_backtest",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-backtest > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --backtest, --rate-card, --version
+  paid rate-cards retrieve-backtest --backtest <backtest> --rate-card <rateCard> --version <version>
+  paid rate-cards retrieve-backtest --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-backtest > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version/backtests/id_backtest",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards retrieve-version [options]
+
+Retrieve a rate card version
+
+Options:
+  --rate-card <value>  path parameter. Required.
+  --version <value>    path parameter. Required.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards retrieve-version --rate-card <rateCard> --version <version>
+  paid rate-cards retrieve-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards retrieve-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/unpriced-usage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/unpriced-usage?cursor=v_cursor&endsAt=v_endsAt&limit=v_limit&startsAt=v_startsAt",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards unpriced-usage [options] [rate-card]
+
+List usage without a price
+
+Arguments:
+  rate-card            The rate card (or --rate-card)
+
+Options:
+  --rate-card <value>  path parameter. Required.
+  --cursor <value>     query parameter.
+  --ends-at <value>    query parameter.
+  --limit <value>      query parameter.
+  --starts-at <value>  query parameter.
+  -h, --help           Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_1/unpriced-usage",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>
+  paid rate-cards unpriced-usage <rate-card>
+  paid rate-cards unpriced-usage --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/unpriced-usage",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage-orders > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/unpriced-usage/orders?version=v_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage-orders > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/unpriced-usage/orders?version=v_version&cursor=v_cursor&endsAt=v_endsAt&labels%5Bkey%5D=v_labels&limit=v_limit&measure=v_measure&meter=v_meter&startsAt=v_startsAt",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage-orders > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards unpriced-usage-orders [options] [rate-card]
+
+List the orders behind usage without a price
+
+Arguments:
+  rate-card             The rate card (or --rate-card)
+
+Options:
+  --rate-card <value>   path parameter. Required.
+  --version <value>     query parameter. Required.
+  --cursor <value>      query parameter.
+  --ends-at <value>     query parameter.
+  --labels <key=value>  Repeatable. Sent as the labels[<key>]=<value> query
+                        parameter. (default: [])
+  --limit <value>       query parameter.
+  --measure <value>     query parameter.
+  --meter <value>       query parameter.
+  --starts-at <value>   query parameter.
+  -h, --help            Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage-orders > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_1/unpriced-usage/orders?version=v_version",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage-orders > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>, --version
+  paid rate-cards unpriced-usage-orders <rate-card> --version <version>
+  paid rate-cards unpriced-usage-orders --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards unpriced-usage-orders > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/unpriced-usage/orders?version=v_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards update [options] [rate-card] [body...]
+
+Update a rate card
+
+Arguments:
+  rate-card                The rate card (or --rate-card)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --name <value>           Required. The resource name.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid rate-cards update --name …
+
+paid describe rate-cards update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>
+  paid rate-cards update <rate-card>
+  paid rate-cards update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"name":"v_name"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"meters":{"k":"v","n":1},"displayName":"v_display-name","modifiers":{"k":"v","n":1},"rates":{"k":"v","n":1},"startsAt":"v_starts-at"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards update-version [options] [body...]
+
+Update a rate card version
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --rate-card <value>      path parameter. Required.
+  --version <value>        path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --display-name <value>   What your customers see on invoices, credit notes,
+                           checkout and the portal; null uses the resource name.
+  --meters <json>          The meter versions the version prices, each meter at
+                           most once. Every target's meter is listed. A later
+                           version of the card keeps every meter, at the same or
+                           a later meter version, and a later meter version
+                           keeps each priced measure's key and aggregation, and
+                           isn't priced with billing-period tiers. JSON, or set
+                           its fields with -d.
+  --modifiers <json>       The version's modifiers. JSON, or set its fields with
+                           -d.
+  --rates <json>           The version's rates. JSON, or set its fields with -d.
+  --starts-at <value>      When the version takes effect. Commit rejects one in
+                           the past, or equal to another version's of the card.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  meters[][meter]                           string
+  meters[][version]                         integer
+  modifiers[][displayName]                  string
+  modifiers[][key]                          string
+  modifiers[][multiply]                     string
+  modifiers[][name]                         string
+  modifiers[][targets]                      list<object>
+  modifiers[][targets[]]                    object
+  modifiers[][targets[]][match]             list<object>
+  modifiers[][targets[]][match[]]           one of: MatchConditionEq, MatchConditionIn, MatchConditionPrefix | object
+  modifiers[][targets[]][match[]][dimension]  string
+  modifiers[][targets[]][match[]][op]       string
+  modifiers[][targets[]][match[]][value]    string | list<string>
+  modifiers[][targets[]][match[]][value[]]  string
+  modifiers[][targets[]][measure]           string
+  modifiers[][targets[]][meter]             string
+  modifiers[][when]                         object
+  modifiers[][when][measure]                string
+  modifiers[][when][meter]                  string
+  modifiers[][when][op]                     string
+  modifiers[][when][value]                  string
+  rates[][currencyOptions]                  object
+  rates[][displayName]                      string
+  rates[][key]                              string
+  … 32 more: paid describe rate-cards update-version
+
+Example:
+  $ paid rate-cards update-version -d meters[][meter]=…
+
+paid describe rate-cards update-version shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/missing_rateCard/versions/missing_version",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --rate-card, --version
+  paid rate-cards update-version --rate-card <rateCard> --version <version>
+  paid rate-cards update-version --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards update-version > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/rate-cards/id_rateCard/versions/id_version",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards versions > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/versions",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards versions > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/versions?cursor=v_cursor&limit=v_limit&startsAt%5Blte%5D=v_startsAt%5Blte%5D&status=draft",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards versions > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid rate-cards versions [options] [rate-card]
+
+List rate card versions
+
+Arguments:
+  rate-card                 The rate card (or --rate-card)
+
+Options:
+  --rate-card <value>       path parameter. Required.
+  --cursor <value>          query parameter.
+  --limit <value>           query parameter.
+  --starts-at[lte] <value>  query parameter.
+  --status <value>          query parameter. One of: draft, scheduled, active,
+                            superseded, canceled.
+  -h, --help                Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards versions > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/missing_1/versions",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards versions > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <rate-card>
+  paid rate-cards versions <rate-card>
+  paid rate-cards versions --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid rate-cards versions > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "rate_cards=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/rate-cards/id_1/versions",
     },
   ],
   "stderr": "",

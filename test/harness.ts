@@ -17,6 +17,7 @@ export interface CliParameter {
   readonly name: string;
   readonly in: "path" | "query" | "header" | "cookie";
   readonly required: boolean;
+  readonly schemaType: string;
   readonly enumValues: readonly unknown[];
 }
 
