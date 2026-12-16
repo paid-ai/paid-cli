@@ -69,6 +69,11 @@ paid segments create  POST /segments
 paid segments list  GET /segments
 paid segments retrieve  GET /segments/{segment}
 paid segments update  PATCH /segments/{segment}
+paid tax-codes list  GET /tax-codes
+paid tax-codes retrieve  GET /tax-codes/{taxCode}
+paid tax-codes update  PATCH /tax-codes/{taxCode}
+paid tax-settings retrieve  GET /tax-settings
+paid tax-settings update  PATCH /tax-settings
 paid webhook-endpoints create  POST /webhook-endpoints
 paid webhook-endpoints delete  DELETE /webhook-endpoints/{webhookEndpoint}
 paid webhook-endpoints list  GET /webhook-endpoints

@@ -7480,6 +7480,450 @@ paths:
       x-paid-beta: request_logs=v1
       x-fern-sdk-group-name: request-logs
       x-fern-sdk-method-name: retrieve
+  /tax-codes:
+    get:
+      description: Lists the tax provider's catalog of tax codes, sorted by `code`, each with `active` saying whether it is on the account's list. Six software codes (`SW054001`, `SW054003` to `SW054007`) are on every account's list until removed. `active=true` lists only the account's own codes and does not call the provider, so it includes a code the provider has since retired; any other list reads a page of the provider's active codes, and fails with `tax_provider_unavailable` when the provider can't be reached. Search with `query`.
+      summary: List tax codes
+      tags:
+        - tax-codes
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - tax=v1
+        - name: active
+          in: query
+          description: '`true` lists only the account''s own codes, answered without calling the provider. `false` lists only the provider''s codes the account doesn''t have, so a page may hold fewer than `limit`. Omit it for the provider''s whole catalog.'
+          schema:
+            type:
+              - string
+            enum:
+              - 'true'
+              - 'false'
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: provider
+          in: query
+          description: Only codes from this provider.
+          schema:
+            type:
+              - string
+            enum:
+              - avalara
+        - name: query
+          in: query
+          description: Only codes whose `code`, `name` or `description` contains this text.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxCodeList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '502':
+          description: '502'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listTaxCodes
+      x-paid-required-scopes:
+        - tax-codes:read
+      x-paid-stability: public-beta
+      x-paid-beta: tax=v1
+      x-fern-sdk-group-name: tax-codes
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /tax-codes/{taxCode}:
+    get:
+      description: 'Returns one tax code, on the account''s list or not: the account''s own copy when it has the code, else the provider''s active code. A code in neither is `resource_missing`. `{taxCode}` takes the tax code''s `code`, spelled exactly as the provider spells it.'
+      summary: Retrieve a tax code
+      tags:
+        - tax-codes
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - tax=v1
+        - name: taxCode
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: SW054005
+          description: The tax code's `code`.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxCode'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '502':
+          description: '502'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveTaxCode
+      x-paid-required-scopes:
+        - tax-codes:read
+      x-paid-stability: public-beta
+      x-paid-beta: tax=v1
+      x-fern-sdk-group-name: tax-codes
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: 'Adds the code to the account''s list (`active: true`) or removes it (`active: false`). Adding a code checks it against the provider''s catalog and stores the provider''s name and description; it fails with `tax_provider_unavailable` when the provider can''t be reached. Removing a code fails with `resource_in_use` while a price, the account''s default tax code or its discount tax code uses it; the message says which, naming up to 10 products. An update that changes nothing returns the code as it is. `{taxCode}` takes the tax code''s `code`, spelled exactly as the provider spells it.'
+      summary: Update a tax code
+      tags:
+        - tax-codes
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - tax=v1
+        - name: taxCode
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: SW054005
+          description: The tax code's `code`.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTaxCodeRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxCode'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '502':
+          description: '502'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateTaxCode
+      x-paid-required-scopes:
+        - tax-codes:write
+      x-paid-stability: public-beta
+      x-paid-beta: tax=v1
+      x-fern-sdk-group-name: tax-codes
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
+  /tax-settings:
+    get:
+      description: 'Returns the account''s tax settings: whether tax is enabled, the connected provider, and the default and discount tax codes. An account that has never saved its settings gets the defaults (`SW054003` and `PD000000`, tax off) with `updatedAt: null`.'
+      summary: Retrieve tax settings
+      tags:
+        - tax-settings
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - tax=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxSettings'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveTaxSettings
+      x-paid-required-scopes:
+        - tax-settings:read
+      x-paid-stability: public-beta
+      x-paid-beta: tax=v1
+      x-fern-sdk-group-name: tax-settings
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: 'Changes only the fields sent: `enabled`, `defaultTaxCode` and `discountTaxCode`. `defaultTaxCode` takes any code on the account''s list, and `discountTaxCode` any code on the list or `PD000000`: a code in the provider''s catalog that isn''t on the list is `resource_not_active`, a code in neither is `reference_not_found`, and when the provider can''t be reached to tell them apart the update fails with `tax_provider_unavailable`. Turning tax on needs the provider already connected in the dashboard, else `tax_provider_not_connected`; the API never connects one. A change applies to invoices generated afterwards. An update that changes nothing returns the settings as they are.'
+      summary: Update tax settings
+      tags:
+        - tax-settings
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `tax=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - tax=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTaxSettingsRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaxSettings'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '502':
+          description: '502'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateTaxSettings
+      x-paid-required-scopes:
+        - tax-settings:write
+      x-paid-stability: public-beta
+      x-paid-beta: tax=v1
+      x-fern-sdk-group-name: tax-settings
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
   /currencies:
     get:
       description: 'Lists every currency Paid supports, by code ascending, each with whether the account has it active and whether it is the default. `active: true` lists only the account''s active currencies.'
@@ -13875,6 +14319,193 @@ components:
         - nextCursor
       title: RequestLogList
       description: A page of a list, newest first.
+    TaxCode:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - taxCode
+          description: The type of object. Always `taxCode`.
+        active:
+          type:
+            - boolean
+          description: Whether the code is on the account's list. Only a code on the list can be set as a price's `taxCode` or as a tax setting.
+          example: true
+        code:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The provider''s tax code, spelled as the provider spells it. It is the code''s key: a price names it in `taxCode`.'
+          example: SW054005
+        description:
+          type:
+            - string
+            - 'null'
+          description: The provider's description of what the code covers, or null.
+          example: Virtualized computing resources including servers, storage, and networking
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        name:
+          type:
+            - string
+          minLength: 1
+          description: The provider's name for the code.
+          example: Infrastructure as a Service (IaaS)
+        provider:
+          type:
+            - string
+          enum:
+            - avalara
+          description: The tax provider the code comes from. Always `avalara` today; more providers may be added.
+      required:
+        - object
+        - active
+        - code
+        - description
+        - livemode
+        - name
+        - provider
+      additionalProperties: false
+      title: TaxCode
+      description: A tax code from the account's tax provider. It tells the provider what kind of thing an invoice line is, from the code on the line's price or the account's default.
+    TaxCodeList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/TaxCode'
+          description: The resources on this page.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: TaxCodeList
+      description: A page of a list, newest first.
+    UpdateTaxCodeRequest:
+      type:
+        - object
+      properties:
+        active:
+          type:
+            - boolean
+          description: '`true` adds the code to the account''s list, after checking it is an active code in the provider''s catalog. `false` removes it; a code that a price, the default or the discount code uses cannot be removed.'
+          example: true
+      required:
+        - active
+      additionalProperties: false
+      title: UpdateTaxCodeRequest
+      description: Whether the tax code is on the account's list.
+    TaxSettings:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - taxSettings
+          description: The type of object. Always `taxSettings`.
+        defaultTaxCode:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The tax code for a line whose price has no `taxCode` of its own, for every line of a manual invoice, and for a checkout tax estimate. Any code on the account''s list (`active: true`). Defaults to `SW054003`; it can be changed but not cleared. A change applies to invoices generated afterwards, including on running orders, and never to issued ones.'
+          example: SW054003
+        discountTaxCode:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The tax code for every credit line (credits and proration credits), whatever the product's code, sent to the tax provider as a negative amount that lowers the taxable total. Any code on the account's list, or the built-in `PD000000`. Defaults to `PD000000`; it can be changed but not cleared. A change applies to invoices generated afterwards, and never to issued ones.
+          example: PD000000
+        enabled:
+          type:
+            - boolean
+          description: Whether invoices are taxed through the connected tax provider.
+          example: true
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        provider:
+          type:
+            - string
+            - 'null'
+          enum:
+            - avalara
+            - null
+          description: The connected tax provider, or null when none is connected. Connected in the dashboard, not through the API.
+          example: avalara
+        updatedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the settings were last changed, or null when they have never been saved and the account uses the defaults.
+          example: '2026-10-13T10:00:00Z'
+      required:
+        - object
+        - defaultTaxCode
+        - discountTaxCode
+        - enabled
+        - livemode
+        - provider
+        - updatedAt
+      additionalProperties: false
+      title: TaxSettings
+      description: The account's tax settings.
+    UpdateTaxSettingsRequest:
+      type:
+        - object
+      properties:
+        defaultTaxCode:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'The tax code for a line whose price has no `taxCode` of its own, for every line of a manual invoice, and for a checkout tax estimate. Any code on the account''s list (`active: true`). Defaults to `SW054003`; it can be changed but not cleared. A change applies to invoices generated afterwards, including on running orders, and never to issued ones.'
+          example: SW054003
+        discountTaxCode:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The tax code for every credit line (credits and proration credits), whatever the product's code, sent to the tax provider as a negative amount that lowers the taxable total. Any code on the account's list, or the built-in `PD000000`. Defaults to `PD000000`; it can be changed but not cleared. A change applies to invoices generated afterwards, and never to issued ones.
+          example: PD000000
+        enabled:
+          type:
+            - boolean
+          description: '`true` to tax invoices generated afterwards through the connected provider, `false` to stop. Turning it on needs the provider already connected in the dashboard; without one it fails with `tax_provider_not_connected`.'
+      additionalProperties: false
+      title: UpdateTaxSettingsRequest
+      description: The tax settings to change. Fields left out are kept.
     Currency:
       type:
         - object
@@ -14815,6 +15446,10 @@ tags:
     x-displayName: Request logs
   - name: segments
     x-displayName: Segments
+  - name: tax-codes
+    x-displayName: Tax codes
+  - name: tax-settings
+    x-displayName: Tax settings
   - name: webhook-endpoints
     x-displayName: Webhook endpoints
   - name: webhook-events
