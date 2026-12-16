@@ -9762,7 +9762,7 @@ paths:
         results: $response.data
   /events/{event}:
     get:
-      description: Returns one event by its `evt_` ID. An event is readable shortly after it's created, usually within seconds; until then, and for a voided event, it's `resource_missing`.
+      description: Returns one event by its `evt_` ID. An event is readable shortly after it's created, usually within seconds; until then it's `resource_missing`. A voided event is returned, with `voidedAt` set to when it was voided.
       summary: Retrieve an event
       tags:
         - events
@@ -26624,6 +26624,13 @@ components:
           format: date-time
           description: 'When the event occurred: the `timestamp` it was sent with, else when Paid received it.'
           example: '2026-10-16T10:15:00Z'
+        voidedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the event was voided, so it no longer counts as usage. Null unless it was voided. Retrieve returns a voided event; the list leaves voided events out. Always null on a create.
+          example: null
         warnings:
           type:
             - array
@@ -26656,6 +26663,7 @@ components:
         - quantity
         - sentAs
         - timestamp
+        - voidedAt
         - warnings
       title: CreatedEvent
       description: The event a create recorded, built from the request and the references it resolved to.
@@ -26885,6 +26893,13 @@ components:
           format: date-time
           description: 'When the event occurred: the `timestamp` it was sent with, else when Paid received it.'
           example: '2026-10-16T10:15:00Z'
+        voidedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the event was voided, so it no longer counts as usage. Null unless it was voided. Retrieve returns a voided event; the list leaves voided events out. Always null on a create.
+          example: null
         warnings:
           type:
             - array
@@ -26917,6 +26932,7 @@ components:
         - quantity
         - sentAs
         - timestamp
+        - voidedAt
         - warnings
       title: Event
       description: One unit of usage your account sent Paid, on this API or the legacy one.
