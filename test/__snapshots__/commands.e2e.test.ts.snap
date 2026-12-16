@@ -1061,6 +1061,8 @@ Resources:
   products                 list · create · update · archive · retrieve
   request-logs             list · retrieve · tail
   segments                 list · create · update · archive · retrieve
+  webhook-endpoints        list · create · update · delete · retrieve · +2
+  webhook-events           list · resend · retrieve
 
 Legacy API:
   legacy                   Legacy Paid API commands (api/v2)
@@ -1185,6 +1187,8 @@ Resources:
   products                 list · create · update · archive · retrieve
   request-logs             list · retrieve · tail
   segments                 list · create · update · archive · retrieve
+  webhook-endpoints        list · create · update · delete · retrieve · +2
+  webhook-events           list · resend · retrieve
 
 Legacy API:
   legacy                   Legacy Paid API commands (api/v2)
@@ -47609,6 +47613,2224 @@ exports[`the CLI's commands > paid segments update > shorthand and -d 1`] = `
       },
       "method": "PATCH",
       "url": "/v1/segments/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"enabledEvents":["a b","c"],"url":"v_url"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"betas":["a b","c"],"description":"v_description","enabledEvents":["a b","c"],"metadata":{"k":"v","n":1},"url":"v_url"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints create [options] [body...]
+
+Create a webhook endpoint
+
+Arguments:
+  body                      key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>   Idempotency-Key header. Defaults to a new UUID per
+                            request; reuse one to retry safely.
+  -h, --help                Show help
+
+Body:
+  --enabled-events <value>  Required. The webhook event types to send, e.g.
+                            \`invoice.paid\`, or exactly \`["*"]\` for every type,
+                            including types added later. Changes take effect for
+                            webhook events created after the update. Repeat it
+                            for more.
+  --url <value>             Required. Where webhook events are POSTed. \`https\`
+                            only, up to 2,048 characters, no credentials. The
+                            host must resolve only to public addresses; it's
+                            checked on save and again on every delivery.
+                            Redirects are not followed.
+  --betas <value>           Betas this endpoint opts into, as \`name=vN\`. A
+                            webhook event of a type that belongs to a beta is
+                            sent only to endpoints listing that beta, rendered
+                            in that beta version's shape. Repeat it for more.
+  --description <value>     For people, up to 500 characters.
+  --metadata <json>         String key-value pairs of your own, up to 500
+                            characters per value. Always updatable. JSON, or set
+                            its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>    Set any field; nested as a[b]=value, lists as
+                            a[]=value. Repeatable.
+  --file <path>             Read the JSON body from a file
+  --stdin                   Read the JSON body from stdin
+
+Example:
+  $ paid webhook-endpoints create --enabled-events … --url …
+
+paid describe webhook-endpoints create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"enabledEvents":["a b","c"],"url":"v_url"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --enabled-events, --url
+  paid webhook-endpoints create --enabled-events <value> --url <value>
+  paid webhook-endpoints create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"enabledEvents":["a b","c"],"url":"v_url"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"enabledEvents":["a b","c"],"url":"v_url"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints delete > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints delete > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints delete > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints delete [options] [webhook-endpoint]
+
+Delete a webhook endpoint
+
+Arguments:
+  webhook-endpoint            The webhook endpoint (or --webhook-endpoint)
+
+Options:
+  --webhook-endpoint <value>  path parameter. Required.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints delete > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/webhook-endpoints/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints delete > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-endpoint>
+  paid webhook-endpoints delete <webhook-endpoint>
+  paid webhook-endpoints delete --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints delete > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "DELETE",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints?cursor=v_cursor&limit=v_limit&status=enabled",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints list [options]
+
+List webhook endpoints
+
+Options:
+  --cursor <value>  query parameter.
+  --limit <value>   query parameter.
+  --status <value>  query parameter. One of: enabled, disabled.
+  -h, --help        Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints retrieve [options] [webhook-endpoint]
+
+Retrieve a webhook endpoint
+
+Arguments:
+  webhook-endpoint            The webhook endpoint (or --webhook-endpoint)
+
+Options:
+  --webhook-endpoint <value>  path parameter. Required.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-endpoint>
+  paid webhook-endpoints retrieve <webhook-endpoint>
+  paid webhook-endpoints retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/roll-secret",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"previousSecretExpiresAfter":{"unit":"7","k":"v","n":1}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/roll-secret",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints roll-secret [options] [webhook-endpoint] [body...]
+
+Roll a webhook endpoint's secret
+
+Arguments:
+  webhook-endpoint                        The webhook endpoint (or --webhook-endpoint)
+  body                                    key=value pairs (same as -d)
+
+Options:
+  --webhook-endpoint <value>              path parameter. Required.
+  --idempotency-key <key>                 Idempotency-Key header. Defaults to a new UUID per request; reuse one to retry safely.
+  -h, --help                              Show help
+
+Body:
+  --previous-secret-expires-after <json>  How long the previous secret keeps signing, in \`hour\`, from \`"0"\` (revoke now) to \`"168"\` (7 days). JSON, or set its fields with -d.
+
+More ways to send the body:
+  -d, --data <key=value>                  Set any field; nested as a[b]=value, lists as a[]=value. Repeatable.
+  --file <path>                           Read the JSON body from a file
+  --stdin                                 Read the JSON body from stdin
+
+Nested fields (set with -d):
+  previousSecretExpiresAfter[unit]   string
+  previousSecretExpiresAfter[value]  string
+
+Example:
+  $ paid webhook-endpoints roll-secret -d previousSecretExpiresAfter[unit]=…
+
+paid describe webhook-endpoints roll-secret shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/missing_1/roll-secret",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-endpoint>
+  paid webhook-endpoints roll-secret <webhook-endpoint>
+  paid webhook-endpoints roll-secret --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/roll-secret",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints roll-secret > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/roll-secret",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints test > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/test",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints test > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/test",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints test > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints test [options] [webhook-endpoint]
+
+Test a webhook endpoint
+
+Arguments:
+  webhook-endpoint            The webhook endpoint (or --webhook-endpoint)
+
+Options:
+  --webhook-endpoint <value>  path parameter. Required.
+  --idempotency-key <key>     Idempotency-Key header. Defaults to a new UUID per
+                              request; reuse one to retry safely.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints test > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/missing_1/test",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints test > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-endpoint>
+  paid webhook-endpoints test <webhook-endpoint>
+  paid webhook-endpoints test --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints test > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-endpoints/id_1/test",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"betas":["a b","c"],"description":"v_description","enabledEvents":["a b","c"],"metadata":{"k":"v","n":1},"status":"enabled","url":"v_url"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-endpoints update [options] [webhook-endpoint] [body...]
+
+Update a webhook endpoint
+
+Arguments:
+  webhook-endpoint            The webhook endpoint (or --webhook-endpoint)
+  body                        key=value pairs (same as -d)
+
+Options:
+  --webhook-endpoint <value>  path parameter. Required.
+  --idempotency-key <key>     Idempotency-Key header. Defaults to a new UUID per
+                              request; reuse one to retry safely.
+  -h, --help                  Show help
+
+Body:
+  --betas <value>             Betas this endpoint opts into, as \`name=vN\`. A
+                              webhook event of a type that belongs to a beta is
+                              sent only to endpoints listing that beta, rendered
+                              in that beta version's shape. Repeat it for more.
+  --description <value>       For people, up to 500 characters.
+  --enabled-events <value>    The webhook event types to send, e.g.
+                              \`invoice.paid\`, or exactly \`["*"]\` for every type,
+                              including types added later. Changes take effect
+                              for webhook events created after the update.
+                              Repeat it for more.
+  --metadata <json>           String key-value pairs of your own, up to 500
+                              characters per value. Always updatable. JSON, or
+                              set its fields with -d.
+  --status <value>            \`enabled\` or \`disabled\`. Clients must accept
+                              unknown values. One of: enabled, disabled.
+  --url <value>               Where webhook events are POSTed. \`https\` only, up
+                              to 2,048 characters, no credentials. The host must
+                              resolve only to public addresses; it's checked on
+                              save and again on every delivery. Redirects are
+                              not followed.
+
+More ways to send the body:
+  -d, --data <key=value>      Set any field; nested as a[b]=value, lists as
+                              a[]=value. Repeatable.
+  --file <path>               Read the JSON body from a file
+  --stdin                     Read the JSON body from stdin
+
+Example:
+  $ paid webhook-endpoints update
+
+paid describe webhook-endpoints update shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/webhook-endpoints/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-endpoint>
+  paid webhook-endpoints update <webhook-endpoint>
+  paid webhook-endpoints update --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-endpoints update > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "PATCH",
+      "url": "/v1/webhook-endpoints/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events list > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events list > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events?object=v_object&createdAt%5Bgt%5D=v_createdAt%5Bgt%5D&createdAt%5Bgte%5D=v_createdAt%5Bgte%5D&createdAt%5Blt%5D=v_createdAt%5Blt%5D&createdAt%5Blte%5D=v_createdAt%5Blte%5D&cursor=v_cursor&deliveryStatus=pending&limit=v_limit&type=v_type&webhookEndpoint=v_webhookEndpoint",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events list > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-events list [options]
+
+List webhook events
+
+Options:
+  --object <value>            query parameter.
+  --created-at[gt] <value>    query parameter.
+  --created-at[gte] <value>   query parameter.
+  --created-at[lt] <value>    query parameter.
+  --created-at[lte] <value>   query parameter.
+  --cursor <value>            query parameter.
+  --delivery-status <value>   query parameter. One of: pending, succeeded,
+                              failed, cancelled.
+  --limit <value>             query parameter.
+  --type <value>              query parameter.
+  --webhook-endpoint <value>  query parameter.
+  -h, --help                  Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events list > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events list > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events list > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"webhookEndpoint":"v_webhook-endpoint"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-events/id_1/resend",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"webhookEndpoint":"v_webhook-endpoint"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-events/id_1/resend",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-events resend [options] [webhook-event] [body...]
+
+Resend a webhook event
+
+Arguments:
+  webhook-event               The webhook event (or --webhook-event)
+  body                        key=value pairs (same as -d)
+
+Options:
+  --webhook-event <value>     path parameter. Required.
+  --idempotency-key <key>     Idempotency-Key header. Defaults to a new UUID per
+                              request; reuse one to retry safely.
+  -h, --help                  Show help
+
+Body:
+  --webhook-endpoint <value>  Required. The \`whep_\` ID of the one endpoint to
+                              send it to.
+
+More ways to send the body:
+  -d, --data <key=value>      Set any field; nested as a[b]=value, lists as
+                              a[]=value. Repeatable.
+  --file <path>               Read the JSON body from a file
+  --stdin                     Read the JSON body from stdin
+
+Example:
+  $ paid webhook-events resend --webhook-endpoint …
+
+paid describe webhook-events resend shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "{"webhookEndpoint":"v_webhook-endpoint"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-events/missing_1/resend",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-event>
+  paid webhook-events resend <webhook-event>
+  paid webhook-events resend --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"webhookEndpoint":"v_webhook-endpoint"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-events/id_1/resend",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events resend > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"webhookEndpoint":"v_webhook-endpoint"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/webhook-events/id_1/resend",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events retrieve > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events retrieve > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events retrieve > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid webhook-events retrieve [options] [webhook-event]
+
+Retrieve a webhook event
+
+Arguments:
+  webhook-event            The webhook event (or --webhook-event)
+
+Options:
+  --webhook-event <value>  path parameter. Required.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events retrieve > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events/missing_1",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events retrieve > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <webhook-event>
+  paid webhook-events retrieve <webhook-event>
+  paid webhook-events retrieve --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid webhook-events retrieve > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "paid-beta": "webhooks=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "GET",
+      "url": "/v1/webhook-events/id_1",
     },
   ],
   "stderr": "",

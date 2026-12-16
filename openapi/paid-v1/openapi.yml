@@ -3680,6 +3680,888 @@ paths:
       x-fern-sdk-group-name: credit-currencies
       x-fern-sdk-method-name: unarchive
       x-fern-idempotent: true
+  /webhook-endpoints:
+    post:
+      description: Creates a URL Paid sends webhook events to. The response carries the signing secret; it isn't shown again.
+      summary: Create a webhook endpoint
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateWebhookEndpointRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEndpointWithSecret'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createWebhookEndpoint
+      x-paid-required-scopes:
+        - webhook-endpoints:write
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+    get:
+      description: Lists the account's webhook endpoints, newest first.
+      summary: List webhook endpoints
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: status
+          in: query
+          description: '`enabled` or `disabled`. Clients must accept unknown values.'
+          schema:
+            type:
+              - string
+            enum:
+              - enabled
+              - disabled
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEndpointList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listWebhookEndpoints
+      x-paid-required-scopes:
+        - webhook-endpoints:read
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /webhook-endpoints/{webhookEndpoint}:
+    get:
+      description: Retrieves a webhook endpoint. Its `secret` is always null.
+      summary: Retrieve a webhook endpoint
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEndpoint
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook endpoint's `whep_` ID.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEndpoint'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveWebhookEndpoint
+      x-paid-required-scopes:
+        - webhook-endpoints:read
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: retrieve
+    patch:
+      description: Changes a webhook endpoint's URL, types, betas, description, status or metadata. Set `status` to `disabled` to stop deliveries and keep the configuration.
+      summary: Update a webhook endpoint
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEndpoint
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook endpoint's `whep_` ID.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateWebhookEndpointRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEndpoint'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: updateWebhookEndpoint
+      x-paid-required-scopes:
+        - webhook-endpoints:write
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: update
+      x-fern-idempotent: true
+    delete:
+      description: Deletes a webhook endpoint, cancels its pending retries and deletes its secrets.
+      summary: Delete a webhook endpoint
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEndpoint
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook endpoint's `whep_` ID.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeletedResource'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: deleteWebhookEndpoint
+      x-paid-required-scopes:
+        - webhook-endpoints:write
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: delete
+  /webhook-endpoints/{webhookEndpoint}/roll-secret:
+    post:
+      description: Mints a new signing secret, returned once. The previous secret keeps signing alongside it for 24 hours by default, so the receiver can deploy the new one without dropping deliveries.
+      summary: Roll a webhook endpoint's secret
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEndpoint
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook endpoint's `whep_` ID.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RollWebhookEndpointSecretRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEndpointWithSecret'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: rollWebhookEndpointSecret
+      x-paid-required-scopes:
+        - webhook-endpoints:write
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: rollSecret
+      x-fern-idempotent: true
+  /webhook-endpoints/{webhookEndpoint}/test:
+    post:
+      description: Sends a `webhookEndpoint.test` webhook event to this endpoint only and answers with the outcome of that one attempt.
+      summary: Test a webhook endpoint
+      tags:
+        - webhook-endpoints
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEndpoint
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook endpoint's `whep_` ID.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEndpointTest'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: testWebhookEndpoint
+      x-paid-required-scopes:
+        - webhook-endpoints:write
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-endpoints
+      x-fern-sdk-method-name: test
+      x-fern-idempotent: true
+  /webhook-events:
+    get:
+      description: Lists the account's webhook events from the last 90 days, newest first, each with its deliveries. Filter by type, time, the object they're about, delivery status or endpoint to find what a receiver missed.
+      summary: List webhook events
+      tags:
+        - webhook-events
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: object
+          in: query
+          description: Only webhook events about this object, by its Paid ID. Credit balance events are filed under their customer's `cus_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: inv_7Rk2Pd
+        - name: createdAt[gt]
+          in: query
+          description: Created after this time.
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: createdAt[gte]
+          in: query
+          description: Created at or after this time.
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: createdAt[lt]
+          in: query
+          description: Created before this time.
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: createdAt[lte]
+          in: query
+          description: Created at or before this time.
+          schema:
+            type:
+              - string
+            format: date-time
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: deliveryStatus
+          in: query
+          description: Only webhook events with a delivery in this status.
+          schema:
+            type:
+              - string
+            enum:
+              - pending
+              - succeeded
+              - failed
+              - cancelled
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: type
+          in: query
+          description: One type, or several comma-separated.
+          schema:
+            type:
+              - string
+            example: invoice.finalized,invoice.paid
+        - name: webhookEndpoint
+          in: query
+          description: Only webhook events sent or being sent to this endpoint.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: whep_3Kd9Lq
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEventList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listWebhookEvents
+      x-paid-required-scopes:
+        - webhook-events:read
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-events
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /webhook-events/{webhookEvent}:
+    get:
+      description: Retrieves a webhook event with its deliveries, its `data` rendered in the request's `Paid-Version`.
+      summary: Retrieve a webhook event
+      tags:
+        - webhook-events
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEvent
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook event's `whevt_` ID.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEvent'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveWebhookEvent
+      x-paid-required-scopes:
+        - webhook-events:read
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-events
+      x-fern-sdk-method-name: retrieve
+  /webhook-events/{webhookEvent}/resend:
+    post:
+      description: Queues one new delivery of a webhook event to one endpoint, with the same `id`, rendered in that endpoint's version. Use it after fixing a receiver.
+      summary: Resend a webhook event
+      tags:
+        - webhook-events
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `webhooks=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - webhooks=v1
+        - name: webhookEvent
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The webhook event's `whevt_` ID.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendWebhookEventRequest'
+      responses:
+        '202':
+          description: '202'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookEvent'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: resendWebhookEvent
+      x-paid-required-scopes:
+        - webhook-events:write
+      x-paid-stability: public-beta
+      x-paid-beta: webhooks=v1
+      x-fern-sdk-group-name: webhook-events
+      x-fern-sdk-method-name: resend
+      x-fern-idempotent: true
   /payment-allocations:
     post:
       description: Applies a succeeded payment to a finalized or written-off (`uncollectible`) invoice of the same customer, in the payment's currency. Leave out `amount` to pay what the invoice still owes, up to what's left of the payment. Paid spreads it across the invoice's open lines, and an invoice paid in full becomes `paid`; a written-off one paid in full is `finalized` again.
@@ -8057,6 +8939,760 @@ components:
       additionalProperties: false
       title: UpdateCreditCurrencyRequest
       description: The fields to change. Fields left out are kept; `key` never changes.
+    CreateWebhookEndpointRequest:
+      type:
+        - object
+      properties:
+        enabledEvents:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 100
+          minItems: 1
+          maxItems: 100
+          description: The webhook event types to send, e.g. `invoice.paid`, or exactly `["*"]` for every type, including types added later. Changes take effect for webhook events created after the update.
+          example:
+            - invoice.finalized
+            - invoice.paid
+        url:
+          type:
+            - string
+          format: uri
+          maxLength: 2048
+          description: Where webhook events are POSTed. `https` only, up to 2,048 characters, no credentials. The host must resolve only to public addresses; it's checked on save and again on every delivery. Redirects are not followed.
+          example: https://hooks.clausebase.com/paid
+        apiVersion:
+          type:
+            - string
+          description: A released dated version. Defaults to the account's pinned version, not the request's `Paid-Version`.
+          example: '2026-11-01'
+        betas:
+          type:
+            - array
+          items:
+            type:
+              - string
+            pattern: ^[a-z][a-z0-9_]*=v\d+$
+          maxItems: 50
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          example:
+            - credit_grants=v1
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: For people, up to 500 characters.
+          example: NetSuite invoice sync
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+      required:
+        - enabledEvents
+        - url
+      additionalProperties: false
+      title: CreateWebhookEndpointRequest
+      description: The webhook endpoint to create.
+    WebhookEndpointWithSecret:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The webhook endpoint's ID.
+          example: whep_3Kd9Lq
+        object:
+          type:
+            - string
+          enum:
+            - webhookEndpoint
+          description: The type of object. Always `webhookEndpoint`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        apiVersion:
+          type:
+            - string
+          description: 'The dated version every webhook event''s `data` is rendered in for this endpoint. Immutable: a version upgrade is a new endpoint.'
+          example: '2026-11-01'
+        betas:
+          type:
+            - array
+          items:
+            type:
+              - string
+            pattern: ^[a-z][a-z0-9_]*=v\d+$
+          maxItems: 50
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          example:
+            - credit_grants=v1
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: For people, up to 500 characters.
+          example: NetSuite invoice sync
+        disabledReason:
+          type:
+            - string
+            - 'null'
+          enum:
+            - manual
+            - failing
+            - null
+          description: '`manual` (someone set `status: disabled`) or `failing` (Paid disabled it after 72 hours of failed deliveries). Null while enabled. Clients must accept unknown values.'
+        enabledEvents:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 100
+          minItems: 1
+          maxItems: 100
+          description: The webhook event types to send, e.g. `invoice.paid`, or exactly `["*"]` for every type, including types added later. Changes take effect for webhook events created after the update.
+          example:
+            - invoice.finalized
+            - invoice.paid
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        previousSecretExpiresAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Until when the previous secret still signs deliveries alongside the current one. Null once it has passed.
+        secret:
+          type:
+            - string
+          pattern: ^whsec_[A-Za-z0-9+/]{32}$
+          description: 'The signing secret, `whsec_` and 24 random bytes in standard base64 (32 characters). Returned only by this response: store it now, as no later read shows it. Roll it to get a new one.'
+          example: whsec_Qu0g3ve4UH2Wu5BDVYGJ6PZGpacUbz5t
+        secretRolledAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the secret was last rolled.
+        status:
+          type:
+            - string
+          enum:
+            - enabled
+            - disabled
+          description: '`enabled` or `disabled`. Clients must accept unknown values.'
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+        url:
+          type:
+            - string
+          format: uri
+          maxLength: 2048
+          description: Where webhook events are POSTed. `https` only, up to 2,048 characters, no credentials. The host must resolve only to public addresses; it's checked on save and again on every delivery. Redirects are not followed.
+          example: https://hooks.clausebase.com/paid
+      required:
+        - id
+        - object
+        - createdAt
+        - apiVersion
+        - betas
+        - description
+        - disabledReason
+        - enabledEvents
+        - livemode
+        - metadata
+        - previousSecretExpiresAt
+        - secret
+        - secretRolledAt
+        - status
+        - updatedAt
+        - url
+      title: WebhookEndpointWithSecret
+      description: A webhook endpoint as create and roll secret return it, with its new signing secret.
+    WebhookEndpoint:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The webhook endpoint's ID.
+          example: whep_3Kd9Lq
+        object:
+          type:
+            - string
+          enum:
+            - webhookEndpoint
+          description: The type of object. Always `webhookEndpoint`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        apiVersion:
+          type:
+            - string
+          description: 'The dated version every webhook event''s `data` is rendered in for this endpoint. Immutable: a version upgrade is a new endpoint.'
+          example: '2026-11-01'
+        betas:
+          type:
+            - array
+          items:
+            type:
+              - string
+            pattern: ^[a-z][a-z0-9_]*=v\d+$
+          maxItems: 50
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          example:
+            - credit_grants=v1
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: For people, up to 500 characters.
+          example: NetSuite invoice sync
+        disabledReason:
+          type:
+            - string
+            - 'null'
+          enum:
+            - manual
+            - failing
+            - null
+          description: '`manual` (someone set `status: disabled`) or `failing` (Paid disabled it after 72 hours of failed deliveries). Null while enabled. Clients must accept unknown values.'
+        enabledEvents:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 100
+          minItems: 1
+          maxItems: 100
+          description: The webhook event types to send, e.g. `invoice.paid`, or exactly `["*"]` for every type, including types added later. Changes take effect for webhook events created after the update.
+          example:
+            - invoice.finalized
+            - invoice.paid
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        previousSecretExpiresAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Until when the previous secret still signs deliveries alongside the current one. Null once it has passed.
+        secret:
+          type: 'null'
+          description: Always null here. The signing secret is returned once, by create and roll secret (`WebhookEndpointWithSecret`), and never again.
+        secretRolledAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the secret was last rolled.
+        status:
+          type:
+            - string
+          enum:
+            - enabled
+            - disabled
+          description: '`enabled` or `disabled`. Clients must accept unknown values.'
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+        url:
+          type:
+            - string
+          format: uri
+          maxLength: 2048
+          description: Where webhook events are POSTed. `https` only, up to 2,048 characters, no credentials. The host must resolve only to public addresses; it's checked on save and again on every delivery. Redirects are not followed.
+          example: https://hooks.clausebase.com/paid
+      required:
+        - id
+        - object
+        - createdAt
+        - apiVersion
+        - betas
+        - description
+        - disabledReason
+        - enabledEvents
+        - livemode
+        - metadata
+        - previousSecretExpiresAt
+        - secret
+        - secretRolledAt
+        - status
+        - updatedAt
+        - url
+      title: WebhookEndpoint
+      description: A URL Paid sends webhook events to, with the types it wants, the version and betas its payloads are rendered in, and its own signing secret.
+    WebhookEndpointList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/WebhookEndpoint'
+          description: The webhook endpoints on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: WebhookEndpointList
+      description: A page of a list, newest first.
+    UpdateWebhookEndpointRequest:
+      type:
+        - object
+      properties:
+        apiVersion:
+          type:
+            - string
+          description: 'Can''t change: sending it fails with `immutable_field`. A version upgrade is a new endpoint.'
+        betas:
+          type:
+            - array
+          items:
+            type:
+              - string
+            pattern: ^[a-z][a-z0-9_]*=v\d+$
+          maxItems: 50
+          description: Betas this endpoint opts into, as `name=vN`. A webhook event of a type that belongs to a beta is sent only to endpoints listing that beta, rendered in that beta version's shape.
+          example:
+            - credit_grants=v1
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 500
+          description: For people, up to 500 characters.
+          example: NetSuite invoice sync
+        enabledEvents:
+          type:
+            - array
+          items:
+            type:
+              - string
+            minLength: 1
+            maxLength: 100
+          minItems: 1
+          maxItems: 100
+          description: The webhook event types to send, e.g. `invoice.paid`, or exactly `["*"]` for every type, including types added later. Changes take effect for webhook events created after the update.
+          example:
+            - invoice.finalized
+            - invoice.paid
+        metadata:
+          type:
+            - object
+          additionalProperties:
+            type:
+              - string
+            maxLength: 500
+          description: String key-value pairs of your own, up to 500 characters per value. Always updatable.
+          example:
+            crmId: 0015g00000XyZ
+        status:
+          type:
+            - string
+          enum:
+            - enabled
+            - disabled
+          description: '`enabled` or `disabled`. Clients must accept unknown values.'
+        url:
+          type:
+            - string
+          format: uri
+          maxLength: 2048
+          description: Where webhook events are POSTed. `https` only, up to 2,048 characters, no credentials. The host must resolve only to public addresses; it's checked on save and again on every delivery. Redirects are not followed.
+          example: https://hooks.clausebase.com/paid
+      additionalProperties: false
+      title: UpdateWebhookEndpointRequest
+      description: The fields to change. Fields left out are kept. `apiVersion` can't change.
+    SecretOverlap:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          enum:
+            - hour
+          description: The unit of `value`. Always `hour`.
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: SecretOverlap
+      description: How long the previous secret keeps signing, in `hour`, from `"0"` (revoke now) to `"168"` (7 days).
+      example:
+        value: '48'
+        unit: hour
+    RollWebhookEndpointSecretRequest:
+      type:
+        - object
+      properties:
+        previousSecretExpiresAfter:
+          $ref: '#/components/schemas/SecretOverlap'
+      additionalProperties: false
+      title: RollWebhookEndpointSecretRequest
+      description: How long the previous secret keeps signing, as `previousSecretExpiresAfter` in `hour`, from `"0"` (revoke now) to `"168"` (7 days). Defaults to 24 hours.
+    WebhookEndpointTest:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - webhookEndpointTest
+          description: The type of object. Always `webhookEndpointTest`.
+        delivery:
+          type:
+            - object
+          properties:
+            attemptedAt:
+              type:
+                - string
+              format: date-time
+              description: When the attempt started.
+            durationMs:
+              type:
+                - integer
+              description: How long the attempt took, in milliseconds.
+              example: 182
+            error:
+              type:
+                - string
+                - 'null'
+              enum:
+                - timeout
+                - connectionFailed
+                - tlsError
+                - urlNotAllowed
+                - non2xx
+                - null
+              description: Why the attempt failed, or null if it succeeded.
+            responseStatus:
+              type:
+                - integer
+                - 'null'
+              description: The receiver's HTTP status, or null if none came back.
+              example: 200
+            status:
+              type:
+                - string
+              enum:
+                - succeeded
+                - failed
+              description: Whether the receiver answered `2xx` within 10 seconds.
+          required:
+            - attemptedAt
+            - durationMs
+            - error
+            - responseStatus
+            - status
+          additionalProperties: false
+          description: The first and only attempt.
+        webhookEvent:
+          type:
+            - string
+          description: The `whevt_` ID of the `webhookEndpoint.test` event sent.
+          example: whevt_8Rf2Np
+      required:
+        - object
+        - delivery
+        - webhookEvent
+      additionalProperties: false
+      title: WebhookEndpointTest
+      description: The outcome of sending a test webhook event. A failed delivery is still a successful call.
+    WebhookDelivery:
+      type:
+        - object
+      properties:
+        attempts:
+          type:
+            - integer
+          description: How many attempts have been made.
+          example: 2
+        lastAttemptAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the last attempt started.
+        lastError:
+          type:
+            - string
+            - 'null'
+          enum:
+            - timeout
+            - connectionFailed
+            - tlsError
+            - urlNotAllowed
+            - non2xx
+            - null
+          description: Why the last attempt failed, or null.
+        lastResponseStatus:
+          type:
+            - integer
+            - 'null'
+          description: The receiver's HTTP status on the last attempt, if any.
+          example: 200
+        nextAttemptAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the next retry is due, or null if none is.
+        status:
+          type:
+            - string
+          enum:
+            - pending
+            - succeeded
+            - failed
+            - cancelled
+          description: '`pending`, `succeeded`, `failed` or `cancelled`. Clients must accept unknown values.'
+        webhookEndpoint:
+          type:
+            - string
+          description: The `whep_` ID of the endpoint, kept after the endpoint is deleted.
+          example: whep_3Kd9Lq
+        webhookEndpointDeleted:
+          type:
+            - boolean
+          description: Whether that endpoint has since been deleted.
+      required:
+        - attempts
+        - lastAttemptAt
+        - lastError
+        - lastResponseStatus
+        - nextAttemptAt
+        - status
+        - webhookEndpoint
+        - webhookEndpointDeleted
+      additionalProperties: false
+      title: WebhookDelivery
+      description: The state of sending one webhook event to one endpoint.
+    WebhookEvent:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: 'The webhook event''s ID: the same on every endpoint, retry and resend, so receivers dedupe on it.'
+          example: whevt_5Gh8Tc
+        object:
+          type:
+            - string
+          enum:
+            - webhookEvent
+          description: The type of object. Always `webhookEvent`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the change happened, not when it was sent.
+        apiVersion:
+          type:
+            - string
+          description: 'The dated version `data` is rendered in: the endpoint''s in a delivery, the request''s `Paid-Version` in an API response.'
+          example: '2026-11-01'
+        data:
+          type:
+            - object
+          properties:
+            object:
+              type:
+                - object
+              additionalProperties: {}
+              description: A snapshot of the object the webhook event is about, at the moment it happened, exactly as its retrieve returns it in `apiVersion`.
+            context:
+              type:
+                - object
+                - 'null'
+              additionalProperties: {}
+              description: For types that record a moment rather than a state, the facts of that moment, with a shape fixed per type. Null otherwise.
+            previousAttributes:
+              type:
+                - object
+                - 'null'
+              additionalProperties: {}
+              description: The top-level fields that changed, with their values before the change. Null on `.created`, `.deleted` and types that aren't changes to the object.
+          required:
+            - object
+            - context
+            - previousAttributes
+          additionalProperties: false
+          description: What changed.
+        deliveries:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/WebhookDelivery'
+          description: One per endpoint the webhook event was or is being sent to. Only in API responses, never in a delivered body.
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        request:
+          type:
+            - object
+            - 'null'
+          properties:
+            id:
+              type:
+                - string
+              description: The `req_` ID of the request.
+              example: req_4Hn7Qs
+            idempotencyKey:
+              type:
+                - string
+                - 'null'
+              description: Its `Idempotency-Key`, if it sent one.
+          required:
+            - id
+            - idempotencyKey
+          additionalProperties: false
+          description: The Date Versioned API request that caused the change. Null when the billing engine, the dashboard or a schedule caused it.
+        type:
+          type:
+            - string
+          description: What happened, as `{object}.{change}` in camelCase, e.g. `invoice.finalized`. New types are additive; receivers must ignore types they don't know.
+          example: invoice.finalized
+      required:
+        - id
+        - object
+        - createdAt
+        - apiVersion
+        - data
+        - deliveries
+        - livemode
+        - request
+        - type
+      additionalProperties: false
+      title: WebhookEvent
+      description: The record that an object changed, sent to every matching webhook endpoint. Kept for 90 days.
+    WebhookEventList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/WebhookEvent'
+          description: The webhook events on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: WebhookEventList
+      description: A page of a list, newest first.
+    ResendWebhookEventRequest:
+      type:
+        - object
+      properties:
+        webhookEndpoint:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `whep_` ID of the one endpoint to send it to.
+          example: whep_3Kd9Lq
+      required:
+        - webhookEndpoint
+      additionalProperties: false
+      title: ResendWebhookEventRequest
+      description: Where to send the webhook event again.
     CreatePaymentAllocationRequest:
       type:
         - object
@@ -10187,3 +11823,7 @@ tags:
     x-displayName: Request logs
   - name: segments
     x-displayName: Segments
+  - name: webhook-endpoints
+    x-displayName: Webhook endpoints
+  - name: webhook-events
+    x-displayName: Webhook events

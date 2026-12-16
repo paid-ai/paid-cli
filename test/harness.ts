@@ -72,11 +72,15 @@ const globalOptions = new Set([
   "timeout-ms",
 ]);
 
-export function flagName(name: string): string {
-  const flag = name
+function kebabCase(name: string): string {
+  return name
     .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
     .replace(/[_\s]+/g, "-")
     .toLowerCase();
+}
+
+export function flagName(name: string): string {
+  const flag = kebabCase(name);
   return globalOptions.has(flag) ? `query-${flag}` : flag;
 }
 
@@ -134,7 +138,8 @@ export function fieldFlags(operation: CliOperation): BodyFlag[] {
   const flags: BodyFlag[] = [];
   for (const field of operation.requestBodySchemaFields) {
     if (/[.[]/.test(field.path)) continue;
-    const flag = flagName(field.path);
+    // A body field named like a global option has no flag: -d sets it.
+    const flag = kebabCase(field.path);
     if (reserved.has(flag) || taken.has(flag)) continue;
     if (flags.some((item) => item.flag === flag)) continue;
     flags.push({

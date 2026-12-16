@@ -11,7 +11,7 @@ const HTTP_METHODS: [&str; 8] = [
 ];
 pub const FALLBACK_LEGACY_BASE_URL: &str = "https://api.agentpaid.io/api/v2";
 const DATED_FALLBACK_SERVER: &str = "https://api.paid.ai/v1";
-const OPERATION_VERBS: [&str; 23] = [
+const OPERATION_VERBS: [&str; 25] = [
     "activate",
     "archive",
     "batch",
@@ -24,7 +24,9 @@ const OPERATION_VERBS: [&str; 23] = [
     "list",
     "publish",
     "refresh",
+    "resend",
     "retrieve",
+    "roll",
     "rotate",
     "seal",
     "search",
