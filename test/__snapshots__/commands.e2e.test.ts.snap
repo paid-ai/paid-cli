@@ -58440,7 +58440,10 @@ Body:
                            processor. To collect a new card, create a payment
                            method setup. Open a dedicated account the buyer can
                            transfer into. Returns the existing one for that
-                           currency if there is one. One of: card, bankTransfer.
+                           currency if there is one. In early access: an account
+                           without bank transfer accounts gets 403
+                           \`feature_not_enabled\` with \`param: "type"\`. One of:
+                           card, bankTransfer.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as

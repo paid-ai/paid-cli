@@ -10471,7 +10471,7 @@ paths:
       x-fern-idempotent: true
   /payment-methods:
     post:
-      description: 'Adds a payment method that needs no buyer step: a card already attached to the customer at the processor (`type: card`), or a dedicated bank transfer account (`type: bankTransfer`), which returns the existing account for that currency with a 200 if there is one, un-archiving it if needed. To collect a new card, create a payment method setup.'
+      description: 'Adds a payment method that needs no buyer step: a card already attached to the customer at the processor (`type: card`), or a dedicated bank transfer account (`type: bankTransfer`), which returns the existing account for that currency with a 200 if there is one, un-archiving it if needed. Bank transfer accounts are in early access: an account without them gets 403 `feature_not_enabled` with `param: "type"` (500 `api_error` when Paid can''t check), before the customer is looked up. To collect a new card, create a payment method setup.'
       summary: Create a payment method
       tags:
         - payment-methods
@@ -28621,7 +28621,7 @@ components:
         - $ref: '#/components/schemas/PaymentMethodUsBankAccount'
         - $ref: '#/components/schemas/PaymentMethodBankTransfer'
       title: PaymentMethod
-      description: 'A payer-side instruction: how this customer pays what Paid bills them. A `card` is charged and a `usBankAccount` debited by Paid; a `bankTransfer` account is paid into by the payer. Every type supports every operation. Expect new `type` values, each with a sub-object of the same name.'
+      description: 'A payer-side instruction: how this customer pays what Paid bills them. A `card` is charged and a `usBankAccount` debited by Paid; a `bankTransfer` account is paid into by the payer. Every type supports every operation, but an account without bank transfer accounts (in early access) can''t open one. Expect new `type` values, each with a sub-object of the same name.'
     PaymentMethodList:
       type:
         - object
@@ -37736,7 +37736,7 @@ components:
             - string
           enum:
             - bankTransfer
-          description: Open a dedicated account the buyer can transfer into. Returns the existing one for that currency if there is one.
+          description: 'Open a dedicated account the buyer can transfer into. Returns the existing one for that currency if there is one. In early access: an account without bank transfer accounts gets 403 `feature_not_enabled` with `param: "type"`.'
         metadata:
           type:
             - object
