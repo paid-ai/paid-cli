@@ -8526,7 +8526,7 @@ paths:
       x-fern-idempotent: true
   /events:
     post:
-      description: 'Records one usage event. `customer` takes a `cus_` ID, your external ID or an alias, `product` a `prod_` ID or your external ID, and `customerUnit` a `cu_` ID, the unit''s `externalId` or an alias; the response returns Paid IDs, with what you sent in `sentAs`. A reference that names nothing is `reference_not_found`, an archived customer `resource_archived`; nothing is created for you. Answers `201` with the event, built from the request: it is readable through list and retrieve shortly after, usually within seconds. A `dedupeKey` the account already used, on this API or the legacy one (a customer-scoped key''s own keys are kept apart for its customer), stores nothing and answers `200` with `duplicate: true`, the original event''s `id` and `createdAt`, and the rest from this request. `creditHold` and `cost` are not accepted yet: an event that sends one is refused with `invalid_request`. The `Idempotency-Key` header is checked for format only and has no replay effect: `dedupeKey` is what makes a resend safe.'
+      description: 'Records one usage event. `customer` takes a `cus_` ID, your external ID or an alias, `product` a `prod_` ID or your external ID, and `customerUnit` a `cu_` ID, the unit''s `externalId` or an alias; the response returns Paid IDs, with what you sent in `sentAs`. A reference that names nothing is `reference_not_found`, an archived customer `resource_archived`. On an account where Paid has turned on creating them, a `customer` or `customerUnit` that names nothing and isn''t a Paid ID is created instead (a unit under the customer''s root), and the event is recorded against it. Answers `201` with the event, built from the request: it is readable through list and retrieve shortly after, usually within seconds. A `dedupeKey` the account already used, on this API or the legacy one (a customer-scoped key''s own keys are kept apart for its customer), stores nothing and answers `200` with `duplicate: true`, the original event''s `id` and `createdAt`, and the rest from this request. The `Idempotency-Key` header is checked for format only and has no replay effect: `dedupeKey` is what makes a resend safe.'
       summary: Create an event
       tags:
         - events
@@ -8751,7 +8751,7 @@ paths:
         results: $response.data
   /events/batch:
     post:
-      description: 'Records up to 500 events in one request, each with the same fields and checks as a single create. Events succeed or fail independently: `data` holds one result per event in input order, with `status` `ingested`, `duplicate` or `failed`, the event''s `id` or the error (its `param` names the event, as `events[3].customer`), and `summary` counts each status. Only a body that fails validation, the rate limit, a body over 10 MB and `ingest_unavailable` refuse the whole batch; send the same batch again after an `ingest_unavailable`, and events stored the first time come back as duplicates. The `Idempotency-Key` header is checked for format only and has no replay effect: each event''s `dedupeKey` is what makes a resend safe.'
+      description: 'Records up to 500 events in one request, each with the same fields and checks as a single create. Events succeed or fail independently: `data` holds one result per event in input order, with `status` `ingested`, `duplicate` or `failed`, the event''s `id` or the error (its `param` names the event, as `events[3].customer`), and `summary` counts each status. An event that fails validation, such as one missing its `dedupeKey` or sending a field the request doesn''t have, fails alone, as `invalid_request`. Only a body that isn''t `{ events: [...] }` with 1 to 500 events, the rate limit, a body over 10 MB and `ingest_unavailable` refuse the whole batch; send the same batch again after an `ingest_unavailable`, and events stored the first time come back as duplicates. The `Idempotency-Key` header is checked for format only and has no replay effect: each event''s `dedupeKey` is what makes a resend safe.'
       summary: Create a batch of events
       tags:
         - events
@@ -25195,72 +25195,6 @@ components:
       additionalProperties: false
       title: ResendWebhookEventRequest
       description: Where to send the webhook event again.
-    EventCostAmount:
-      type:
-        - object
-      properties:
-        amount:
-          type:
-            - string
-          pattern: ^\d+(\.\d{1,15})?$
-          description: 'A decimal string in the currency''s minor units, up to 15 decimal places: `"41"` is $0.41 and `"0.42"` is 0.42¢.'
-          example: '4.0000'
-        currency:
-          type:
-            - string
-          pattern: ^[a-z]{3}$
-          description: Lowercase ISO 4217 currency code, e.g. `usd`. Must be enabled on your account.
-          example: usd
-      required:
-        - amount
-        - currency
-      additionalProperties: false
-      title: EventCostAmount
-      description: 'A cost amount: a decimal string in minor units and a currency.'
-    Quantity:
-      type:
-        - object
-      properties:
-        unit:
-          type:
-            - string
-          minLength: 1
-          maxLength: 255
-          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
-        value:
-          type:
-            - string
-          pattern: ^\d+(\.\d{1,15})?$
-          description: A non-negative exact decimal string, up to 15 fractional places.
-          example: '1000'
-      required:
-        - unit
-        - value
-      additionalProperties: false
-      title: Quantity
-      description: An exact value with an explicit measurement unit.
-      example:
-        value: '1'
-        unit: month
-    EventCostInput:
-      discriminator:
-        propertyName: type
-        mapping:
-          inference: '#/components/schemas/EventCostInputInference'
-          compute: '#/components/schemas/EventCostInputCompute'
-          storage: '#/components/schemas/EventCostInputStorage'
-          thirdParty: '#/components/schemas/EventCostInputThirdParty'
-          human: '#/components/schemas/EventCostInputHuman'
-          other: '#/components/schemas/EventCostInputOther'
-      oneOf:
-        - $ref: '#/components/schemas/EventCostInputInference'
-        - $ref: '#/components/schemas/EventCostInputCompute'
-        - $ref: '#/components/schemas/EventCostInputStorage'
-        - $ref: '#/components/schemas/EventCostInputThirdParty'
-        - $ref: '#/components/schemas/EventCostInputHuman'
-        - $ref: '#/components/schemas/EventCostInputOther'
-      title: EventCostInput
-      description: A cost line on an event.
     CreateEventRequest:
       type:
         - object
@@ -25293,18 +25227,6 @@ components:
           maxLength: 255
           description: 'The product the event is for: a `prod_` ID or your external ID. An archived product is accepted.'
           example: prod_4Vn1Rq
-        cost:
-          type:
-            - array
-          items:
-            $ref: '#/components/schemas/EventCostInput'
-          description: 'Cost lines for the event. Not accepted yet: an event that sends it is refused with `invalid_request`.'
-        creditHold:
-          type:
-            - string
-          minLength: 1
-          maxLength: 255
-          description: 'The `hold_` ID of a credit hold the event settles. Not accepted yet: an event that sends it is refused with `invalid_request`.'
         customerUnit:
           type:
             - string
@@ -25316,7 +25238,7 @@ components:
           type:
             - object
           additionalProperties: {}
-          description: 'Your event data. Keys Paid writes, and `costData` and `total_cost` (costs go in `cost`), are refused with `invalid_request`: the top-level keys `_derived`, `_dims`, `_billing`, `historicalTimestamp`, `costData` and `total_cost`; `rawExternalCustomerId` and `rawExternalCustomerUnitId` inside `paid` or `paidMetadata`; and any key starting with one of these and a dot.'
+          description: 'Your event data. Keys Paid writes, and the cost keys `costData` and `total_cost`, are refused with `invalid_request`: the top-level keys `_derived`, `_dims`, `_billing`, `historicalTimestamp`, `costData` and `total_cost`; `rawExternalCustomerId` and `rawExternalCustomerUnitId` inside `paid` or `paidMetadata`; and any key starting with one of these and a dot.'
           example:
             model: gpt-4o
             tokens: 350
@@ -25342,18 +25264,18 @@ components:
           type:
             - string
           description: Open warning code.
-          example: resource_not_active
+          example: event_voided
         message:
           type:
             - string
           description: What happened.
-          example: Credit hold 'hold_4Fq8Zr' expired at 2026-10-12T14:10:00Z; the event was rated without it.
+          example: An event with this `dedupeKey` was voided. The key stays used, so this event was not stored.
         param:
           type:
             - string
             - 'null'
           description: The related field.
-          example: creditHold
+          example: dedupeKey
       required:
         - code
         - message
@@ -25633,7 +25555,7 @@ components:
             $ref: '#/components/schemas/CreateEventRequest'
           minItems: 1
           maxItems: 500
-          description: Up to 500 events, each with the same fields as a single create.
+          description: Up to 500 events, each with the same fields as a single create. An event that fails validation fails alone.
       required:
         - events
       additionalProperties: false
@@ -26838,6 +26760,31 @@ components:
       additionalProperties: false
       title: EventLineageUsageLineQuantity
       description: What the traced events added to the line, exact to 15 decimal places as billing counted it.
+      example:
+        value: '1'
+        unit: month
+    Quantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: Quantity
+      description: An exact value with an explicit measurement unit.
       example:
         value: '1'
         unit: month
@@ -37186,243 +37133,6 @@ components:
         - name
         - type
         - updatedAt
-    EventCostInputInference:
-      type:
-        - object
-      properties:
-        inference:
-          type:
-            - object
-          properties:
-            model:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: The model requested, such as `gpt-4o`.
-              example: gpt-4.1
-            operation:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: The kind of call, such as `chat` or `embedding`.
-              example: chat
-            provider:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: Who served the call, such as `openai` or `anthropic`.
-              example: openai
-            cacheCreationInputTokens:
-              type:
-                - integer
-              minimum: 0
-              description: cacheCreationInputTokens token count.
-            cacheReadInputTokens:
-              type:
-                - integer
-              minimum: 0
-              description: cacheReadInputTokens token count.
-              example: 8000
-            inputTokens:
-              type:
-                - integer
-              minimum: 0
-              description: inputTokens token count.
-              example: 12000
-            outputTokens:
-              type:
-                - integer
-              minimum: 0
-              description: outputTokens token count.
-              example: 3500
-            reasoningOutputTokens:
-              type:
-                - integer
-              minimum: 0
-              description: reasoningOutputTokens token count.
-            responseModel:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: The model that answered, when it differs from `model`.
-              example: gpt-4.1-2025-04-14
-          required:
-            - model
-            - operation
-            - provider
-          additionalProperties: false
-          description: Details of the inference cost.
-        type:
-          type:
-            - string
-          enum:
-            - inference
-          description: Cost type.
-        amount:
-          $ref: '#/components/schemas/EventCostAmount'
-      required:
-        - inference
-        - type
-      additionalProperties: false
-    EventCostInputCompute:
-      type:
-        - object
-      properties:
-        amount:
-          $ref: '#/components/schemas/EventCostAmount'
-        type:
-          type:
-            - string
-          enum:
-            - compute
-          description: Cost type.
-        compute:
-          type:
-            - object
-          properties:
-            duration:
-              $ref: '#/components/schemas/Quantity'
-            instanceType:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: The compute instance type, such as `a100`.
-              example: h100
-            resource:
-              type:
-                - string
-              enum:
-                - gpu
-                - cpu
-              description: Compute resource.
-              example: gpu
-          additionalProperties: false
-          description: Details of the compute cost.
-      required:
-        - amount
-        - type
-      additionalProperties: false
-    EventCostInputStorage:
-      type:
-        - object
-      properties:
-        amount:
-          $ref: '#/components/schemas/EventCostAmount'
-        type:
-          type:
-            - string
-          enum:
-            - storage
-          description: Cost type.
-        storage:
-          type:
-            - object
-          properties:
-            duration:
-              $ref: '#/components/schemas/Quantity'
-            size:
-              $ref: '#/components/schemas/Quantity'
-          additionalProperties: false
-          description: Details of the storage cost.
-      required:
-        - amount
-        - type
-      additionalProperties: false
-    EventCostInputThirdParty:
-      type:
-        - object
-      properties:
-        amount:
-          $ref: '#/components/schemas/EventCostAmount'
-        type:
-          type:
-            - string
-          enum:
-            - thirdParty
-          description: Cost type.
-        thirdParty:
-          type:
-            - object
-          properties:
-            description:
-              type:
-                - string
-                - 'null'
-              description: What the resource represents.
-            vendor:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: Who you paid, such as `twilio`.
-          additionalProperties: false
-          description: Details of the thirdParty cost.
-      required:
-        - amount
-        - type
-      additionalProperties: false
-    EventCostInputHuman:
-      type:
-        - object
-      properties:
-        amount:
-          $ref: '#/components/schemas/EventCostAmount'
-        type:
-          type:
-            - string
-          enum:
-            - human
-          description: Cost type.
-        human:
-          type:
-            - object
-          properties:
-            duration:
-              $ref: '#/components/schemas/Quantity'
-            role:
-              type:
-                - string
-              minLength: 1
-              maxLength: 255
-              description: Who did the work, such as `support_agent`.
-          additionalProperties: false
-          description: Details of the human cost.
-      required:
-        - amount
-        - type
-      additionalProperties: false
-    EventCostInputOther:
-      type:
-        - object
-      properties:
-        amount:
-          $ref: '#/components/schemas/EventCostAmount'
-        type:
-          type:
-            - string
-          enum:
-            - other
-          description: Cost type.
-        other:
-          type:
-            - object
-          properties:
-            description:
-              type:
-                - string
-                - 'null'
-              description: What the resource represents.
-          additionalProperties: false
-          description: Details of the other cost.
-      required:
-        - amount
-        - type
-      additionalProperties: false
     EventBatchItemIngested:
       type:
         - object
@@ -37511,9 +37221,10 @@ components:
         dedupeKey:
           type:
             - string
+            - 'null'
           minLength: 1
           maxLength: 255
-          description: The item's `dedupeKey`, as sent.
+          description: The item's `dedupeKey`, as sent. Null when the item sent none, or one that isn't a valid key.
         error:
           $ref: '#/components/schemas/PublicError'
         index:

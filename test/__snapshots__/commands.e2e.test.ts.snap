@@ -13754,7 +13754,7 @@ exports[`the CLI's commands > paid events create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"cost":{"k":"v","n":1},"creditHold":"v_credit-hold","customer":"v_customer","customerUnit":"v_customer-unit","dedupeKey":"v_dedupe-key","eventName":"v_event-name","payload":{"k":"v","n":1},"product":"v_product","timestamp":"v_timestamp"}",
+      "body": "{"customer":"v_customer","customerUnit":"v_customer-unit","dedupeKey":"v_dedupe-key","eventName":"v_event-name","payload":{"k":"v","n":1},"product":"v_product","timestamp":"v_timestamp"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -13824,12 +13824,6 @@ Body:
                            Meters and usage prices select events by it.
   --product <value>        Required. The product the event is for: a \`prod_\` ID
                            or your external ID. An archived product is accepted.
-  --cost <json>            Cost lines for the event. Not accepted yet: an event
-                           that sends it is refused with \`invalid_request\`.
-                           JSON, or set its fields with -d.
-  --credit-hold <value>    The \`hold_\` ID of a credit hold the event settles.
-                           Not accepted yet: an event that sends it is refused
-                           with \`invalid_request\`.
   --customer-unit <value>  The customer's unit the event is for: a \`cu_\` ID, the
                            unit's \`externalId\` or an alias that points at it. It
                            must belong to \`customer\`; a deleted unit is
@@ -13842,8 +13836,8 @@ Body:
                            it, unless it is the customer's root: a deleted root
                            still takes the event, because the legacy API can
                            delete a live customer's root.
-  --payload <json>         Your event data. Keys Paid writes, and \`costData\` and
-                           \`total_cost\` (costs go in \`cost\`), are refused with
+  --payload <json>         Your event data. Keys Paid writes, and the cost keys
+                           \`costData\` and \`total_cost\`, are refused with
                            \`invalid_request\`: the top-level keys \`_derived\`,
                            \`_dims\`, \`_billing\`, \`historicalTimestamp\`,
                            \`costData\` and \`total_cost\`; \`rawExternalCustomerId\`
@@ -13862,35 +13856,8 @@ More ways to send the body:
   --file <path>            Read the JSON body from a file
   --stdin                  Read the JSON body from stdin
 
-Nested fields (set with -d):
-  cost[][amount]                            object
-  cost[][amount][amount]                    string
-  cost[][amount][currency]                  string
-  cost[][compute]                           object
-  cost[][compute][duration]                 object
-  cost[][compute][duration][unit]           string
-  cost[][compute][duration][value]          string
-  cost[][compute][instanceType]             string
-  cost[][compute][resource]                 string
-  cost[][human]                             object
-  cost[][human][duration]                   object
-  cost[][human][duration][unit]             string
-  cost[][human][duration][value]            string
-  cost[][human][role]                       string
-  cost[][inference]                         object
-  cost[][inference][cacheCreationInputTokens]  integer
-  cost[][inference][cacheReadInputTokens]   integer
-  cost[][inference][inputTokens]            integer
-  cost[][inference][model]                  string
-  cost[][inference][operation]              string
-  cost[][inference][outputTokens]           integer
-  cost[][inference][provider]               string
-  cost[][inference][reasoningOutputTokens]  integer
-  cost[][inference][responseModel]          string
-  … 13 more: paid describe events create
-
 Example:
-  $ paid events create --customer … --dedupe-key … --event-name … --product … -d cost[][amount]=…
+  $ paid events create --customer … --dedupe-key … --event-name … --product …
 
 paid describe events create shows the full schema.
 ",
@@ -14139,7 +14106,8 @@ Options:
 
 Body:
   --events <json>          Required. Up to 500 events, each with the same fields
-                           as a single create. JSON, or set its fields with -d.
+                           as a single create. An event that fails validation
+                           fails alone. JSON, or set its fields with -d.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
@@ -14148,34 +14116,16 @@ More ways to send the body:
   --stdin                  Read the JSON body from stdin
 
 Nested fields (set with -d):
-  events[][cost]                            list<object>
-  events[][cost[]]                          one of: EventCostInputInference, EventCostInputCompute, EventCostInputStorage, EventCostInputThirdParty, EventCostInputHuman, EventCostInputOther | object
-  events[][cost[]][amount]                  object
-  events[][cost[]][amount][amount]          string
-  events[][cost[]][amount][currency]        string
-  events[][cost[]][compute]                 object
-  events[][cost[]][compute][duration]       object
-  events[][cost[]][compute][duration][unit]  string
-  events[][cost[]][compute][duration][value]  string
-  events[][cost[]][compute][instanceType]   string
-  events[][cost[]][compute][resource]       string
-  events[][cost[]][human]                   object
-  events[][cost[]][human][duration]         object
-  events[][cost[]][human][duration][unit]   string
-  events[][cost[]][human][duration][value]  string
-  events[][cost[]][human][role]             string
-  events[][cost[]][inference]               object
-  events[][cost[]][inference][cacheCreationInputTokens]  integer
-  events[][cost[]][inference][cacheReadInputTokens]  integer
-  events[][cost[]][inference][inputTokens]  integer
-  events[][cost[]][inference][model]        string
-  events[][cost[]][inference][operation]    string
-  events[][cost[]][inference][outputTokens]  integer
-  events[][cost[]][inference][provider]     string
-  … 23 more: paid describe events create-batch
+  events[][customer]      string
+  events[][customerUnit]  string
+  events[][dedupeKey]     string
+  events[][eventName]     string
+  events[][payload]       object
+  events[][product]       string
+  events[][timestamp]     string (date-time)
 
 Example:
-  $ paid events create-batch --events '{…}' -d events[][cost]=…
+  $ paid events create-batch --events '{…}' -d events[][customer]=…
 
 paid describe events create-batch shows the full schema.
 ",
