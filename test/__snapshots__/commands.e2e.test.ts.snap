@@ -27631,7 +27631,7 @@ Body:
   --payment-terms <value>                   One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
   --purchase-order-reference <value>        Purchase order number printed on invoices generated from this order.
   --show-bank-details [true|false]          Whether the order's invoices include your account's payment instructions. Omitted, the order takes your account's default setting. The customer's virtual bank account is set separately, by showVirtualBankAccount.
-  --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting.
+  --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting. Needs virtual bank accounts enabled for your organization (\`403 FEATURE_NOT_ENABLED\` otherwise).
   --start-date <value>                      (date-time)
   --subscription-terms <number>             integer
 
@@ -28608,7 +28608,7 @@ Body:
   --payment-terms <value>                   One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
   --purchase-order-reference <value>        Purchase order number printed on invoices generated from this order.
   --show-bank-details [true|false]          Whether the order's invoices include your account's payment instructions. Omitted, the setting is unchanged. The customer's virtual bank account is set separately, by showVirtualBankAccount.
-  --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged.
+  --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged. Needs virtual bank accounts enabled for your organization (\`403 FEATURE_NOT_ENABLED\` otherwise).
   --start-date <value>                      (date-time)
   --subscription-terms <number>             integer
 

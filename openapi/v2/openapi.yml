@@ -5413,7 +5413,7 @@ components:
         showVirtualBankAccount:
           type:
             - boolean
-          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting.
+          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
         lines:
           type:
             - array
@@ -5536,7 +5536,7 @@ components:
           type:
             - boolean
             - 'null'
-          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Null means the account's default setting applies.
+          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Null means the account's default setting applies. Present only for organizations with virtual bank accounts enabled.
         autoPostInvoices:
           type:
             - boolean
@@ -5588,7 +5588,6 @@ components:
         - metadata
         - showPaymentLink
         - showBankDetails
-        - showVirtualBankAccount
         - autoPostInvoices
         - autoSendBillingEmails
         - autoSendPaymentEmails
@@ -5679,7 +5678,7 @@ components:
         showVirtualBankAccount:
           type:
             - boolean
-          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged.
+          description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
         purchaseOrderReference:
           type:
             - string
@@ -19243,7 +19242,7 @@ paths:
         - write:customers
   /customers/{id}/funding-instructions:
     get:
-      description: Returns the virtual bank account (Stripe funding instructions) a customer can pay by bank transfer into, by Paid display ID.
+      description: Returns the virtual bank account (Stripe funding instructions) a customer can pay by bank transfer into, by Paid display ID. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
       summary: Get customer virtual bank account
       tags:
         - customers
@@ -19299,7 +19298,7 @@ paths:
       x-paid-required-scopes:
         - read:billing
     post:
-      description: Creates a dedicated virtual bank account for the customer to pay invoices by bank transfer, by Paid display ID. Returns the existing account if one already exists for the currency. Requires a live-mode organization with Stripe connected and Bank Transfers enabled on the Stripe account.
+      description: Creates a dedicated virtual bank account for the customer to pay invoices by bank transfer, by Paid display ID. Returns the existing account if one already exists for the currency. Requires a live-mode organization with Stripe connected and Bank Transfers enabled on the Stripe account. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
       summary: Create customer virtual bank account
       tags:
         - customers
@@ -19366,7 +19365,7 @@ paths:
         - write:billing
   /customers/external/{externalId}/funding-instructions:
     get:
-      description: Returns the virtual bank account (Stripe funding instructions) a customer can pay by bank transfer into, by your external ID.
+      description: Returns the virtual bank account (Stripe funding instructions) a customer can pay by bank transfer into, by your external ID. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
       summary: Get customer virtual bank account
       tags:
         - customers
@@ -19420,7 +19419,7 @@ paths:
       x-paid-required-scopes:
         - read:billing
     post:
-      description: Creates a dedicated virtual bank account for the customer to pay invoices by bank transfer, by your external ID. Returns the existing account if one already exists for the currency. Requires a live-mode organization with Stripe connected and Bank Transfers enabled on the Stripe account.
+      description: Creates a dedicated virtual bank account for the customer to pay invoices by bank transfer, by your external ID. Returns the existing account if one already exists for the currency. Requires a live-mode organization with Stripe connected and Bank Transfers enabled on the Stripe account. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
       summary: Create customer virtual bank account
       tags:
         - customers
