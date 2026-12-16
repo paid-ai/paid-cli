@@ -1021,8 +1021,8 @@ Options:
                            PAID_API_VERSION, then the version this CLI was built
                            for
   --beta <name=vN>         Add a beta to a /v1 request (Paid-Beta), e.g.
-                           customers=v1 from "paid betas list". Beta commands
-                           send their own. Repeatable
+                           meters=v1 from "paid betas list". Beta commands send
+                           their own. Repeatable
   --env <name>             Environment profile, e.g. sandbox or production
   --region <region>        Paid region: us or eu (or PAID_REGION). Defaults to
                            your organization's
@@ -1039,6 +1039,7 @@ Account:
                            a list
   whoami                   Show the account, organization and API in use
   logout                   Sign out on this machine
+  update [options]         Update the CLI to the latest version
   profile                  Show and switch saved profiles
   help [command]           Show help for a command
 
@@ -1086,11 +1087,11 @@ Legacy API:
 
 Examples:
   $ paid login                                 Sign in with your browser
-  $ paid betas list                            A /v1 command, as JSON
-  $ paid legacy customer list -p               Customers, as a table
-  $ paid legacy customer get cus_…             One customer
-  $ paid legacy customer create --name "Acme"  A new customer
-  $ paid legacy customer create --help         Every field it takes
+  $ paid customers list                        Customers, as JSON
+  $ paid customers list -p                     Customers, as a table
+  $ paid customers retrieve cus_…              One customer
+  $ paid customers create --name "Acme"        A new customer
+  $ paid customers create --help               Every field it takes
 
 Results are JSON. paid whoami shows what's in use.
 ",
@@ -1164,8 +1165,8 @@ Options:
                            PAID_API_VERSION, then the version this CLI was built
                            for
   --beta <name=vN>         Add a beta to a /v1 request (Paid-Beta), e.g.
-                           customers=v1 from "paid betas list". Beta commands
-                           send their own. Repeatable
+                           meters=v1 from "paid betas list". Beta commands send
+                           their own. Repeatable
   --env <name>             Environment profile, e.g. sandbox or production
   --region <region>        Paid region: us or eu (or PAID_REGION). Defaults to
                            your organization's
@@ -1182,6 +1183,7 @@ Account:
                            a list
   whoami                   Show the account, organization and API in use
   logout                   Sign out on this machine
+  update [options]         Update the CLI to the latest version
   profile                  Show and switch saved profiles
   help [command]           Show help for a command
 
@@ -1229,11 +1231,11 @@ Legacy API:
 
 Examples:
   $ paid login                                 Sign in with your browser
-  $ paid betas list                            A /v1 command, as JSON
-  $ paid legacy customer list -p               Customers, as a table
-  $ paid legacy customer get cus_…             One customer
-  $ paid legacy customer create --name "Acme"  A new customer
-  $ paid legacy customer create --help         Every field it takes
+  $ paid customers list                        Customers, as JSON
+  $ paid customers list -p                     Customers, as a table
+  $ paid customers retrieve cus_…              One customer
+  $ paid customers create --name "Acme"        A new customer
+  $ paid customers create --help               Every field it takes
 
 Results are JSON. paid whoami shows what's in use.
 ",

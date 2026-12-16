@@ -24,6 +24,7 @@ pub enum Action {
     Switch,
     Whoami,
     Logout,
+    Update,
     Init,
     Profile,
     ProfileSwitch,
@@ -108,7 +109,7 @@ pub fn build(manifest: &OperationManifest) -> PaidCmd {
     root.options.push(
         Opt::new(
             "--beta <name=vN>",
-            "Add a beta to a /v1 request (Paid-Beta), e.g. customers=v1 from \"paid betas list\". Beta commands send their own. Repeatable",
+            "Add a beta to a /v1 request (Paid-Beta), e.g. meters=v1 from \"paid betas list\". Beta commands send their own. Repeatable",
         )
         .repeatable(),
     );
@@ -180,6 +181,17 @@ pub fn build(manifest: &OperationManifest) -> PaidCmd {
         cmd.action = Some(action);
         root.commands.push(cmd);
     }
+
+    let mut update = grouped(
+        command("update", "Update the CLI to the latest version"),
+        "Account:",
+    );
+    update.options.push(Opt::new(
+        "--check",
+        "Say whether there's a new version, without installing it",
+    ));
+    update.action = Some(Action::Update);
+    root.commands.push(update);
 
     let mut init = command("init", "Same as paid login -i");
     init.hidden = true;
@@ -587,14 +599,11 @@ pub fn root_footer(theme: &Theme) -> String {
         String::new(),
         theme.heading("Examples:"),
         example("paid login", "Sign in with your browser"),
-        example("paid betas list", "A /v1 command, as JSON"),
-        example("paid legacy customer list -p", "Customers, as a table"),
-        example("paid legacy customer get cus_…", "One customer"),
-        example(
-            "paid legacy customer create --name \"Acme\"",
-            "A new customer",
-        ),
-        example("paid legacy customer create --help", "Every field it takes"),
+        example("paid customers list", "Customers, as JSON"),
+        example("paid customers list -p", "Customers, as a table"),
+        example("paid customers retrieve cus_…", "One customer"),
+        example("paid customers create --name \"Acme\"", "A new customer"),
+        example("paid customers create --help", "Every field it takes"),
         String::new(),
         theme.muted("Results are JSON. paid whoami shows what's in use."),
     ]

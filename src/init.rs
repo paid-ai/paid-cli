@@ -358,15 +358,15 @@ Use the Paid CLI as the source of truth while wiring this project to Paid. Prefe
 Tasks:
 1. Run `paid profile` and confirm the active profile is `{env_name} ({env_type})` with API URL `{base_url}`. Use the existing CLI profile or `PAID_API_KEY`. Do not ask the user to paste secrets into chat, and do not commit secrets.
 2. Inspect the project and identify the runtime, package manager, AI SDK or agent framework, and the code paths that deliver customer value.
-3. Discover command shapes from the CLI before creating resources: run `paid --help`, `paid product --help`, `paid customer --help`, `paid signal --help`, and any resource-specific `create --help` commands you need.
+3. Discover command shapes from the CLI before creating resources: run `paid --help`, `paid products --help`, `paid rate-cards --help`, `paid customers --help`, `paid events --help`, and any resource-specific `create --help` commands you need.
 4. Create or verify the sandbox resources in Paid with the CLI. Use stable external IDs and record the IDs returned by Paid:
-   - Products and pricing: first check whether a product already exists using the CLI, then use its pricing attributes to determine which signals to wire; if not, confirm the product to create, have the user multiselect the pricing models, and create them using the CLI.
-   - Customers: create or verify a test customer such as `paid customer create name=\"Acme Test\" externalId=acme-test`.
-   - Signals and costs: create a small test payload with the app's customer attribution and product attribution, then send it with `paid signal create-bulk --file <file>` or `paid cost create-bulk --file <file>`.
+   - Products and pricing: first check whether a product already exists with `paid products list`, then use its rate cards (`paid rate-cards list --product <id>`) to determine which events to wire; if not, confirm the product to create, have the user multiselect the pricing models, and create them using the CLI.
+   - Customers: create or verify a test customer such as `paid customers create --name \"Acme Test\" --external-id acme-test`.
+   - Events and costs: create a small test payload with the app's customer attribution and product attribution, then send events with `paid events create-batch --file <file>` and costs with `paid legacy cost create-bulk --file <file>`.
    - Checkout or portals: if this app needs payment or customer portal flows, create the required Paid resources with the CLI and verify their returned URLs or IDs.
-5. After every create or update, verify state through the CLI with the corresponding list/get command, for example `paid product list`, `paid customer list`, `paid signal --help`, or a resource-specific get command.
+5. After every create or update, verify state through the CLI with the corresponding list/retrieve command, for example `paid products list`, `paid customers list`, `paid events list`, or a resource-specific retrieve command.
 6. Install the appropriate Paid SDK for this project and add configuration so the app reads `PAID_API_KEY` from the local environment. Add only placeholders to example env files.
-7. Wire Paid tracing, signal, cost, checkout, or portal calls into the app using the CLI-created resource IDs or external IDs. Use stable event names and include customer and product attribution whenever they are known.
+7. Wire Paid tracing, event, cost, checkout, or portal calls into the app using the CLI-created resource IDs or external IDs. Use stable event names and include customer and product attribution whenever they are known.
 8. Run the narrowest relevant tests or local smoke test.
 9. Summarize the CLI commands run, Paid resources created or verified, files changed, and concise manual test steps.
 "

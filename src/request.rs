@@ -342,7 +342,7 @@ pub fn build_request(
             .collect();
         if let Some(malformed) = betas.iter().find(|b| !is_beta_entry(b)) {
             bail!(
-                "--beta expects name=vN, the header value \"paid betas list\" shows (for example customers=v1), got \"{malformed}\"."
+                "--beta expects name=vN, the header value \"paid betas list\" shows (for example meters=v1), got \"{malformed}\"."
             );
         }
         let graduated = operation

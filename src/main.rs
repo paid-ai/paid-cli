@@ -17,6 +17,7 @@ mod spec;
 mod tail;
 mod tree;
 mod ui;
+mod update;
 
 use std::io::Write;
 use std::process::ExitCode;
@@ -34,6 +35,10 @@ use crate::ui::{Stream, Theme, color_enabled};
 const VERSION: &str = env!("PAID_CLI_VERSION");
 
 fn main() -> ExitCode {
+    if std::env::var_os(update::BACKGROUND_CHECK).is_some() {
+        update::check_in_background();
+        return ExitCode::SUCCESS;
+    }
     let manifest = match manifest::load() {
         Ok(manifest) => manifest,
         Err(error) => return fail(&error, &Globals::default(), None),
@@ -67,10 +72,14 @@ fn main() -> ExitCode {
             let globals = globals(&values[0]);
             let cmd = at(&root, &path);
             let mut group = None;
-            match run(&manifest, cmd, &path, &values, args, &globals, &mut group) {
+            let code = match run(&manifest, cmd, &path, &values, args, &globals, &mut group) {
                 Ok(()) => ExitCode::SUCCESS,
                 Err(error) => fail(&error, &globals, group.as_deref()),
+            };
+            if !matches!(cmd.action, Some(Action::Update)) {
+                update::notify(globals.json);
             }
+            code
         }
     }
 }
@@ -252,6 +261,7 @@ fn run(
         Action::Switch => account::switch(globals, first_arg(args).as_deref()),
         Action::Whoami => account::whoami(globals, manifest),
         Action::Logout => account::logout(globals),
+        Action::Update => update::run(leaf.contains_key("check")),
         Action::RequestLogsTail => tail::run(manifest, &leaf, globals),
     }
 }

@@ -50,7 +50,7 @@ pub fn config_path() -> PathBuf {
     }
 }
 
-fn home_dir() -> PathBuf {
+pub fn home_dir() -> PathBuf {
     let set = |name: &str| std::env::var_os(name).filter(|value| !value.is_empty());
     let home = if cfg!(windows) {
         set("USERPROFILE").or_else(|| set("HOME"))
