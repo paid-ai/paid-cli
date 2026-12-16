@@ -7931,13 +7931,14 @@ Body:
                                     set its fields with -d.
   --name <value>                    Display name, shown on invoices and value
                                     receipts.
-  --parent <value>                  The customer this one belongs to, such as a
-                                    subsidiary's group: its \`cus_\` ID, your
-                                    \`externalId\` or one of its aliases, or null
-                                    to remove it. One level only: a parent
-                                    cannot have a parent. A child's new orders
-                                    bill the parent unless \`billTo\` says
-                                    otherwise.
+  --parent <value>                  The customer this one belongs to: its \`cus_\`
+                                    ID, your \`externalId\` or one of its aliases,
+                                    or null to remove it. One level only: a
+                                    parent cannot have a parent. Can be set,
+                                    changed or removed only while the customer
+                                    has no order that hasn't ended
+                                    (\`customer_has_active_orders\`): an order
+                                    keeps billing the payer it was created with.
   --phone <value>                   The customer's phone number of record.
   --remove-segments <value>         Segments to take the customer out of, by key
                                     or \`seg_\` ID. One it is not in, or an
