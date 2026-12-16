@@ -364,6 +364,87 @@ paths:
         cursor: $request.cursor
         next_cursor: $response.nextCursor
         results: $response.data
+  /customers/search:
+    post:
+      description: 'Finds customers by conditions on their fields, such as part of a `name`, `email` or `externalId`, with `or` groups, and returns them as the list does: a page, newest first. Every entry of `filters` must hold. Archived customers are left out unless `includeArchived` is `true`. A read, sent as a POST because the conditions are a structured body: it creates nothing and is safe to retry. Use `customers.list` when a list filter is all you need.'
+      summary: Search customers
+      tags:
+        - customers
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `customers=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - customers=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchCustomersRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: searchCustomers
+      x-paid-required-scopes:
+        - customers:read
+      x-paid-stability: public-beta
+      x-paid-beta: customers=v1
+      x-fern-sdk-group-name: customers
+      x-fern-sdk-method-name: search
+      x-fern-idempotent: true
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
   /customers/{customer}:
     get:
       description: Returns one customer, archived or not. `{customer}` takes the customer's `cus_` ID, your `externalId`, or one of its aliases. A value starting `cus_` is tried as a Paid ID first.
@@ -2640,6 +2721,88 @@ paths:
         cursor: $request.cursor
         next_cursor: $response.nextCursor
         results: $response.data
+  /invoices/search:
+    post:
+      description: 'Finds invoices by conditions on their fields, including the billed customer''s current `name` and `email`, a comparison on `amounts.total` or `amounts.remaining`, and `or` groups, and returns them as the list does: a page, newest first. Every entry of `filters` must hold. A customer-scoped key finds only its own customer''s invoices, whatever the filters say. A read, sent as a POST because the conditions are a structured body: it creates nothing and is safe to retry. Use `invoices.list` when a list filter is all you need.'
+      summary: Search invoices
+      tags:
+        - invoices
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `invoices=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - invoices=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchInvoicesRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvoiceList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: searchInvoices
+      x-paid-required-scopes:
+        - invoices:read
+      x-paid-customer-key: true
+      x-paid-stability: public-beta
+      x-paid-beta: invoices=v1
+      x-fern-sdk-group-name: invoices
+      x-fern-sdk-method-name: search
+      x-fern-idempotent: true
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
   /invoices/preview:
     get:
       description: 'Returns what the order''s next invoice would be right now, with its lines inline. Nothing is stored. The order must be active or paused. Rate card fees are previewed when rate card billing is enabled for the seller account. A rate card fee priced in a credit currency is billed only as money overage for usage past the customer''s credit grants, so its preview shows only that overage line, or no line when the grants cover the usage; credit balances are not invoice lines. Money calculation, usageLine, asOf and usageNotIncluded fields also require the seller org’s completed usage line identity backfill in addition to Paid-Beta: invoices=v1 and enrollment; they are omitted until then.'
@@ -4247,6 +4410,93 @@ paths:
       x-fern-sdk-group-name: orders
       x-fern-sdk-method-name: create
       x-fern-idempotent: true
+  /orders/search:
+    post:
+      description: 'Finds orders by conditions on their fields, such as `status`, part of the customer''s name or email, a date range or a metadata value, with `or` groups, and returns them as the list does: a page, newest first, each with all its lines. Every entry of `filters` must hold. A read, sent as a POST because the conditions are a structured body: it creates nothing and is safe to retry. Use `orders.list` when a list filter is all you need.'
+      summary: Search orders
+      tags:
+        - orders
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `orders=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - orders=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchOrdersRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: searchOrders
+      x-paid-required-scopes:
+        - orders:read
+      x-paid-stability: public-beta
+      x-paid-beta: orders=v1
+      x-fern-sdk-group-name: orders
+      x-fern-sdk-method-name: search
+      x-fern-idempotent: true
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
   /orders/{order}:
     get:
       description: Returns one order in any status, with all its lines, ended ones included. `{order}` takes the order's `ord_` ID.
@@ -5599,6 +5849,87 @@ paths:
       x-paid-beta: products=v1
       x-fern-sdk-group-name: products
       x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /products/search:
+    post:
+      description: 'Finds products by conditions on their fields, such as part of a `name`, `productCode` or `description`, with `or` groups, and returns them as the list does: a page, newest first. Every entry of `filters` must hold. Archived products are left out unless `includeArchived` is `true`. A read, sent as a POST because the conditions are a structured body: it creates nothing and is safe to retry. Use `products.list` when a list filter is all you need.'
+      summary: Search products
+      tags:
+        - products
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `products=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - products=v1
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchProductsRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: searchProducts
+      x-paid-required-scopes:
+        - products:read
+      x-paid-stability: public-beta
+      x-paid-beta: products=v1
+      x-fern-sdk-group-name: products
+      x-fern-sdk-method-name: search
+      x-fern-idempotent: true
       x-fern-pagination:
         cursor: $request.cursor
         next_cursor: $response.nextCursor
@@ -16859,6 +17190,156 @@ components:
         - nextCursor
       title: CustomerList
       description: A page of a list, newest first.
+    SearchCustomersCondition:
+      type:
+        - object
+      properties:
+        field:
+          description: |-
+            The field to compare, with the operators it takes:
+            - `name` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The customer's `name`. Every operator ignores case.
+            - `legalName` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The customer's `legalName`. Every operator ignores case. A customer whose `legalName` is null has none.
+            - `email` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The billing `email`. Every operator ignores case; `eq` and `in` match as the list's filter does. A customer with no email has none.
+            - `externalId` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): Your `externalId` for the customer. Every operator ignores case; `eq` and `in` match as the list's filter does. Aliases aren't matched. A customer whose `externalId` is null has none.
+            - `parent` (`eq`, `ne`, `in`, `notIn`): The parent customer: its `cus_` ID, your `externalId` or one of its aliases, as the list's filter takes it. A value that names nothing is refused with `reference_not_found` before the search runs. A customer with no parent has none.
+            - `segments` (`eq`, `in`): The customer's `segments`: `eq` matches customers in the segment named, `in` customers in any of those listed. A value is a segment's key or its `seg_` ID, as the list's `segment` filter takes it (a value starting `seg_` is tried as an ID first). A value that names nothing is refused with `reference_not_found` before the search runs. An archived segment has no customers, so it matches none. A customer in no segment matches no condition. A search naming `segments` needs `Paid-Beta: segments=v1` as well as `customers=v1`, as the list's `segment` filter does, and can name at most 1,000 different values.
+            - `createdAt` (`gt`, `gte`, `lt`, `lte`): When the customer was created.
+            - `updatedAt` (`gt`, `gte`, `lt`, `lte`): When the customer was last changed.
+            - `metadata.<key>` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The value stored under `<key>` in the object's `metadata`, everything after `metadata.` taken whole as the key (dots included, up to 255 characters, no NUL). Only a value stored as a string counts: a number or boolean saved through the legacy API has no value for search, even where the object returns it as a string. `eq`, `ne`, `in` and `notIn` compare exactly, case included.
+          example: name
+          type: string
+          anyOf:
+            - type: string
+              enum:
+                - name
+                - legalName
+                - email
+                - externalId
+                - parent
+                - segments
+                - createdAt
+                - updatedAt
+              description: A field of the resource.
+            - type: string
+              pattern: ^metadata\.[^\u0000]{1,255}$
+              description: A key of the object's `metadata`.
+        op:
+          type: string
+          description: How to compare. `eq` and `ne` take one value, `in` and `notIn` a list. `gt`, `gte`, `lt` and `lte` compare a number or a timestamp with one value. `startsWith` matches the start of a text field's value and `contains` any part of it, both ignoring case, with one value; `contains` needs at least 3 characters. Each field takes only the operators listed against it. A field with no value (null on the object returned) matches no condition, `ne` and `notIn` included.
+          enum:
+            - eq
+            - ne
+            - in
+            - notIn
+            - gt
+            - gte
+            - lt
+            - lte
+            - startsWith
+            - contains
+          example: startsWith
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+          minItems: 1
+          maxItems: 100
+          description: The values to compare with, as strings, 1 to 100 of 1 to 500 characters each, without the NUL character; exactly one for every operator but `in` and `notIn`. An amount is an optional `-` and 1 to 18 digits of minor units (`"100000"`), a timestamp ISO 8601 UTC ending in `Z` with at most 3 fractional-second digits, a boolean `"true"` or `"false"`, a currency a lowercase ISO 4217 code.
+          example:
+            - north
+      additionalProperties: false
+      required:
+        - field
+        - op
+        - values
+      title: SearchCustomersCondition
+      description: One condition on a field of the customers searched.
+      example:
+        field: name
+        op: startsWith
+        values:
+          - north
+    SearchCustomersGroup:
+      type:
+        - object
+      properties:
+        or:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/SearchCustomersCondition'
+          minItems: 1
+          maxItems: 10
+          description: 1 to 10 conditions, at least one of which must hold. Groups don't nest.
+      required:
+        - or
+      additionalProperties: false
+      title: SearchCustomersGroup
+      description: Conditions of which at least one must hold. A group holds conditions only, never another group.
+      example:
+        or:
+          - field: name
+            op: startsWith
+            values:
+              - north
+    SearchCustomersRequest:
+      type:
+        - object
+      properties:
+        cursor:
+          type:
+            - string
+            - 'null'
+          description: The `nextCursor` of the previous page, sent with the same `filters`. Leave it out, or send null, for the first page.
+          example: null
+        filters:
+          type:
+            - array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/SearchCustomersCondition'
+              - $ref: '#/components/schemas/SearchCustomersGroup'
+            description: A condition, or an `or` group of conditions of which at least one must hold. An entry with an `or` key is a group.
+          maxItems: 20
+          description: 'Up to 20 entries, every one of which must hold: a condition `{ field, op, values }`, or a group `{ "or": [conditions] }` that holds when at least one of its conditions does. Leave it out, or send `[]`, to match every object, as the list does.'
+        includeArchived:
+          type:
+            - boolean
+          description: '`true` to include archived objects. `false`, or leaving it out, leaves them out, as the list does.'
+          example: false
+        limit:
+          default: 10
+          type:
+            - integer
+          minimum: 1
+          maximum: 100
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          example: 20
+      additionalProperties: false
+      title: SearchCustomersRequest
+      description: Which customers to find, and which page of them.
+      example:
+        filters:
+          - field: createdAt
+            op: gte
+            values:
+              - '2026-01-01T00:00:00Z'
+          - or:
+              - field: name
+                op: contains
+                values:
+                  - northwind
+              - field: email
+                op: contains
+                values:
+                  - northwind
+              - field: externalId
+                op: eq
+                values:
+                  - northwind
+        limit: 20
     UpdateCustomerRequest:
       type:
         - object
@@ -18258,6 +18739,169 @@ components:
         - nextCursor
       title: InvoiceList
       description: A page of a list, newest first.
+    SearchInvoicesCondition:
+      type:
+        - object
+      properties:
+        field:
+          description: |-
+            The field to compare, with the operators it takes:
+            - `customer` (`eq`, `ne`, `in`, `notIn`): The customer billed: its `cus_` ID, your `externalId` or one of its aliases, as the list's filter takes it. A value that names nothing is refused with `reference_not_found` before the search runs. Invoices of archived customers are included.
+            - `customer.name` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The billed customer's `name` as it is now, not when the invoice was issued. Every operator ignores case.
+            - `customer.email` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The billed customer's `email` as it is now. Every operator ignores case. A customer with no email has none.
+            - `order` (`eq`, `ne`, `in`, `notIn`): The `ord_` order the invoice bills, by its `ord_` ID only, as the list's filter takes it. A value that names nothing is refused with `reference_not_found` before the search runs. Manual invoices have none, so no `order` condition matches them.
+            - `status` (`eq`, `ne`, `in`, `notIn`): The invoice's `status`: `building`, `draft`, `finalized`, `uncollectible`, `voided`.
+            - `paymentStatus` (`eq`, `ne`, `in`, `notIn`): The invoice's `paymentStatus`: `unpaid`, `partiallyPaid`, `paid`. Drafts and voided invoices have none.
+            - `overdue` (`eq`): The invoice's `overdue`, as the returned invoice has it at the time of the request: `true` matches overdue invoices, `false` every other, a finalized unpaid invoice with no `dueAt` included (where the list's `overdue=false` leaves those out).
+            - `source` (`eq`, `ne`, `in`, `notIn`): How the invoice was made: `order`, `manual`.
+            - `currency` (`eq`, `ne`, `in`, `notIn`): The `currency`: a lowercase ISO 4217 code, checked as the list's filter checks it.
+            - `number` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The legal `number`. `eq`, `ne`, `in` and `notIn` compare exactly, case included, as the list's filter does. Drafts have none.
+            - `purchaseOrderNumber` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The `purchaseOrderNumber`. `eq`, `ne`, `in` and `notIn` compare exactly, case included, as the list's filter does. An invoice without one has none.
+            - `issuedAt` (`gt`, `gte`, `lt`, `lte`): The returned invoice's `issuedAt`: when it was finalized, read as the invoice returns it. Drafts have none. The list's `issuedAt[gte]` and `issuedAt[lt]` read only the posting date, so an issued invoice without one is found by search but not by the list.
+            - `dueAt` (`gt`, `gte`, `lt`, `lte`): When payment is due. An invoice without one has none.
+            - `amounts.total` (`eq`, `ne`, `gt`, `gte`, `lt`, `lte`): `amounts.total`, in minor units of the invoice's `currency`. Compare it within one currency.
+            - `amounts.remaining` (`eq`, `ne`, `gt`, `gte`, `lt`, `lte`): `amounts.remaining`, what's still owed, in minor units of the invoice's `currency`.
+            - `createdAt` (`gt`, `gte`, `lt`, `lte`): When the invoice was created.
+            - `updatedAt` (`gt`, `gte`, `lt`, `lte`): When the invoice was last changed.
+            - `metadata.<key>` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The value stored under `<key>` in the object's `metadata`, everything after `metadata.` taken whole as the key (dots included, up to 255 characters, no NUL). Only a value stored as a string counts: a number or boolean saved through the legacy API has no value for search, even where the object returns it as a string. `eq`, `ne`, `in` and `notIn` compare exactly, case included.
+          example: status
+          type: string
+          anyOf:
+            - type: string
+              enum:
+                - customer
+                - customer.name
+                - customer.email
+                - order
+                - status
+                - paymentStatus
+                - overdue
+                - source
+                - currency
+                - number
+                - purchaseOrderNumber
+                - issuedAt
+                - dueAt
+                - amounts.total
+                - amounts.remaining
+                - createdAt
+                - updatedAt
+              description: A field of the resource.
+            - type: string
+              pattern: ^metadata\.[^\u0000]{1,255}$
+              description: A key of the object's `metadata`.
+        op:
+          type: string
+          description: How to compare. `eq` and `ne` take one value, `in` and `notIn` a list. `gt`, `gte`, `lt` and `lte` compare a number or a timestamp with one value. `startsWith` matches the start of a text field's value and `contains` any part of it, both ignoring case, with one value; `contains` needs at least 3 characters. Each field takes only the operators listed against it. A field with no value (null on the object returned) matches no condition, `ne` and `notIn` included.
+          enum:
+            - eq
+            - ne
+            - in
+            - notIn
+            - gt
+            - gte
+            - lt
+            - lte
+            - startsWith
+            - contains
+          example: eq
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+          minItems: 1
+          maxItems: 100
+          description: The values to compare with, as strings, 1 to 100 of 1 to 500 characters each, without the NUL character; exactly one for every operator but `in` and `notIn`. An amount is an optional `-` and 1 to 18 digits of minor units (`"100000"`), a timestamp ISO 8601 UTC ending in `Z` with at most 3 fractional-second digits, a boolean `"true"` or `"false"`, a currency a lowercase ISO 4217 code.
+          example:
+            - finalized
+      additionalProperties: false
+      required:
+        - field
+        - op
+        - values
+      title: SearchInvoicesCondition
+      description: One condition on a field of the invoices searched.
+      example:
+        field: status
+        op: eq
+        values:
+          - finalized
+    SearchInvoicesGroup:
+      type:
+        - object
+      properties:
+        or:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/SearchInvoicesCondition'
+          minItems: 1
+          maxItems: 10
+          description: 1 to 10 conditions, at least one of which must hold. Groups don't nest.
+      required:
+        - or
+      additionalProperties: false
+      title: SearchInvoicesGroup
+      description: Conditions of which at least one must hold. A group holds conditions only, never another group.
+      example:
+        or:
+          - field: status
+            op: eq
+            values:
+              - finalized
+    SearchInvoicesRequest:
+      type:
+        - object
+      properties:
+        cursor:
+          type:
+            - string
+            - 'null'
+          description: The `nextCursor` of the previous page, sent with the same `filters`. Leave it out, or send null, for the first page.
+          example: null
+        filters:
+          type:
+            - array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/SearchInvoicesCondition'
+              - $ref: '#/components/schemas/SearchInvoicesGroup'
+            description: A condition, or an `or` group of conditions of which at least one must hold. An entry with an `or` key is a group.
+          maxItems: 20
+          description: 'Up to 20 entries, every one of which must hold: a condition `{ field, op, values }`, or a group `{ "or": [conditions] }` that holds when at least one of its conditions does. Leave it out, or send `[]`, to match every object, as the list does.'
+        limit:
+          default: 10
+          type:
+            - integer
+          minimum: 1
+          maximum: 100
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          example: 20
+      additionalProperties: false
+      title: SearchInvoicesRequest
+      description: Which invoices to find, and which page of them.
+      example:
+        filters:
+          - field: status
+            op: eq
+            values:
+              - finalized
+          - field: amounts.total
+            op: gte
+            values:
+              - '100000'
+          - or:
+              - field: customer.name
+                op: contains
+                values:
+                  - northwind
+              - field: customer.email
+                op: contains
+                values:
+                  - northwind
+        limit: 20
     InvoiceMoneyPeriod:
       type:
         - object
@@ -21146,6 +21790,163 @@ components:
         - nextCursor
       title: OrderList
       description: A page of a list, newest first.
+    SearchOrdersCondition:
+      type:
+        - object
+      properties:
+        field:
+          description: |-
+            The field to compare, with the operators it takes:
+            - `customer` (`eq`, `ne`, `in`, `notIn`): The customer the order is for: its `cus_` ID, your `externalId` or one of its aliases, as the list's filter takes it. A value that names nothing is refused with `reference_not_found` before the search runs. Orders of archived customers are included.
+            - `billTo` (`eq`, `ne`, `in`, `notIn`): The customer who pays for the order, as the returned order's `billTo`: its `cus_` ID, your `externalId` or one of its aliases, as the list's filter takes it. A value that names nothing is refused with `reference_not_found` before the search runs.
+            - `customer.name` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The order's customer's `name` as it is now. Every operator ignores case.
+            - `customer.email` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The order's customer's `email` as it is now. Every operator ignores case. A customer with no email has none.
+            - `status` (`eq`, `ne`, `in`, `notIn`): The order's `status`, as the returned order has it at the time of the request: `draft`, `activating`, `active`, `paused`, `ended`.
+            - `externalId` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): Your `externalId` for the order. `eq`, `ne`, `in` and `notIn` compare exactly, case included. An order whose `externalId` is null has none.
+            - `name` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The order's `name`, as the returned order has it: one saved with no name is named by its `ord_` ID. Every operator ignores case.
+            - `purchaseOrderNumber` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The `purchaseOrderNumber`. `eq`, `ne`, `in` and `notIn` compare exactly, case included. An order without one has none.
+            - `currency` (`eq`, `ne`, `in`, `notIn`): The order's `currency`: a lowercase ISO 4217 code.
+            - `startsAt` (`gt`, `gte`, `lt`, `lte`): When the order starts.
+            - `endsAt` (`gt`, `gte`, `lt`, `lte`): When the order ends. An order with no end date has none.
+            - `activatedAt` (`gt`, `gte`, `lt`, `lte`): When the order last became active. A draft has none, and neither has an order activated before Paid recorded the time.
+            - `createdAt` (`gt`, `gte`, `lt`, `lte`): When the order was created.
+            - `updatedAt` (`gt`, `gte`, `lt`, `lte`): When the order was last changed.
+            - `metadata.<key>` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The value stored under `<key>` in the object's `metadata`, everything after `metadata.` taken whole as the key (dots included, up to 255 characters, no NUL). Only a value stored as a string counts: a number or boolean saved through the legacy API has no value for search, even where the object returns it as a string. `eq`, `ne`, `in` and `notIn` compare exactly, case included.
+          example: status
+          type: string
+          anyOf:
+            - type: string
+              enum:
+                - customer
+                - billTo
+                - customer.name
+                - customer.email
+                - status
+                - externalId
+                - name
+                - purchaseOrderNumber
+                - currency
+                - startsAt
+                - endsAt
+                - activatedAt
+                - createdAt
+                - updatedAt
+              description: A field of the resource.
+            - type: string
+              pattern: ^metadata\.[^\u0000]{1,255}$
+              description: A key of the object's `metadata`.
+        op:
+          type: string
+          description: How to compare. `eq` and `ne` take one value, `in` and `notIn` a list. `gt`, `gte`, `lt` and `lte` compare a number or a timestamp with one value. `startsWith` matches the start of a text field's value and `contains` any part of it, both ignoring case, with one value; `contains` needs at least 3 characters. Each field takes only the operators listed against it. A field with no value (null on the object returned) matches no condition, `ne` and `notIn` included.
+          enum:
+            - eq
+            - ne
+            - in
+            - notIn
+            - gt
+            - gte
+            - lt
+            - lte
+            - startsWith
+            - contains
+          example: eq
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+          minItems: 1
+          maxItems: 100
+          description: The values to compare with, as strings, 1 to 100 of 1 to 500 characters each, without the NUL character; exactly one for every operator but `in` and `notIn`. An amount is an optional `-` and 1 to 18 digits of minor units (`"100000"`), a timestamp ISO 8601 UTC ending in `Z` with at most 3 fractional-second digits, a boolean `"true"` or `"false"`, a currency a lowercase ISO 4217 code.
+          example:
+            - active
+      additionalProperties: false
+      required:
+        - field
+        - op
+        - values
+      title: SearchOrdersCondition
+      description: One condition on a field of the orders searched.
+      example:
+        field: status
+        op: eq
+        values:
+          - active
+    SearchOrdersGroup:
+      type:
+        - object
+      properties:
+        or:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/SearchOrdersCondition'
+          minItems: 1
+          maxItems: 10
+          description: 1 to 10 conditions, at least one of which must hold. Groups don't nest.
+      required:
+        - or
+      additionalProperties: false
+      title: SearchOrdersGroup
+      description: Conditions of which at least one must hold. A group holds conditions only, never another group.
+      example:
+        or:
+          - field: status
+            op: eq
+            values:
+              - active
+    SearchOrdersRequest:
+      type:
+        - object
+      properties:
+        cursor:
+          type:
+            - string
+            - 'null'
+          description: The `nextCursor` of the previous page, sent with the same `filters`. Leave it out, or send null, for the first page.
+          example: null
+        filters:
+          type:
+            - array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/SearchOrdersCondition'
+              - $ref: '#/components/schemas/SearchOrdersGroup'
+            description: A condition, or an `or` group of conditions of which at least one must hold. An entry with an `or` key is a group.
+          maxItems: 20
+          description: 'Up to 20 entries, every one of which must hold: a condition `{ field, op, values }`, or a group `{ "or": [conditions] }` that holds when at least one of its conditions does. Leave it out, or send `[]`, to match every object, as the list does.'
+        limit:
+          default: 10
+          type:
+            - integer
+          minimum: 1
+          maximum: 100
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          example: 20
+      additionalProperties: false
+      title: SearchOrdersRequest
+      description: Which orders to find, and which page of them.
+      example:
+        filters:
+          - field: status
+            op: eq
+            values:
+              - active
+          - field: currency
+            op: eq
+            values:
+              - usd
+          - or:
+              - field: customer.name
+                op: contains
+                values:
+                  - northwind
+              - field: customer.email
+                op: contains
+                values:
+                  - northwind
+        limit: 20
     OrderInvoiceSettings:
       type:
         - object
@@ -22541,6 +23342,152 @@ components:
         - nextCursor
       title: ProductList
       description: A page of a list, newest first.
+    SearchProductsCondition:
+      type:
+        - object
+      properties:
+        field:
+          description: |-
+            The field to compare, with the operators it takes:
+            - `name` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The product's `name`. Every operator ignores case.
+            - `displayName` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The product's `displayName`. Every operator ignores case. A product whose `displayName` is null has none.
+            - `description` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The product's `description`. Every operator ignores case. A product whose `description` is null has none.
+            - `externalId` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): Your `externalId` for the product. `eq`, `ne`, `in` and `notIn` compare exactly, case included, as the list's filter does. A product whose `externalId` is null has none.
+            - `productCode` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The product's `productCode`. Every operator ignores case. A product whose `productCode` is null has none.
+            - `active` (`eq`): The product's `active`: `true` matches products that can be sold, `false` the rest.
+            - `createdAt` (`gt`, `gte`, `lt`, `lte`): When the product was created.
+            - `updatedAt` (`gt`, `gte`, `lt`, `lte`): When the product was last changed.
+            - `metadata.<key>` (`eq`, `ne`, `in`, `notIn`, `startsWith`, `contains`): The value stored under `<key>` in the object's `metadata`, everything after `metadata.` taken whole as the key (dots included, up to 255 characters, no NUL). Only a value stored as a string counts: a number or boolean saved through the legacy API has no value for search, even where the object returns it as a string. `eq`, `ne`, `in` and `notIn` compare exactly, case included.
+          example: name
+          type: string
+          anyOf:
+            - type: string
+              enum:
+                - name
+                - displayName
+                - description
+                - externalId
+                - productCode
+                - active
+                - createdAt
+                - updatedAt
+              description: A field of the resource.
+            - type: string
+              pattern: ^metadata\.[^\u0000]{1,255}$
+              description: A key of the object's `metadata`.
+        op:
+          type: string
+          description: How to compare. `eq` and `ne` take one value, `in` and `notIn` a list. `gt`, `gte`, `lt` and `lte` compare a number or a timestamp with one value. `startsWith` matches the start of a text field's value and `contains` any part of it, both ignoring case, with one value; `contains` needs at least 3 characters. Each field takes only the operators listed against it. A field with no value (null on the object returned) matches no condition, `ne` and `notIn` included.
+          enum:
+            - eq
+            - ne
+            - in
+            - notIn
+            - gt
+            - gte
+            - lt
+            - lte
+            - startsWith
+            - contains
+          example: contains
+        values:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
+          minItems: 1
+          maxItems: 100
+          description: The values to compare with, as strings, 1 to 100 of 1 to 500 characters each, without the NUL character; exactly one for every operator but `in` and `notIn`. An amount is an optional `-` and 1 to 18 digits of minor units (`"100000"`), a timestamp ISO 8601 UTC ending in `Z` with at most 3 fractional-second digits, a boolean `"true"` or `"false"`, a currency a lowercase ISO 4217 code.
+          example:
+            - agent
+      additionalProperties: false
+      required:
+        - field
+        - op
+        - values
+      title: SearchProductsCondition
+      description: One condition on a field of the products searched.
+      example:
+        field: name
+        op: contains
+        values:
+          - agent
+    SearchProductsGroup:
+      type:
+        - object
+      properties:
+        or:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/SearchProductsCondition'
+          minItems: 1
+          maxItems: 10
+          description: 1 to 10 conditions, at least one of which must hold. Groups don't nest.
+      required:
+        - or
+      additionalProperties: false
+      title: SearchProductsGroup
+      description: Conditions of which at least one must hold. A group holds conditions only, never another group.
+      example:
+        or:
+          - field: name
+            op: contains
+            values:
+              - agent
+    SearchProductsRequest:
+      type:
+        - object
+      properties:
+        cursor:
+          type:
+            - string
+            - 'null'
+          description: The `nextCursor` of the previous page, sent with the same `filters`. Leave it out, or send null, for the first page.
+          example: null
+        filters:
+          type:
+            - array
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/SearchProductsCondition'
+              - $ref: '#/components/schemas/SearchProductsGroup'
+            description: A condition, or an `or` group of conditions of which at least one must hold. An entry with an `or` key is a group.
+          maxItems: 20
+          description: 'Up to 20 entries, every one of which must hold: a condition `{ field, op, values }`, or a group `{ "or": [conditions] }` that holds when at least one of its conditions does. Leave it out, or send `[]`, to match every object, as the list does.'
+        includeArchived:
+          type:
+            - boolean
+          description: '`true` to include archived objects. `false`, or leaving it out, leaves them out, as the list does.'
+          example: false
+        limit:
+          default: 10
+          type:
+            - integer
+          minimum: 1
+          maximum: 100
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          example: 20
+      additionalProperties: false
+      title: SearchProductsRequest
+      description: Which products to find, and which page of them.
+      example:
+        filters:
+          - field: active
+            op: eq
+            values:
+              - 'true'
+          - or:
+              - field: name
+                op: contains
+                values:
+                  - agent
+              - field: productCode
+                op: startsWith
+                values:
+                  - agt
+        limit: 20
     UpdateProductRequest:
       type:
         - object

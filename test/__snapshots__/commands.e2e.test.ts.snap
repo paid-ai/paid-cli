@@ -1057,17 +1057,17 @@ Resources:
   currencies               list · update · retrieve
   customer-aliases         list · create · update · delete · archive · +2
   customer-units           list · create · update · archive · retrieve
-  customers                list · create · update · archive · retrieve
+  customers                list · create · update · archive · retrieve · search
   events                   list · create · create-batch · lineages · +2
-  invoices                 list · create · update · finalize · lineages · +9
+  invoices                 list · create · update · finalize · lineages · +10
   meters                   list · create · update · archive · +5
   migrations               list · create · update · delete · cancel · +5
-  orders                   list · create · update · delete · activate · +4
+  orders                   list · create · update · delete · activate · +5
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
   payment-methods          list · create · archive · retrieve
   payments                 list · create · update · retrieve · void
-  products                 list · create · update · archive · retrieve
+  products                 list · create · update · archive · retrieve · search
   rate-cards               list · create · update · archive · +17
   request-logs             list · retrieve · tail
   segments                 list · create · update · archive · retrieve
@@ -1196,17 +1196,17 @@ Resources:
   currencies               list · update · retrieve
   customer-aliases         list · create · update · delete · archive · +2
   customer-units           list · create · update · archive · retrieve
-  customers                list · create · update · archive · retrieve
+  customers                list · create · update · archive · retrieve · search
   events                   list · create · create-batch · lineages · +2
-  invoices                 list · create · update · finalize · lineages · +9
+  invoices                 list · create · update · finalize · lineages · +10
   meters                   list · create · update · archive · +5
   migrations               list · create · update · delete · cancel · +5
-  orders                   list · create · update · delete · activate · +4
+  orders                   list · create · update · delete · activate · +5
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
   payment-methods          list · create · archive · retrieve
   payments                 list · create · update · retrieve · void
-  products                 list · create · update · archive · retrieve
+  products                 list · create · update · archive · retrieve · search
   rate-cards               list · create · update · archive · +17
   request-logs             list · retrieve · tail
   segments                 list · create · update · archive · retrieve
@@ -11250,6 +11250,319 @@ exports[`the CLI's commands > paid customers retrieve > required 1`] = `
 }
 `;
 
+exports[`the CLI's commands > paid customers search > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "customers=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/customers/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers search > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"filters":["a b","c"],"cursor":"v_cursor","includeArchived":false,"limit":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "customers=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/customers/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers search > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid customers search [options] [body...]
+
+Search customers
+
+Arguments:
+  body                             key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>          Idempotency-Key header. Defaults to a new
+                                   UUID per request; reuse one to retry safely.
+  -h, --help                       Show help
+
+Body:
+  --cursor <value>                 The \`nextCursor\` of the previous page, sent
+                                   with the same \`filters\`. Leave it out, or
+                                   send null, for the first page.
+  --filters <value>                Up to 20 entries, every one of which must
+                                   hold: a condition \`{ field, op, values }\`, or
+                                   a group \`{ "or": [conditions] }\` that holds
+                                   when at least one of its conditions does.
+                                   Leave it out, or send \`[]\`, to match every
+                                   object, as the list does. Repeat it for more.
+  --include-archived [true|false]  \`true\` to include archived objects. \`false\`,
+                                   or leaving it out, leaves them out, as the
+                                   list does.
+  --limit <number>                 How many objects to return, 1 to 100.
+                                   Defaults to 10.
+
+More ways to send the body:
+  -d, --data <key=value>           Set any field; nested as a[b]=value, lists as
+                                   a[]=value. Repeatable.
+  --file <path>                    Read the JSON body from a file
+  --stdin                          Read the JSON body from stdin
+
+Nested fields (set with -d):
+  filters[][field]           one of: variants | string
+  filters[][op]              string
+  filters[][or]              list<object>
+  filters[][or[]]            object
+  filters[][or[]][field]     one of: variants | string
+  filters[][or[]][op]        string
+  filters[][or[]][values]    list<string>
+  filters[][or[]][values[]]  string
+  filters[][values]          list<string>
+  filters[][values[]]        string
+
+Example:
+  $ paid customers search -d filters[][field]=…
+
+paid describe customers search shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers search > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "customers=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/customers/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers search > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "customers=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/customers/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers search > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "customers=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/customers/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers search > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "customers=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/customers/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid customers update > betas and version 1`] = `
 {
   "exit": 0,
@@ -15446,6 +15759,315 @@ exports[`the CLI's commands > paid invoices retrieve > required 1`] = `
       },
       "method": "GET",
       "url": "/v1/invoices/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"filters":["a b","c"],"cursor":"v_cursor","limit":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid invoices search [options] [body...]
+
+Search invoices
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --cursor <value>         The \`nextCursor\` of the previous page, sent with the
+                           same \`filters\`. Leave it out, or send null, for the
+                           first page.
+  --filters <value>        Up to 20 entries, every one of which must hold: a
+                           condition \`{ field, op, values }\`, or a group \`{
+                           "or": [conditions] }\` that holds when at least one of
+                           its conditions does. Leave it out, or send \`[]\`, to
+                           match every object, as the list does. Repeat it for
+                           more.
+  --limit <number>         How many objects to return, 1 to 100. Defaults to 10.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  filters[][field]           one of: variants | string
+  filters[][op]              string
+  filters[][or]              list<object>
+  filters[][or[]]            object
+  filters[][or[]][field]     one of: variants | string
+  filters[][or[]][op]        string
+  filters[][or[]][values]    list<string>
+  filters[][or[]][values[]]  string
+  filters[][values]          list<string>
+  filters[][values[]]        string
+
+Example:
+  $ paid invoices search -d filters[][field]=…
+
+paid describe invoices search shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid invoices search > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "invoices=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/invoices/search",
     },
   ],
   "stderr": "",
@@ -54756,6 +55378,315 @@ exports[`the CLI's commands > paid orders retrieve > required 1`] = `
 }
 `;
 
+exports[`the CLI's commands > paid orders search > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders search > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"filters":["a b","c"],"cursor":"v_cursor","limit":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders search > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders search [options] [body...]
+
+Search orders
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --cursor <value>         The \`nextCursor\` of the previous page, sent with the
+                           same \`filters\`. Leave it out, or send null, for the
+                           first page.
+  --filters <value>        Up to 20 entries, every one of which must hold: a
+                           condition \`{ field, op, values }\`, or a group \`{
+                           "or": [conditions] }\` that holds when at least one of
+                           its conditions does. Leave it out, or send \`[]\`, to
+                           match every object, as the list does. Repeat it for
+                           more.
+  --limit <number>         How many objects to return, 1 to 100. Defaults to 10.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  filters[][field]           one of: variants | string
+  filters[][op]              string
+  filters[][or]              list<object>
+  filters[][or[]]            object
+  filters[][or[]][field]     one of: variants | string
+  filters[][or[]][op]        string
+  filters[][or[]][values]    list<string>
+  filters[][or[]][values[]]  string
+  filters[][values]          list<string>
+  filters[][values[]]        string
+
+Example:
+  $ paid orders search -d filters[][field]=…
+
+paid describe orders search shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders search > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders search > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders search > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders search > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid orders update > betas and version 1`] = `
 {
   "exit": 0,
@@ -59651,6 +60582,319 @@ exports[`the CLI's commands > paid products retrieve > required 1`] = `
       },
       "method": "GET",
       "url": "/v1/products/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "products=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/products/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"filters":["a b","c"],"cursor":"v_cursor","includeArchived":false,"limit":42.5}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-beta": "products=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/products/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid products search [options] [body...]
+
+Search products
+
+Arguments:
+  body                             key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>          Idempotency-Key header. Defaults to a new
+                                   UUID per request; reuse one to retry safely.
+  -h, --help                       Show help
+
+Body:
+  --cursor <value>                 The \`nextCursor\` of the previous page, sent
+                                   with the same \`filters\`. Leave it out, or
+                                   send null, for the first page.
+  --filters <value>                Up to 20 entries, every one of which must
+                                   hold: a condition \`{ field, op, values }\`, or
+                                   a group \`{ "or": [conditions] }\` that holds
+                                   when at least one of its conditions does.
+                                   Leave it out, or send \`[]\`, to match every
+                                   object, as the list does. Repeat it for more.
+  --include-archived [true|false]  \`true\` to include archived objects. \`false\`,
+                                   or leaving it out, leaves them out, as the
+                                   list does.
+  --limit <number>                 How many objects to return, 1 to 100.
+                                   Defaults to 10.
+
+More ways to send the body:
+  -d, --data <key=value>           Set any field; nested as a[b]=value, lists as
+                                   a[]=value. Repeatable.
+  --file <path>                    Read the JSON body from a file
+  --stdin                          Read the JSON body from stdin
+
+Nested fields (set with -d):
+  filters[][field]           one of: variants | string
+  filters[][op]              string
+  filters[][or]              list<object>
+  filters[][or[]]            object
+  filters[][or[]][field]     one of: variants | string
+  filters[][or[]][op]        string
+  filters[][or[]][values]    list<string>
+  filters[][or[]][values[]]  string
+  filters[][values]          list<string>
+  filters[][values[]]        string
+
+Example:
+  $ paid products search -d filters[][field]=…
+
+paid describe products search shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "products=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/products/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > nothing 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "products=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/products/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "products=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/products/search",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid products search > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "products=v1",
+        "paid-version": "2026-11-01",
+      },
+      "method": "POST",
+      "url": "/v1/products/search",
     },
   ],
   "stderr": "",

@@ -43,6 +43,7 @@ paid customers archive  POST /customers/{customer}/archive
 paid customers create  POST /customers
 paid customers list  GET /customers
 paid customers retrieve  GET /customers/{customer}
+paid customers search  POST /customers/search
 paid customers update  PATCH /customers/{customer}
 paid events create  POST /events
 paid events create-batch  POST /events/batch
@@ -61,6 +62,7 @@ paid invoices preview  GET /invoices/preview
 paid invoices preview-from-usage  POST /invoices/preview
 paid invoices regenerate  POST /invoices/{invoice}/regenerate
 paid invoices retrieve  GET /invoices/{invoice}
+paid invoices search  POST /invoices/search
 paid invoices send  POST /invoices/{invoice}/send
 paid invoices update  PATCH /invoices/{invoice}
 paid invoices void  POST /invoices/{invoice}/void
@@ -91,6 +93,7 @@ paid orders list  GET /orders
 paid orders pause  POST /orders/{order}/pause
 paid orders resume  POST /orders/{order}/resume
 paid orders retrieve  GET /orders/{order}
+paid orders search  POST /orders/search
 paid orders update  PATCH /orders/{order}
 paid payment-allocations create  POST /payment-allocations
 paid payment-allocations list  GET /payment-allocations
@@ -113,6 +116,7 @@ paid products archive  POST /products/{product}/archive
 paid products create  POST /products
 paid products list  GET /products
 paid products retrieve  GET /products/{product}
+paid products search  POST /products/search
 paid products update  PATCH /products/{product}
 paid rate-cards archive  POST /rate-cards/{rateCard}/archive
 paid rate-cards backtest-customers  GET /rate-cards/{rateCard}/versions/{version}/backtests/{backtest}/customers
