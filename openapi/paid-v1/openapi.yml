@@ -11132,6 +11132,9 @@ components:
             - `idempotency_key_required`: The operation requires an Idempotency-Key, and the request did not send one.
             - `meter_measure_changed`: A rate card version moves a meter to a later version in which a measure the earlier versions price is gone, or is calculated another way (a count became a sum, say). `param` is `meters`.
             - `meter_version_tiered_rate`: A rate card version moves a meter to a later version while one of its rates prices that meter with graduated or volume tiers over the billing period. Tier progress can't yet carry across a meter version, so the move would start the tiers again mid-period. `param` is `meters`.
+            - `modifier_when_unsupported`: A rate card modifier has a `when` condition. A modifier can't depend on another measure yet, so `when` is refused. On a rate card write, `param` names the modifier's `when`; when an invoice preview can't be priced because an order's rate card version already holds one, `param` is `order`.
+            - `rate_card_order_unconfirmed`: A rate card order was saved, but Paid couldn't confirm that its rate cards were attached, or that its activation finished with the credits due at activation. The work is unfinished, not undone.
+            - `not_implemented`: The request uses an option or operation the API defines that Paid hasn't built yet, such as some negotiated pricing kinds and targets on a rate card order, or a second rate card priced in the same credit currency on one order. `param` names the field when there is one.
             - `beta_header_required`: A beta endpoint or field was used without opting in.
             - `invalid_idempotency_key`: `Idempotency-Key` is empty, longer than 255 characters, or not printable ASCII.
             - `idempotency_key_reused`: The `Idempotency-Key` was already used with a different request.
@@ -11183,14 +11186,26 @@ components:
             - `usage_billing_behind`: Usage for a past period hasn't been billed yet, so the usage line can't be replaced now.
             - `seats_exceed_quantity`: The new quantity is below the line's active seats.
             - `order_ambiguous`: Several orders share this `externalId`, so it can't name one of them.
+            - `order_already_billed`: The order has started, has recorded usage or has an invoice, so it can't return to draft. The message says which.
+            - `order_has_rate_card_fee`: The order has a fee priced by a rate card, so it can't return to draft.
             - `billing_address_missing`: The customer who pays for the order has no complete billing address, so the order can't be created or activated. `param` is `billTo` when the payer isn't the order's customer, and `customer` otherwise.
             - `order_version_mismatch`: The order changed since the `expectedVersion` sent.
             - `preview_stale`: What you reviewed changed before the request applied it: the order changed after the amendment was previewed, or a rate card draft changed after the revision you sent.
             - `preview_not_ready`: The plan of a migration that selects many orders is still being worked out, so there is no preview to read yet.
+            - `scheduled_amendment_conflict`: The change conflicts with the order's schedule. Most often a scheduled amendment dated after this one's `effectiveAt` changes the same lines or the order's end; a cancel also fails this way when the order's end date changed after the amendment was scheduled. The message names the amendment or date in the way.
+            - `amendment_change_not_supported`: An amendment can't make this change yet: a change type, a field of one, `commits`, a negotiated pricing kind or target that orders refuse too, a change to the rates of a line a rate card prices, or a change to a seat-based line (`param` names it, e.g. `changes[1].type`); a negotiated pricing change sent with other kinds of change; or a change that can't be scheduled for a later date yet: seats, credits, a billing frequency, billing type or usage input change (`param` is `effectiveAt`). A limit that may be lifted, never a malformed request.
+            - `amendment_already_billed`: The scheduled amendment can't be canceled: billing has already invoiced what it set up, such as a prorated charge or a new cycle, so undoing it would leave that invoice wrong.
+            - `newer_scheduled_amendment_exists`: A scheduled amendment made after this one changes the same lines, so canceling this one would undo them under it.
             - `billing_unavailable`: Billing couldn't be reached, or didn't answer in time, to read what was asked for or to preview or apply the change. Nothing changed.
+            - `ingest_unavailable`: Paid couldn't accept the events just now: none of them was stored, or those that were are duplicates when sent again.
+            - `event_already_billed`: The event's usage is on an issued invoice or a charge that a void can't credit, or spent credits granted under order terms that have since been replaced, so nothing was voided.
+            - `void_unconfirmed`: Paid couldn't confirm whether this event was voided. It may have been.
+            - `void_limit_exceeded`: The event's customer has had the account's limit of voids inside its window (100,000 in 30 days unless Paid set another), so nothing was voided.
+            - `test_mode_required`: Only a test-mode account can advance an order ahead of wall time. A live account's orders bill on the calendar, and a live key can never advance one.
             - `commit_conflict`: The invoiced minimum overlaps another on the order in both time and scope.
             - `duplicate_outcome_key`: Two outcomes, or an outcome and `catchAll`, share a key.
             - `single_event_field_not_allowed`: A single-event meter sent a field only workflows or event aggregation use, such as `identifier`, `close` or `aggregation`.
+            - `meter_legacy`: The meter was made before /v1, so /v1 doesn't show it.
             - `alias_unit_conflict`: `customer` is an alias of one unit and `customerUnit` names a unit outside its subtree.
             - `workflow_unit_conflict`: The event names a different customer unit from the open workflow it joins.
             - `incompatible_unit`: A strict meter reads a Quantity whose unit can't be converted to the meter's unit.
@@ -11198,6 +11213,7 @@ components:
             - `unknown_model`: Paid's model catalog doesn't know the model.
             - `range_too_large`: The range is longer than the operation allows: what `granularity` allows, or the limit the operation states. The message gives the limit.
             - `misaligned_range`: `startsAt` or `endsAt` doesn't fall on a boundary the operation needs: a bucket boundary in `timezone`, or a midnight in the account's billing timezone. The message names which.
+            - `query_too_large`: A metrics query read from raw events, or a `credits` query read from the credit ledger, held more than 1,000,000 group-hours (one per group per hour of the window), ran past its time limit (30 seconds on raw events, 10 on the ledger), or exceeded its 4 GB memory budget; or a `credits` query grouping or filtering by a payload field covered more than 200,000 credit spends, or took more than 30 seconds to read their events' fields; or a search ran past its time limit, or named more different values of one field than it looks up (1,000 `segments` values on customers); or a page of events read for longer than its 10-second time budget, or its window held more than 200,000 voided events, more than one read leaves out; or a filtered event lineage list's `timestamp[lt]` was more than 10 years after its `timestamp[gte]` or from now, or an event lineage list's read went past its limits; or a page of credit grants or credit transactions read for longer than its time limit. The message says which. Nothing partial is returned.
             - `depth_exceeded`: The unit, or a moved subtree, would go below 16 levels.
             - `root_unit_immovable`: An update tried to move the customer's root unit.
             - `root_unit_always_billable`: A create or update tried to make the root unit non-billable.
@@ -11231,6 +11247,9 @@ components:
             - `no_recipients`: The invoice has no billing contacts with an email address, and no `to` was given.
             - `tax_calculation_failed`: The tax provider couldn't calculate tax for the invoice, so it wasn't finalized.
             - `invoice_locked`: The billing run, a finalize or a charge is working on the invoice right now.
+            - `order_locked`: Another change to the order is running right now.
+            - `order_change_unconfirmed`: Paid's billing didn't confirm the change (it didn't answer in time, the connection failed after the request may have been sent, or it failed partway through), so the change may still be made. A retry with the same Idempotency-Key returns this answer again.
+            - `order_read_back_failed`: The change was made, but the order couldn't be read back to return it. A retry with the same Idempotency-Key returns this answer again.
             - `payment_processor_unavailable`: The payment processor couldn't be reached, so nothing was charged.
             - `payment_declined`: The payment processor declined the charge.
             - `payment_requires_action`: The charge needs the buyer to complete a 3-D Secure step, which can't happen off-session.
