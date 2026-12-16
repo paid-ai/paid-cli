@@ -11,25 +11,37 @@ const HTTP_METHODS: [&str; 8] = [
 ];
 pub const FALLBACK_LEGACY_BASE_URL: &str = "https://api.agentpaid.io/api/v2";
 const DATED_FALLBACK_SERVER: &str = "https://api.paid.ai/v1";
-const OPERATION_VERBS: [&str; 25] = [
+const OPERATION_VERBS: [&str; 37] = [
     "activate",
     "archive",
+    "backfill",
     "batch",
     "cancel",
+    "commit",
     "create",
+    "deactivate",
     "delete",
+    "finalize",
     "get",
     "grant",
     "ingest",
     "list",
+    "mark",
+    "pause",
+    "pay",
+    "preview",
     "publish",
     "refresh",
+    "regenerate",
     "resend",
+    "restore",
+    "resume",
     "retrieve",
     "roll",
     "rotate",
     "seal",
     "search",
+    "send",
     "sync",
     "test",
     "unarchive",
@@ -955,6 +967,109 @@ mod tests {
             error.contains("unrecognized CLI operation verb \"frob\""),
             "{error}"
         );
+    }
+
+    #[test]
+    fn names_the_order_invoice_and_amendment_actions() {
+        let name = |id: &str, group: &str, method: &str, path: &str| {
+            command_action_name(id, group, method, path, "v1").unwrap()
+        };
+        let cases = [
+            (
+                "previewAmendment",
+                "amendments",
+                "post",
+                "/orders/{order}/amendments/preview",
+                "preview",
+            ),
+            (
+                "pauseOrder",
+                "orders",
+                "post",
+                "/orders/{order}/pause",
+                "pause",
+            ),
+            (
+                "resumeOrder",
+                "orders",
+                "post",
+                "/orders/{order}/resume",
+                "resume",
+            ),
+            (
+                "deactivateOrder",
+                "orders",
+                "post",
+                "/orders/{order}/deactivate",
+                "deactivate",
+            ),
+            (
+                "finalizeInvoice",
+                "invoices",
+                "post",
+                "/invoices/{invoice}/finalize",
+                "finalize",
+            ),
+            (
+                "sendInvoice",
+                "invoices",
+                "post",
+                "/invoices/{invoice}/send",
+                "send",
+            ),
+            (
+                "payInvoice",
+                "invoices",
+                "post",
+                "/invoices/{invoice}/pay",
+                "pay",
+            ),
+            (
+                "regenerateInvoice",
+                "invoices",
+                "post",
+                "/invoices/{invoice}/regenerate",
+                "regenerate",
+            ),
+            (
+                "markInvoiceUncollectible",
+                "invoices",
+                "post",
+                "/invoices/{invoice}/mark-uncollectible",
+                "mark-uncollectible",
+            ),
+            (
+                "previewInvoiceFromUsage",
+                "invoices",
+                "post",
+                "/invoices/preview",
+                "preview-from-usage",
+            ),
+            (
+                "commitMigration",
+                "migrations",
+                "post",
+                "/migrations/{migration}/commit",
+                "commit",
+            ),
+            (
+                "restoreMigration",
+                "migrations",
+                "post",
+                "/migrations/{migration}/restore",
+                "restore",
+            ),
+            (
+                "backfillMeterVersion",
+                "meters",
+                "post",
+                "/meters/{meter}/versions/{version}/backfill",
+                "backfill-version",
+            ),
+        ];
+        for (id, group, method, path, expected) in cases {
+            assert_eq!(name(id, group, method, path), expected, "{id}");
+        }
     }
 
     #[test]

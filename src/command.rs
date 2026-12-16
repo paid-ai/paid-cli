@@ -352,12 +352,7 @@ fn parse_options<A>(
     let mut unknown = Vec::new();
     let mut to_unknown = false;
     let version = version_option();
-    let find = |arg: &str| -> Option<&Opt> {
-        cmd.options
-            .iter()
-            .find(|o| o.is(arg))
-            .or_else(|| (is_root && version.is(arg)).then_some(&version))
-    };
+    let find = |arg: &str| -> Option<&Opt> { cmd.options.iter().find(|o| o.is(arg)) };
 
     let mut index = 0;
     let mut group: Option<String> = None;
@@ -378,6 +373,13 @@ fn parse_options<A>(
                 operands.extend(args[index..].iter().cloned());
             }
             break;
+        }
+
+        // `-V, --version` prints the version only before a command name, so a
+        // command's own `--version <value>` (a rate card or meter version in
+        // its path) reaches that command.
+        if is_root && operands.is_empty() && !to_unknown && version.is(&arg) {
+            return Err(ParseStop::Version);
         }
 
         if maybe_option(&arg)
@@ -447,9 +449,6 @@ fn parse_options<A>(
 }
 
 fn set(values: &mut Values, option: &Opt, value: Option<String>) -> Result<(), ParseStop> {
-    if option.long == "--version" {
-        return Err(ParseStop::Version);
-    }
     if let (Some(validate), Some(value)) = (option.validate, value.as_deref()) {
         validate(value).map_err(ParseStop::Thrown)?;
     }
@@ -691,6 +690,19 @@ mod tests {
             matches!(parse(&tree(), argv("help customer")), Outcome::Help { error: false, ref path } if path == &[0])
         );
         assert!(matches!(parse(&tree(), argv("-V")), Outcome::Version));
+    }
+
+    #[test]
+    fn reads_a_commands_own_version_option_as_a_value() {
+        let mut root = tree();
+        root.commands[0].commands[0]
+            .options
+            .push(Opt::new("--version <value>", "path parameter."));
+        let Outcome::Run { values, .. } = parse(&root, argv("customer get --version 2")) else {
+            panic!("expected a run");
+        };
+        assert_eq!(values[2]["version"], Value::Str("2".into()));
+        assert!(matches!(parse(&root, argv("--version")), Outcome::Version));
     }
 
     #[test]
