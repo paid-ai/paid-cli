@@ -1,3 +1,5 @@
+paid adjustments list  GET /adjustments
+paid adjustments retrieve  GET /adjustments/{adjustment}
 paid alerts archive  POST /alerts/{alert}/archive
 paid alerts create  POST /alerts
 paid alerts list  GET /alerts

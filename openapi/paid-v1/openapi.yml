@@ -9186,6 +9186,211 @@ paths:
       x-paid-graduated-beta: event_lineage=v1
       x-fern-sdk-group-name: events
       x-fern-sdk-method-name: retrieveLineage
+  /adjustments:
+    get:
+      description: Returns adjustments, newest first. Filter by `customer`, `order`, `usageLine`, `type` or `status`. An unknown `customer`, `order` or `usageLine` is 400 `reference_not_found`.
+      summary: List adjustments
+      tags:
+        - adjustments
+      parameters:
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `adjustments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - adjustments=v1
+        - name: cursor
+          in: query
+          description: The `nextCursor` of the previous page. Omit it for the first page.
+          schema:
+            type:
+              - string
+        - name: customer
+          in: query
+          description: Only adjustments billed to this customer. Takes the `cus_` ID, your `externalId` or an alias.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: limit
+          in: query
+          description: How many objects to return, 1 to 100. Defaults to 10.
+          schema:
+            default: 10
+            type:
+              - integer
+            minimum: 1
+            maximum: 100
+        - name: order
+          in: query
+          description: Only adjustments of this order, by `ord_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+        - name: status
+          in: query
+          description: '`pending` while some of its money isn''t on an issued invoice or credit note yet, `held` when billing stopped it and someone needs to look (`statusReason` says why), `billed` once all of it is, `refused` when it was turned down and bills nothing. More statuses may be added.'
+          schema:
+            type:
+              - string
+            enum:
+              - pending
+              - held
+              - billed
+              - refused
+        - name: type
+          in: query
+          description: Only adjustments with a cause of this type, whatever their other causes. More types may be added.
+          schema:
+            type:
+              - string
+            enum:
+              - lateUsage
+        - name: usageLine
+          in: query
+          description: Only adjustments whose late usage is on this usage line, by `ul_` ID.
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdjustmentList'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: listAdjustments
+      x-paid-required-scopes:
+        - adjustments:read
+      x-paid-stability: public-beta
+      x-paid-beta: adjustments=v1
+      x-fern-sdk-group-name: adjustments
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.data
+  /adjustments/{adjustment}:
+    get:
+      description: Returns one adjustment by its `adj_` ID. Its ID stays the same as more late usage joins it.
+      summary: Retrieve an adjustment
+      tags:
+        - adjustments
+      parameters:
+        - name: adjustment
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The adjustment's `adj_` ID.
+        - name: Paid-Beta
+          in: header
+          required: true
+          description: This endpoint is in the `adjustments=v1` beta. Send this header to use it.
+          schema:
+            type: string
+            enum:
+              - adjustments=v1
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adjustment'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: retrieveAdjustment
+      x-paid-required-scopes:
+        - adjustments:read
+      x-paid-stability: public-beta
+      x-paid-beta: adjustments=v1
+      x-fern-sdk-group-name: adjustments
+      x-fern-sdk-method-name: retrieve
   /credit-notes:
     get:
       description: Returns the account's credit notes, newest first, each with its lines. Filter by `customer`, `invoice`, `order`, `adjustment` or `status`. An unknown `customer`, `invoice`, `order` or `adjustment` is 400 `reference_not_found`. Every amount is an integer in minor units of the credit note's `currency` (cents for `usd`).
@@ -19625,7 +19830,7 @@ components:
             - 'null'
           minLength: 1
           maxLength: 255
-          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: fees=v1`; omitted otherwise.'
           example: fee_7Lw2Kd
         modifiers:
           type:
@@ -20215,7 +20420,7 @@ components:
             - 'null'
           minLength: 1
           maxLength: 255
-          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: fees=v1`; omitted otherwise.'
           example: fee_7Lw2Kd
         modifiers:
           type:
@@ -20504,7 +20709,7 @@ components:
             - 'null'
           minLength: 1
           maxLength: 255
-          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+          description: 'The `fee_` ID of the fee the line bills: one priced item of its order line. `null` on a line with no fee (credits overage, manual lines). Expandable: `expand=fee` on invoice lines, `expand=lines.fee` on a preview, returns the fee. Only with `Paid-Beta: fees=v1`; omitted otherwise.'
           example: fee_7Lw2Kd
         modifiers:
           type:
@@ -27214,6 +27419,217 @@ components:
       additionalProperties: false
       title: EventLineageSummary
       description: Counts over every event the filters select.
+    AdjustmentPeriod:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: 'End of the period the adjustment bills, exclusive: midnight UTC after its last billed day, as event lineage gives it. A finished order''s short final period ends where its service ended.'
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: Start of the period the adjustment bills.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: AdjustmentPeriod
+      description: The closed billing period the adjustment bills.
+    AdjustmentLateUsageQuantity:
+      type:
+        - object
+      properties:
+        unit:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: 'What `value` is measured in: a time unit such as `minute` or `month`, or what a meter counts, such as `token` or `ticket`.'
+        value:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: A non-negative exact decimal string, up to 15 fractional places.
+          example: '1000'
+      required:
+        - unit
+        - value
+      additionalProperties: false
+      title: AdjustmentLateUsageQuantity
+      description: 'The late usage the adjustment bills, exact as billing counted it, net of reverts and voids: `0` once every late event was reverted or voided.'
+      example:
+        value: '1'
+        unit: month
+    AdjustmentLateUsage:
+      type:
+        - object
+      properties:
+        lastUsageAt:
+          type:
+            - string
+          format: date-time
+          description: When late usage last joined the adjustment or left it.
+        quantity:
+          $ref: '#/components/schemas/AdjustmentLateUsageQuantity'
+        usageLine:
+          type:
+            - string
+            - 'null'
+          minLength: 1
+          maxLength: 255
+          description: The `ul_` ID of the period's usage line, which event lineage names. Null when billing has no usage line for the period.
+      required:
+        - lastUsageAt
+        - quantity
+        - usageLine
+      additionalProperties: false
+      title: AdjustmentLateUsage
+      description: 'The late usage an adjustment bills: every event of one priced item of an order line that arrived after its period closed.'
+    AdjustmentCause:
+      discriminator:
+        propertyName: type
+        mapping:
+          lateUsage: '#/components/schemas/AdjustmentCauseLateUsage'
+      oneOf:
+        - $ref: '#/components/schemas/AdjustmentCauseLateUsage'
+      title: AdjustmentCause
+      description: 'One reason the period''s charge changed: a `type` and the sub-object of the same name. More types may be added, so handle a `type` you don''t know by skipping it.'
+    Adjustment:
+      type:
+        - object
+      properties:
+        id:
+          type:
+            - string
+          description: The adjustment's ID.
+          example: adj_4Rk8Wq
+        object:
+          type:
+            - string
+          enum:
+            - adjustment
+          description: The type of object. Always `adjustment`.
+        createdAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was created.
+        amount:
+          type:
+            - integer
+            - 'null'
+          description: What the adjustment has added to issued invoices less what it has credited, before tax, as a signed integer in `currency`'s minor units. Null until its first invoice or credit note line is issued.
+        causes:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/AdjustmentCause'
+          minItems: 1
+          description: Why the period's charge changed, at least one, oldest first; late usage is one cause however many events it holds. Billing nets every cause of the period into one difference, so `amount` is the adjustment's whole, not split by cause.
+        currency:
+          type:
+            - string
+            - 'null'
+          description: The lowercase ISO currency of `amount`. Null when `amount` is.
+          example: usd
+        customer:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `cus_` ID of the customer billed.
+        livemode:
+          type:
+            - boolean
+          description: '`true` for an object on a live account, `false` on a test account.'
+        order:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `ord_` ID of the order.
+        orderLine:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `ordl_` ID of the order line the adjustment bills.
+        period:
+          $ref: '#/components/schemas/AdjustmentPeriod'
+        status:
+          type:
+            - string
+          enum:
+            - pending
+            - held
+            - billed
+            - refused
+          description: '`pending` while some of its money isn''t on an issued invoice or credit note yet, `held` when billing stopped it and someone needs to look (`statusReason` says why), `billed` once all of it is, `refused` when it was turned down and bills nothing. More statuses may be added.'
+        statusReason:
+          type:
+            - string
+            - 'null'
+          description: Why a `held` or `refused` adjustment stopped, in a sentence. Null otherwise.
+        updatedAt:
+          type:
+            - string
+          format: date-time
+          description: When the object was last changed.
+      required:
+        - id
+        - object
+        - createdAt
+        - amount
+        - causes
+        - currency
+        - customer
+        - livemode
+        - order
+        - orderLine
+        - period
+        - status
+        - statusReason
+        - updatedAt
+      additionalProperties: false
+      title: Adjustment
+      description: 'A change to what a closed billing period of one priced item of an order line charges, billed on later invoices or credit notes rather than by rewriting the issued invoice. There is one per priced item and period (an order line with two usage prices has two for the same period), and `causes` says why it changed: late usage collects every event of that priced item that arrived after the period closed, billed at that period''s prices. Its ID never changes as more late usage joins it.'
+    AdjustmentList:
+      type:
+        - object
+      properties:
+        object:
+          type:
+            - string
+          enum:
+            - list
+          description: The type of object. Always `list`.
+        data:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/Adjustment'
+          description: The adjustments on this page, newest first.
+        hasMore:
+          type:
+            - boolean
+          description: Whether another page follows this one.
+        nextCursor:
+          type:
+            - string
+            - 'null'
+          description: Send it as `cursor` to get the next page. Null on the last page.
+          example: cur_9Vb3Lm
+      required:
+        - object
+        - data
+        - hasMore
+        - nextCursor
+      title: AdjustmentList
+      description: A page of a list, newest first.
     CreditNoteAmounts:
       type:
         - object
@@ -38027,6 +38443,22 @@ components:
         - occurredAt
         - type
       additionalProperties: false
+    AdjustmentCauseLateUsage:
+      type:
+        - object
+      properties:
+        lateUsage:
+          $ref: '#/components/schemas/AdjustmentLateUsage'
+        type:
+          type:
+            - string
+          enum:
+            - lateUsage
+          description: Usage that arrived after its period closed, billed to that period.
+      required:
+        - lateUsage
+        - type
+      additionalProperties: false
     PaymentMethodSetupProcessorInputStripe:
       type:
         - object
@@ -39533,6 +39965,8 @@ x-fern-idempotency-headers:
   - header: Idempotency-Key
     name: idempotencyKey
 tags:
+  - name: adjustments
+    x-displayName: Adjustments
   - name: alerts
     x-displayName: Alerts
   - name: amendments
