@@ -22771,6 +22771,26 @@ components:
       additionalProperties: false
       title: AmendmentCommitEffect
       description: What an amendment does to one commit.
+    AdjustmentPeriod:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: 'End of the period the adjustment bills, exclusive: midnight UTC after its last billed day, as event lineage gives it. A finished order''s short final period ends where its service ended.'
+        startsAt:
+          type:
+            - string
+          format: date-time
+          description: Start of the period the adjustment bills.
+      required:
+        - endsAt
+        - startsAt
+      additionalProperties: false
+      title: AdjustmentPeriod
+      description: The closed billing period the adjustment bills.
     AmendmentWarning:
       type:
         - object
@@ -27366,26 +27386,6 @@ components:
       additionalProperties: false
       title: EventLineageSummary
       description: Counts over every event the filters select.
-    AdjustmentPeriod:
-      type:
-        - object
-      properties:
-        endsAt:
-          type:
-            - string
-          format: date-time
-          description: 'End of the period the adjustment bills, exclusive: midnight UTC after its last billed day, as event lineage gives it. A finished order''s short final period ends where its service ended.'
-        startsAt:
-          type:
-            - string
-          format: date-time
-          description: Start of the period the adjustment bills.
-      required:
-        - endsAt
-        - startsAt
-      additionalProperties: false
-      title: AdjustmentPeriod
-      description: The closed billing period the adjustment bills.
     AdjustmentLateUsageQuantity:
       type:
         - object
@@ -34906,6 +34906,9 @@ components:
             - `amendment_change_not_supported`: An amendment can't make this change yet: a change type, a field of one, `commits`, a negotiated pricing kind or target that orders refuse too, a change to the rates of a line a rate card prices, or a change to a seat-based line (`param` names it, e.g. `changes[1].type`); a negotiated pricing change sent with other kinds of change; or a change that can't be scheduled for a later date yet: seats, credits, a billing frequency, billing type or usage input change (`param` is `effectiveAt`). A limit that may be lifted, never a malformed request.
             - `amendment_already_billed`: The scheduled amendment can't be canceled: billing has already invoiced what it set up, such as a prorated charge or a new cycle, so undoing it would leave that invoice wrong.
             - `newer_scheduled_amendment_exists`: A scheduled amendment made after this one changes the same lines, so canceling this one would undo them under it.
+            - `historical_period_expired`: An amendment dated in the past reaches a billing period that started more than 12 months ago, in the account's billing timezone. Billing doesn't re-price periods that old. Nothing changed.
+            - `period_not_adjustable`: An amendment dated in the past reaches a billing period that billing can't re-price yet: its invoice hasn't been sent, the period hasn't closed, the order's billing cycle has moved since, or the period's price history is held for review. Nothing changed.
+            - `later_amendment_conflict`: An amendment dated in the past starts before a later change to the same line's price, and can't be dated under that change. Nothing changed.
             - `billing_unavailable`: Billing couldn't be reached, or didn't answer in time, to read what was asked for or to preview or apply the change. Nothing changed.
             - `ingest_unavailable`: Paid couldn't accept the events just now: none of them was stored, or those that were are duplicates when sent again.
             - `event_already_billed`: The event's usage is on an issued invoice or a charge that a void can't credit, or spent credits granted under order terms that have since been replaced, so nothing was voided.
