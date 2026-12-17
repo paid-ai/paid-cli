@@ -15787,7 +15787,7 @@ components:
         cancelReason:
           type:
             - string
-          description: '`requested`; `orderEndedBeforeEffectiveDate` when the order was ended before its date; `orderDeactivated` when the order was reverted to draft.'
+          description: '`requested`; `orderEndedBeforeEffectiveDate` when the order was ended before its date; `orderDeactivated` when the order was reverted to draft; `supersededByPastDatedPriceChange` when a newer past-dated price change to the same fee replaced it.'
         plan:
           oneOf:
             - $ref: '#/components/schemas/AmendmentPlan'
