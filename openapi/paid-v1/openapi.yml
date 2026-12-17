@@ -20239,6 +20239,55 @@ components:
       additionalProperties: false
       title: InvoiceLineAdjustsPeriod
       description: The earlier period the usage belongs to, which is not the period this invoice bills.
+    InvoiceLineAdjustsSignal:
+      type:
+        - object
+      properties:
+        amount:
+          type:
+            - integer
+          description: What this row bills, in minor units. The rows of a line add up to its `amounts.subtotal`.
+          example: 0
+        event:
+          type:
+            - string
+          description: The signal's event name.
+          example: service_audited
+        name:
+          type:
+            - string
+          description: 'What the buyer reads: the display name of the product attribute that priced the event.'
+          example: Service Audited
+        per:
+          type:
+            - string
+            - 'null'
+          pattern: '[1-9]'
+          description: How many units `unitAmount` prices. Null when it is.
+          example: '1'
+        quantity:
+          type:
+            - string
+          pattern: ^\d+(\.\d{1,15})?$
+          description: Units of this signal type billed at this price, as a decimal string.
+          example: '3'
+        unitAmount:
+          type:
+            - string
+            - 'null'
+          pattern: ^-?\d+(\.\d{1,15})?$
+          description: The price of every `per` units, a decimal string in the currency's smallest unit, as on a line. `null` when the price has no single unit price (tiered, graduated, a minimum charge or included units) or does not reproduce `amount`.
+          example: '25000'
+      required:
+        - amount
+        - event
+        - name
+        - per
+        - quantity
+        - unitAmount
+      additionalProperties: false
+      title: InvoiceLineAdjustsSignal
+      description: One signal type, at one price, that a late usage line bills.
     InvoiceLineAdjusts:
       type:
         - object
@@ -20253,6 +20302,12 @@ components:
             - lateUsage
             - voidedUsage
           description: '`lateUsage` when the line bills usage that arrived after its period was invoiced, `voidedUsage` when it takes back usage voided after its period was invoiced. More values may be added.'
+        signals:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/InvoiceLineAdjustsSignal'
+          description: What a `lateUsage` line bills, one row per signal type and price; the rows add up to the line's `amounts.subtotal`. Omitted on every other line, and on a late usage line whose signals do not add up to it.
       required:
         - period
         - type
