@@ -6369,7 +6369,9 @@ Body:
                            Unique on your account, archived credit currencies
                            included, and immutable. Accepted wherever a credit
                            currency is named. 1 to 64 lowercase letters, digits,
-                           \`_\` and \`-\`, and not an ISO 4217 currency code.
+                           \`_\` and \`-\`, and not an ISO 4217 currency code
+                           (\`credit_currency_key_reserved\`). A taken key is
+                           \`resource_exists\`.
   --name <value>           Required. The credit currency's name, such as
                            Framewise credits. 1 to 255 characters.
   --description <value>    What the credit currency is for, or null.
@@ -7474,7 +7476,10 @@ Body:
   --note <value>             Optional internal note explaining why credits were
                              granted (trimmed, up to 300 characters).
   --starts-at <value>        When credits become available; defaults to now. A
-                             future time creates a \`scheduled\` grant.
+                             future time creates a \`scheduled\` grant: its
+                             credits can't be spent before then or pay for
+                             overage from before then, and you can void it until
+                             it starts.
 
 More ways to send the body:
   -d, --data <key=value>     Set any field; nested as a[b]=value, lists as
@@ -11426,7 +11431,8 @@ Body:
   --parent <value>         The active unit of the same customer to create this
                            one under: its \`cu_\` ID or your \`externalId\`. Leave
                            it out, or send null, only to create the root of a
-                           customer that has none.
+                           customer that has none. Units nest at most 16 levels
+                           deep, the root included.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
@@ -13813,7 +13819,9 @@ Options:
 Body:
   --customer <value>       Required. The customer the event is for: a \`cus_\` ID,
                            your external ID or an alias. The response returns
-                           the \`cus_\` ID.
+                           the \`cus_\` ID. If Paid has turned on creating
+                           customers for your account, a value that names no
+                           customer and isn't a \`cus_\` ID creates one.
   --dedupe-key <value>     Required. Your unique key for this event. An event
                            whose key the account already used, on this API or
                            the legacy one, or earlier in the same batch, is a
@@ -13829,15 +13837,18 @@ Body:
   --customer-unit <value>  The customer's unit the event is for: a \`cu_\` ID, the
                            unit's \`externalId\` or an alias that points at it. It
                            must belong to \`customer\`; a deleted unit is
-                           \`reference_not_found\`. Omit it and the event goes
-                           where \`customer\` lands, as on the legacy API: by
-                           \`cus_\` ID, to the customer; by external ID or alias,
-                           to the unit that identifier belongs to, if any (an
-                           external ID's is the customer's root). If that unit
-                           is deleted, the event is refused as if you had named
-                           it, unless it is the customer's root: a deleted root
-                           still takes the event, because the legacy API can
-                           delete a live customer's root.
+                           \`reference_not_found\`. If Paid has turned on creating
+                           units for your account, a value that names no unit
+                           and isn't a \`cu_\` ID creates one under the customer's
+                           root. Omit it and the event goes where \`customer\`
+                           lands, as on the legacy API: by \`cus_\` ID, to the
+                           customer; by external ID or alias, to the unit that
+                           identifier belongs to, if any (an external ID's is
+                           the customer's root). If that unit is deleted, the
+                           event is refused as if you had named it, unless it is
+                           the customer's root: a deleted root still takes the
+                           event, because the legacy API can delete a live
+                           customer's root.
   --payload <json>         Your event data. Keys Paid writes, and the cost keys
                            \`costData\` and \`total_cost\`, are refused with
                            \`invalid_request\`: the top-level keys \`_derived\`,
@@ -14109,7 +14120,9 @@ Options:
 Body:
   --events <json>          Required. Up to 500 events, each with the same fields
                            as a single create. An event that fails validation
-                           fails alone. JSON, or set its fields with -d.
+                           fails alone, as \`invalid_request\` with \`param\` naming
+                           it, such as \`events[3].customer\`. Paid refuses a body
+                           over 10 MB whole. JSON, or set its fields with -d.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
@@ -51214,7 +51227,10 @@ Body:
   --starts-at <value>      Required. The time to calculate the version back to.
                            It can't be further back than the backfill limit, or
                            earlier than what the version it reads is backfilled
-                           from.
+                           from. An earlier \`startsAt\` than the current
+                           backfill's replaces a \`ready\` or \`failed\` backfill,
+                           and fails with \`status_conflict\` while one runs.
+                           After \`failed\`, the same \`startsAt\` runs again.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
@@ -53653,7 +53669,9 @@ Options:
 Body:
   --orders <value>         1 to 1000 orders whose move to cancel. Without it,
                            every move not yet in effect is cancelled. A move
-                           already in effect stays. Repeat it for more.
+                           already in effect stays. An order that isn't part of
+                           the migration is \`reference_not_found\`. Repeat it for
+                           more.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
@@ -62170,7 +62188,8 @@ Body:
   --external-id <value>    Your stable identifier, 1 to 255 characters after
                            surrounding spaces are removed, unique across your
                            products, archived ones included, and compared
-                           exactly, case included. Can't be cleared once set.
+                           exactly, case included; a taken one is
+                           \`resource_exists\`. Can't be cleared once set.
   --metadata <json>        String key-value pairs of your own, up to 500
                            characters per value. Always updatable. JSON, or set
                            its fields with -d.
@@ -64874,9 +64893,9 @@ Options:
   -h, --help               Show help
 
 Body:
-  --starts-at <value>      Required. Where the backtest starts. It can't be
-                           earlier than what the meter versions the draft names
-                           have computed back to.
+  --starts-at <value>      Required. Where the backtest starts. It can't be more
+                           than 12 months back, or earlier than what the meter
+                           versions the draft names have computed back to.
 
 More ways to send the body:
   -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
@@ -65134,7 +65153,9 @@ Body:
                            its fields with -d.
   --modifiers <json>       The version's modifiers. JSON, or set its fields with
                            -d.
-  --rates <json>           The version's rates. JSON, or set its fields with -d.
+  --rates <json>           The version's rates. Commit rejects two rates that
+                           match the same readings equally, with
+                           \`ambiguous_match\`. JSON, or set its fields with -d.
   --starts-at <value>      When the version takes effect. Commit rejects one in
                            the past, or equal to another version's of the card.
 
@@ -67372,7 +67393,9 @@ Body:
                            its fields with -d.
   --modifiers <json>       The version's modifiers. JSON, or set its fields with
                            -d.
-  --rates <json>           The version's rates. JSON, or set its fields with -d.
+  --rates <json>           The version's rates. Commit rejects two rates that
+                           match the same readings equally, with
+                           \`ambiguous_match\`. JSON, or set its fields with -d.
   --starts-at <value>      When the version takes effect. Commit rejects one in
                            the past, or equal to another version's of the card.
 
@@ -70493,7 +70516,9 @@ Body:
                               earlier than today (UTC), no later than the day
                               after the order's end date, and no more than 24
                               months past the later of today and the order's
-                              earliest open billing period.
+                              earliest open billing period. Advancing to a day
+                              the order already reached bills nothing and
+                              completes.
   --expected-events <number>  Required. How many of the order's events billing
                               must have processed before it bills anything:
                               every event you have sent for this order so far,
