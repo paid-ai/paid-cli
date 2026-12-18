@@ -37202,6 +37202,30 @@ components:
           minLength: 1
           maxLength: 255
           description: The new event's `evt_` ID.
+        created:
+          type:
+            - object
+            - 'null'
+          properties:
+            customer:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The `cus_` ID of the event's customer when this request created it, because Paid didn't have the customer the event names. Null otherwise.
+            customerUnit:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The `cu_` ID of the event's unit when this request created it, because the customer didn't have the unit the event names. Null otherwise.
+          required:
+            - customer
+            - customerUnit
+          additionalProperties: false
+          description: What this request created for the event, because the event named it and Paid didn't have it. Null when it created neither. Every event of the batch that names the same new customer or unit shows it.
         dedupeKey:
           type:
             - string
@@ -37227,6 +37251,7 @@ components:
           description: Non-fatal warnings, such as `event_voided` on a duplicate of a voided event.
       required:
         - id
+        - created
         - dedupeKey
         - index
         - status
@@ -37243,6 +37268,30 @@ components:
           minLength: 1
           maxLength: 255
           description: The ID of the event first stored under the `dedupeKey`. Null only when that event was sent before Paid recorded event IDs.
+        created:
+          type:
+            - object
+            - 'null'
+          properties:
+            customer:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The `cus_` ID of the event's customer when this request created it, because Paid didn't have the customer the event names. Null otherwise.
+            customerUnit:
+              type:
+                - string
+                - 'null'
+              minLength: 1
+              maxLength: 255
+              description: The `cu_` ID of the event's unit when this request created it, because the customer didn't have the unit the event names. Null otherwise.
+          required:
+            - customer
+            - customerUnit
+          additionalProperties: false
+          description: What this request created for the event, because the event named it and Paid didn't have it. Null when it created neither. Every event of the batch that names the same new customer or unit shows it.
         dedupeKey:
           type:
             - string
@@ -37268,6 +37317,7 @@ components:
           description: Non-fatal warnings, such as `event_voided` on a duplicate of a voided event.
       required:
         - id
+        - created
         - dedupeKey
         - index
         - status
