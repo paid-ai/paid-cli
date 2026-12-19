@@ -14716,6 +14716,9 @@ paths:
                     - code: event_voided
                       message: An event with this `dedupeKey` was voided. The key stays used, so this event was not stored.
                       param: dedupeKey
+                  created:
+                    customer: string
+                    customerUnit: string
           code-samples:
             - language: cli
               install: npm install -g @paid-ai/cli
