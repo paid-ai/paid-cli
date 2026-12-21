@@ -17256,6 +17256,159 @@ paths:
                 const client = new PaidClient({ token: "YOUR_TOKEN_HERE" });
 
                 await client.creditNotes.list();
+    post:
+      description: 'Issues a credit note against a `finalized` invoice, crediting the lines named by `subtotal` (minor units before tax) or by whole units (`quantity`), and applies it at once to what those lines still owe. Billing works out the tax from what each line charged. Each line is capped at what is left to credit on it (400 `invalid_request`, `param` naming the line). The same credit note sent again within 5 minutes (same invoice, reason, `memo` and lines, not voided) issues nothing and is 409 `duplicate_credit_note`, whose `existingId` is the first credit note''s `cn_` ID. An invoice that isn''t `finalized` is 400 `resource_not_active`; an unknown invoice or a line not on it is 400 `reference_not_found`. 409 `invoice_locked` when billing is working on the invoice: retry.'
+      summary: Create a credit note
+      tags:
+        - credit-notes
+      parameters: []
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCreditNoteRequest'
+      responses:
+        '201':
+          description: '201'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditNote'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: createCreditNote
+      x-paid-required-scopes:
+        - credit-notes:write
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_notes=v1
+      x-fern-sdk-group-name: credit-notes
+      x-fern-sdk-method-name: create
+      x-fern-idempotent: true
+      x-fern-examples:
+        - request:
+            invoice: inv_7Rk2Pd
+            reason: serviceIssue
+            lines:
+              - invoiceLine: invl_2Hc9Ms
+                subtotal: 82315
+          response:
+            body:
+              id: cn_4Tz8Qe
+              object: creditNote
+              livemode: true
+              createdAt: '2027-01-01T00:00:00Z'
+              updatedAt: '2027-01-01T00:00:00Z'
+              number: CN-0007
+              status: issued
+              source: invoice
+              reason: serviceIssue
+              customer: cus_9Aa2Bc
+              invoice: inv_7Rk2Pd
+              order: ord_5Kp2Wz
+              memo: Service credit for the 14–15 January outage
+              currency: usd
+              amounts:
+                subtotal: 0
+                tax: 0
+                total: 0
+                applied: 0
+                paidOut: 0
+                remaining: 0
+              lines:
+                - invoiceLine: invl_2Hc9Ms
+                  adjustment: null
+                  description: Contract review pages (2027 MSA)
+                  quantity: null
+                  servicePeriod:
+                    startsAt: '2027-01-01T00:00:00Z'
+                    endsAt: '2027-01-01T00:00:00Z'
+                  amounts:
+                    subtotal: 0
+                    tax: 0
+                    total: 0
+          code-samples:
+            - language: cli
+              install: npm install -g @paid-ai/cli
+              code: paid credit-notes create --invoice inv_7Rk2Pd --reason serviceIssue --lines '[{"invoiceLine":"invl_2Hc9Ms","subtotal":82315}]'
+            - sdk: typescript
+              code: |-
+                import { randomUUID } from "node:crypto";
+                import { PaidClient } from "@paid-ai/paid-node";
+
+                const client = new PaidClient({ token: "YOUR_TOKEN_HERE" });
+
+                // Send the same key again when you retry this request.
+                const idempotencyKey = randomUUID();
+
+                await client.creditNotes.create({
+                  invoice: "inv_7Rk2Pd",
+                  reason: "serviceIssue",
+                  lines: [
+                    {
+                      invoiceLine: "invl_2Hc9Ms",
+                      subtotal: 82315,
+                    },
+                  ],
+                }, { idempotencyKey });
   /credit-notes/{creditNote}:
     get:
       description: Returns one credit note and its lines by its `cn_` ID. Another account's credit note is 404 `resource_missing`, as an unknown one is. Every amount is an integer in minor units of the credit note's `currency` (cents for `usd`).
@@ -17391,6 +17544,158 @@ paths:
                 await client.creditNotes.retrieve({
                   creditNote: "<creditNote>",
                 });
+  /credit-notes/{creditNote}/void:
+    post:
+      description: 'Voids a credit note by its `cn_` ID: it keeps its number, what it applied to invoices is taken back so they owe it again, and the tax it reported is voided. Final. Voiding a voided credit note changes nothing and returns it. A usage correction, a credit note whose credit was partly paid out, and one with a later credit note on one of its lines are 409 `credit_note_not_voidable`, with a message saying which. 409 `invoice_locked` when billing is working on an invoice it applied to: retry. An unknown credit note is 404 `resource_missing`.'
+      summary: Void a credit note
+      tags:
+        - credit-notes
+      parameters:
+        - name: creditNote
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+          description: The credit note's `cn_` ID.
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditNote'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: Too many requests. Retry after the `Retry-After` seconds.
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: voidCreditNote
+      x-paid-required-scopes:
+        - credit-notes:write
+      x-paid-stability: ga
+      x-paid-graduated-beta: credit_notes=v1
+      x-fern-sdk-group-name: credit-notes
+      x-fern-sdk-method-name: void
+      x-fern-idempotent: true
+      x-fern-examples:
+        - path-parameters:
+            creditNote: <creditNote>
+          response:
+            body:
+              id: cn_4Tz8Qe
+              object: creditNote
+              livemode: true
+              createdAt: '2027-01-01T00:00:00Z'
+              updatedAt: '2027-01-01T00:00:00Z'
+              number: CN-0007
+              status: issued
+              source: invoice
+              reason: serviceIssue
+              customer: cus_9Aa2Bc
+              invoice: inv_7Rk2Pd
+              order: ord_5Kp2Wz
+              memo: Service credit for the 14–15 January outage
+              currency: usd
+              amounts:
+                subtotal: 0
+                tax: 0
+                total: 0
+                applied: 0
+                paidOut: 0
+                remaining: 0
+              lines:
+                - invoiceLine: invl_2Hc9Ms
+                  adjustment: null
+                  description: Contract review pages (2027 MSA)
+                  quantity: null
+                  servicePeriod:
+                    startsAt: '2027-01-01T00:00:00Z'
+                    endsAt: '2027-01-01T00:00:00Z'
+                  amounts:
+                    subtotal: 0
+                    tax: 0
+                    total: 0
+          code-samples:
+            - language: cli
+              install: npm install -g @paid-ai/cli
+              code: paid credit-notes void <creditNote>
+            - sdk: typescript
+              code: |-
+                import { randomUUID } from "node:crypto";
+                import { PaidClient } from "@paid-ai/paid-node";
+
+                const client = new PaidClient({ token: "YOUR_TOKEN_HERE" });
+
+                // Send the same key again when you retry this request.
+                const idempotencyKey = randomUUID();
+
+                await client.creditNotes.void({
+                  creditNote: "<creditNote>",
+                }, { idempotencyKey });
   /payment-allocations:
     post:
       description: Applies a succeeded payment to a finalized or written-off (`uncollectible`) invoice of the same customer, in the payment's currency. Paid spreads it across the invoice's open lines. An invoice paid in full becomes `paid`, and a written-off one paid in full is `finalized` again.
@@ -40448,6 +40753,88 @@ components:
         - nextCursor
       title: CreditNoteList
       description: A page of a list, newest first.
+    CreditNoteLineInput:
+      type:
+        - object
+      properties:
+        invoiceLine:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The `invl_` line of `invoice` to credit.
+          example: invl_2Hc9Ms
+        quantity:
+          type:
+            - string
+          pattern: ^\d+$
+          description: Units to credit, as a decimal string holding a whole number. Send this or `subtotal`.
+          example: '1'
+        subtotal:
+          type:
+            - integer
+          exclusiveMinimum: 0
+          description: What to credit before tax, in minor units. Send this or `quantity`.
+          example: 82315
+      required:
+        - invoiceLine
+      additionalProperties: false
+      title: CreditNoteLineInput
+      description: 'One invoice line to credit, by amount or by units: exactly one of `subtotal` or `quantity`.'
+      example:
+        invoiceLine: invl_2Hc9Ms
+        subtotal: 82315
+    CreateCreditNoteRequest:
+      type:
+        - object
+      properties:
+        invoice:
+          type:
+            - string
+          minLength: 1
+          maxLength: 255
+          description: The finalized `inv_` invoice to credit.
+          example: inv_7Rk2Pd
+        lines:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/CreditNoteLineInput'
+          minItems: 1
+          maxItems: 250
+          description: The invoice lines to credit.
+        reason:
+          type:
+            - string
+          enum:
+            - billingError
+            - disputedOutcome
+            - serviceIssue
+            - priceAdjustment
+            - goodwill
+            - other
+          description: Why it is issued, as printed on the document.
+          example: serviceIssue
+        currency:
+          type:
+            - string
+          pattern: ^[a-z]{3}$
+          description: 'A check: when sent, it must be the invoice''s currency.'
+          example: usd
+        memo:
+          type:
+            - string
+          minLength: 1
+          maxLength: 500
+          description: The note printed on the document. Can't change once issued.
+          example: Service credit for the 14–15 January outage
+      required:
+        - invoice
+        - lines
+        - reason
+      additionalProperties: false
+      title: CreateCreditNoteRequest
+      description: The credit note to issue.
     CreatePaymentAllocationRequest:
       type:
         - object
@@ -47531,6 +47918,9 @@ components:
             - `no_recipients`: The invoice has no billing contacts with an email address, and no `to` was given.
             - `tax_calculation_failed`: The tax provider couldn't calculate tax for the invoice, so it wasn't finalized.
             - `invoice_locked`: The billing run, a finalize or a charge is working on the invoice right now.
+            - `duplicate_credit_note`: The same credit note was issued in the last 5 minutes: on the same invoice, with the same reason, `memo` and lines, and not voided. Nothing was issued. `existingId` is the `cn_` ID of that credit note.
+            - `credit_note_not_voidable`: The credit note can't be voided: Paid issued it for a usage correction, part of its credit was paid out to the customer, or a later credit note credits one of its lines. The message says which.
+            - `credit_note_read_back_failed`: The credit note was issued, but it couldn't be read back to return it. A retry with the same Idempotency-Key returns this answer again.
             - `order_locked`: Another change to the order is running right now.
             - `order_change_unconfirmed`: Paid's billing didn't confirm the change (it didn't answer in time, the connection failed after the request may have been sent, or it failed partway through), so the change may still be made. A retry with the same Idempotency-Key returns this answer again.
             - `order_read_back_failed`: The change was made, but the order couldn't be read back to return it. A retry with the same Idempotency-Key returns this answer again.

@@ -1056,7 +1056,7 @@ Resources:
   credit-balances          list
   credit-currencies        list · create · update · archive · retrieve · +1
   credit-grants            list · create · retrieve · void
-  credit-notes             list · retrieve
+  credit-notes             list · create · retrieve · void
   credit-transactions      list · retrieve
   currencies               list · update · retrieve
   customer-aliases         list · create · update · delete · archive · +2
@@ -1200,7 +1200,7 @@ Resources:
   credit-balances          list
   credit-currencies        list · create · update · archive · retrieve · +1
   credit-grants            list · create · retrieve · void
-  credit-notes             list · retrieve
+  credit-notes             list · create · retrieve · void
   credit-transactions      list · retrieve
   currencies               list · update · retrieve
   customer-aliases         list · create · update · delete · archive · +2
@@ -8295,6 +8295,277 @@ exports[`the CLI's commands > paid credit-grants void > shorthand and -d 1`] = `
 }
 `;
 
+exports[`the CLI's commands > paid credit-notes create > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"invoice":"v_invoice","lines":{"k":"v","n":1},"reason":"billingError"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "credit_notes=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes create > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"lines":{"k":"v","n":1},"currency":"v_currency","invoice":"v_invoice","memo":"v_memo","reason":"billingError"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes create > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid credit-notes create [options] [body...]
+
+Create a credit note
+
+Arguments:
+  body                     key=value pairs (same as -d)
+
+Options:
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --invoice <value>        Required. The finalized \`inv_\` invoice to credit.
+  --lines <json>           Required. The invoice lines to credit. JSON, or set
+                           its fields with -d.
+  --reason <value>         Required. Why it is issued, as printed on the
+                           document. One of: billingError, disputedOutcome,
+                           serviceIssue, priceAdjustment, goodwill, other.
+  --currency <value>       A check: when sent, it must be the invoice's
+                           currency.
+  --memo <value>           The note printed on the document. Can't change once
+                           issued.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Nested fields (set with -d):
+  lines[][invoiceLine]  string
+  lines[][quantity]     string
+  lines[][subtotal]     integer
+
+Example:
+  $ paid credit-notes create --invoice … --lines '{…}' --reason … -d lines[][invoiceLine]=…
+
+paid describe credit-notes create shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes create > not found, --json 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"invoice":"v_invoice","lines":{"k":"v","n":1},"reason":"billingError"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes create > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing --invoice, --lines, --reason
+  paid credit-notes create --invoice <value> --lines <json> --reason <value>
+  paid credit-notes create --help shows every field
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes create > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"invoice":"v_invoice","lines":{"k":"v","n":1},"reason":"billingError"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes create > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3},"invoice":"v_invoice","lines":{"k":"v","n":1},"reason":"billingError"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
 exports[`the CLI's commands > paid credit-notes list > betas and version 1`] = `
 {
   "exit": 0,
@@ -8668,6 +8939,189 @@ exports[`the CLI's commands > paid credit-notes retrieve > required 1`] = `
       },
       "method": "GET",
       "url": "/v1/credit-notes/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes void > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "credit_notes=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes/id_1/void",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes void > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "idem_1",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes/id_1/void",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes void > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid credit-notes void [options] [credit-note]
+
+Void a credit note
+
+Arguments:
+  credit-note              The credit note (or --credit-note)
+
+Options:
+  --credit-note <value>    path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes void > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes/missing_1/void",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes void > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <credit-note>
+  paid credit-notes void <credit-note>
+  paid credit-notes void --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid credit-notes void > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/credit-notes/id_1/void",
     },
   ],
   "stderr": "",
