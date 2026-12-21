@@ -3190,11 +3190,13 @@ Body:
                                out to apply the changes now. A later day or
                                instant schedules the amendment, which can be
                                canceled until then. Recurring fees are prorated
-                               by whole days either way. An amendment of
-                               negotiated pricing alone applies when it is
-                               created, each entry from its own dates:
-                               \`effectiveAt\` dates it, and may be any day from
-                               the start of the order's open billing period.
+                               by the second from an exact instant when the
+                               account bills in UTC, and by whole days
+                               otherwise. An amendment of negotiated pricing
+                               alone applies when it is created, each entry from
+                               its own dates: \`effectiveAt\` dates it, and may be
+                               any day from the start of the order's open
+                               billing period.
   --expected-version <number>  The order \`version\` you read; a different current
                                version is \`order_version_mismatch\`. Leave it out
                                to amend whatever the version.
@@ -3673,11 +3675,13 @@ Body:
                                out to apply the changes now. A later day or
                                instant schedules the amendment, which can be
                                canceled until then. Recurring fees are prorated
-                               by whole days either way. An amendment of
-                               negotiated pricing alone applies when it is
-                               created, each entry from its own dates:
-                               \`effectiveAt\` dates it, and may be any day from
-                               the start of the order's open billing period.
+                               by the second from an exact instant when the
+                               account bills in UTC, and by whole days
+                               otherwise. An amendment of negotiated pricing
+                               alone applies when it is created, each entry from
+                               its own dates: \`effectiveAt\` dates it, and may be
+                               any day from the start of the order's open
+                               billing period.
   --expected-version <number>  The order \`version\` you read; a different current
                                version is \`order_version_mismatch\`. Leave it out
                                to amend whatever the version.
