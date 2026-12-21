@@ -22111,6 +22111,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiError'
+        '504':
+          description: '504'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
       operationId: queryMetrics
       x-paid-required-scopes:
         - metrics:read
@@ -22307,6 +22313,7 @@ paths:
                     - - payload.trigger_source
                     - - customer
                       - payload.team_id
+                  entities: []
                   granularities:
                     - hour
                     - day
@@ -43927,7 +43934,9 @@ components:
             - rollup
             - events
             - ledger
-          description: '`rollup` when a pre-summed table answered the query; `events` when it was read from raw events, which caps the window at 31 days (90 with a customer filter on a read by name), as every `events` query with a `countDistinct`, or a `sum`, `avg`, `min`, `max`, quantile or `count` of a payload field, is. The figures are the same either way. `ledger` on every `credits` query: the credit ledger''s copy, about a minute behind it. `events` on every `metadata` query, whose window is capped at 31 days, or 90 with a customer filter. `credits` queries have no window cap. More values may be added.'
+            - entities
+            - hourly
+          description: '`rollup` when a pre-summed table answered an `events` query; `events` when raw events were read, which caps the window at 31 days (90 with a customer filter on a read by name), as every `events` query with a `countDistinct`, or a `sum`, `avg`, `min`, `max`, quantile or `count` of a payload field, is, and every `metadata` query its key''s declaration doesn''t serve; `ledger` on every `credits` query: the credit ledger''s copy, about a minute behind it; `entities` when a `metadata` query was read from its key''s entity rollup, one row per entity kept as events arrive, every figure exact, with no 31-day cap; `hourly` when it was read from that rollup''s hourly summary, every figure exact but the quantiles, which are within about 1%. `credits` queries have no window cap. More values may be added.'
           example: rollup
         view:
           type:
@@ -44016,6 +44025,107 @@ components:
       additionalProperties: false
       title: MetricsAggregation
       description: An aggregation a view supports, with the field it takes.
+    MetricsViewElapsedPair:
+      type:
+        - object
+      properties:
+        from:
+          type:
+            - string
+          description: The `elapsed.from` event name.
+          example: workflow_step_completed
+        to:
+          type:
+            - string
+          description: The `elapsed.to` event name.
+          example: workflow
+      required:
+        - from
+        - to
+      additionalProperties: false
+      title: MetricsViewElapsedPair
+      description: An `elapsed` the hourly summary keeps figures for.
+    MetricsViewEntitySet:
+      type:
+        - object
+      properties:
+        creditedNames:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: 'The names whose spends a `sum` of `credits` counts on the rollup: the names the ledger charges, in byte order.'
+          example:
+            - workflow
+        elapsedPairs:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsViewElapsedPair'
+          description: The `elapsed` ends the hourly summary keeps figures for. The entity rollup answers any `elapsed` between `from`'s names.
+          example:
+            - from: workflow_step_completed
+              to: workflow
+        fields:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: The payload fields it folds, in byte order. A query grouping, filtering, counting distinct or measuring a payload field not listed reads raw events, with their 31-day cap.
+          example:
+            - payload.conclusion_reason
+            - payload.steps
+            - payload.trigger_source
+            - payload.workflow_id
+        from:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: 'The event names its entities are made from, in byte order. Send them as `key.from`: a query that reads a payload field, or that the hourly summary answers, needs all of them.'
+          example:
+            - workflow
+            - workflow_run
+            - workflow_step_completed
+            - workflow_zero_billable
+        groupFields:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: The fields, each one of `fields`, the hourly summary is grouped by beside `customer`, in declaration order.
+          example:
+            - payload.trigger_source
+            - payload.workflow_id
+        key:
+          type:
+            - string
+          description: 'A `key.field` the entity rollup answers: a metadata query with this key, whose `key.from` names only `from`''s names, can be read from it.'
+          example: run_id
+        keyPaths:
+          type:
+            - array
+          items:
+            type:
+              - string
+          description: 'The payload paths the key is read from, in order, the first non-empty one winning: `key` alone unless the account sends it under more than one.'
+          example:
+            - run_id
+      required:
+        - creditedNames
+        - elapsedPairs
+        - fields
+        - from
+        - groupFields
+        - key
+        - keyPaths
+      additionalProperties: false
+      title: MetricsViewEntitySet
+      description: 'A key the account has declared on the `metadata` view: a query it covers is read from the key''s entity rollup or its hourly summary (`readFrom` `entities` or `hourly`), with no 31-day cap, back to the 13-month retention.'
     MetricsView:
       type:
         - object
@@ -44037,6 +44147,13 @@ components:
               field: null
             - aggregation: countDistinct
               field: customer
+        entities:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/MetricsViewEntitySet'
+          description: 'On `metadata`, each key the account has declared, one entry per live declaration: what its entity rollup folds, so you can predict which queries it answers. `[]` on an account with no declaration, and on `events` and `credits`.'
+          example: []
         fields:
           type:
             - array
@@ -44102,6 +44219,7 @@ components:
       required:
         - object
         - aggregations
+        - entities
         - fields
         - granularities
         - key
@@ -47956,7 +48074,8 @@ components:
             - `unknown_model`: Paid's model catalog doesn't know the model.
             - `range_too_large`: The range is longer than the operation allows: what `granularity` allows, or the limit the operation states. The message gives the limit.
             - `misaligned_range`: `startsAt` or `endsAt` doesn't fall on a boundary the operation needs: a bucket boundary in `timezone`, or a midnight in the account's billing timezone. The message names which.
-            - `query_too_large`: A metrics query read from raw events, or a `credits` query read from the credit ledger, held more than 1,000,000 group-hours (one per group per hour of the window), ran past its time limit (30 seconds on raw events, 10 on the ledger), or exceeded its 4 GB memory budget; or a `credits` query grouping or filtering by a payload field covered more than 200,000 credit spends, or took more than 30 seconds to read their events' fields; or a search ran past its time limit, or named more different values of one field than it looks up (1,000 `segments` values on customers); or a page of events read for longer than its 10-second time budget, or its window held more than 200,000 voided events, more than one read leaves out; or a filtered event lineage list's `timestamp[lt]` was more than 10 years after its `timestamp[gte]` or from now, or an event lineage list's read went past its limits; or a page of credit grants or credit transactions read for longer than its time limit. The message says which. Nothing partial is returned.
+            - `query_too_large`: A metrics query read from raw events or the entity rollup, or a `credits` query read from the credit ledger, held more than 1,000,000 group-hours (one per group per hour of the window), or exceeded its 4 GB memory budget, or one read from the hourly summary exceeded the memory a query may use; or a `credits` query grouping or filtering by a payload field covered more than 200,000 credit spends, or reading their events' fields passed its memory or row limit (a metrics query past its time budget is `query_timeout`); or a search ran past its time limit, or named more different values of one field than it looks up (1,000 `segments` values on customers); or a page of events read for longer than its 10-second time budget, or its window held more than 200,000 voided events, more than one read leaves out; or a filtered event lineage list's `timestamp[lt]` was more than 10 years after its `timestamp[gte]` or from now, or an event lineage list's read went past its limits; or a page of credit grants or credit transactions read for longer than its time limit. The message says which. Nothing partial is returned.
+            - `query_timeout`: A metrics query ran past its time budget: 30 seconds on raw events and the entity rollup, 10 on a pre-summed table, the hourly summary and the credit ledger; a `metadata` query 30 seconds, every read of it together; a `credits` query reading its spends' signal fields 30 seconds in all, and 10 for each signal lookup query. The message gives the budget. Nothing partial is returned.
             - `depth_exceeded`: The unit, or a moved subtree, would go below 16 levels.
             - `root_unit_immovable`: An update tried to move the customer's root unit.
             - `root_unit_always_billable`: A create or update tried to make the root unit non-billable.
