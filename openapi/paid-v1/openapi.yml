@@ -3514,6 +3514,8 @@ paths:
               - string
             minLength: 1
             maxLength: 255
+            x-paid-beta: adjustments=v1
+            x-paid-stability: public-beta
         - name: currency
           in: query
           description: Lowercase ISO 4217 currency code, e.g. `usd`. Must be enabled on your account.
@@ -30657,6 +30659,8 @@ components:
           minLength: 1
           maxLength: 255
           description: 'The `adj_` adjustment whose money the line carries, or null. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+          x-paid-beta: adjustments=v1
+          x-paid-stability: public-beta
         adjusts:
           $ref: '#/components/schemas/InvoiceLineAdjusts'
         calculation:
@@ -30946,6 +30950,8 @@ components:
           minLength: 1
           maxLength: 255
           description: 'The `adj_` adjustment whose money the line carries, or null. Only with `Paid-Beta: adjustments=v1`; omitted otherwise.'
+          x-paid-beta: adjustments=v1
+          x-paid-stability: public-beta
         adjusts:
           $ref: '#/components/schemas/InvoiceLineAdjusts'
         calculation:
