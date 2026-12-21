@@ -47178,8 +47178,8 @@ components:
             value:
               type:
                 - string
-              pattern: '[1-9]'
-              description: Credits available at the threshold, above 0.
+              pattern: ^\d+(\.\d{1,15})?$
+              description: Credits available at the threshold, 0 or more. At 0 the alert triggers when the balance runs out, with `creditBalance.depleted`.
               example: '1500'
           required:
             - value
@@ -47207,7 +47207,7 @@ components:
               type:
                 - string
               pattern: ^(100(\.0{1,15})?|[0-9]{1,2}(\.\d{1,15})?)$
-              description: Percentage of `granted` still available at the threshold, above 0 and at most 100.
+              description: Percentage of `granted` still available at the threshold, from 0 to 100.
               example: '10'
           required:
             - value
