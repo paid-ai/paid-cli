@@ -71107,9 +71107,11 @@ Body:
                               must have processed before it bills anything:
                               every event you have sent for this order so far,
                               whatever its date. An event is processed once
-                              billing has either billed it on one of the order's
-                              fees or found that it matches none of the order's
-                              fees. An event billing can't tie to the order,
+                              billing has billed it on one of the order's fees,
+                              found that it matches none of them, or recorded it
+                              without billing it because its date is before the
+                              billing period that precedes the one open when it
+                              arrived. An event billing can't tie to the order,
                               such as one sent for another customer, is never
                               processed, so the advance waits for it until
                               \`deadlineAt\`. 0 to 1,000,000.
