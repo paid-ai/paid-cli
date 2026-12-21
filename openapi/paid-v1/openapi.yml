@@ -378,6 +378,9 @@ paths:
               taxIds:
                 - type: usEin
                   value: 12-3456789
+                  verification:
+                    status: notChecked
+                    checkedAt: null
               taxExemptStatus: none
               currency: usd
               churnedAt: '2027-01-01T00:00:00Z'
@@ -570,6 +573,9 @@ paths:
                   taxIds:
                     - type: usEin
                       value: 12-3456789
+                      verification:
+                        status: notChecked
+                        checkedAt: null
                   taxExemptStatus: none
                   currency: usd
                   churnedAt: '2027-01-01T00:00:00Z'
@@ -726,6 +732,9 @@ paths:
                   taxIds:
                     - type: usEin
                       value: 12-3456789
+                      verification:
+                        status: notChecked
+                        checkedAt: null
                   taxExemptStatus: none
                   currency: usd
                   churnedAt: '2027-01-01T00:00:00Z'
@@ -914,6 +923,9 @@ paths:
               taxIds:
                 - type: usEin
                   value: 12-3456789
+                  verification:
+                    status: notChecked
+                    checkedAt: null
               taxExemptStatus: none
               currency: usd
               churnedAt: '2027-01-01T00:00:00Z'
@@ -1061,6 +1073,9 @@ paths:
               taxIds:
                 - type: usEin
                   value: 12-3456789
+                  verification:
+                    status: notChecked
+                    checkedAt: null
               taxExemptStatus: none
               currency: usd
               churnedAt: '2027-01-01T00:00:00Z'
@@ -1206,6 +1221,9 @@ paths:
               taxIds:
                 - type: usEin
                   value: 12-3456789
+                  verification:
+                    status: notChecked
+                    checkedAt: null
               taxExemptStatus: none
               currency: usd
               churnedAt: '2027-01-01T00:00:00Z'
@@ -29401,7 +29419,7 @@ components:
             - string
           minLength: 1
           maxLength: 64
-          description: The ID as the tax authority issued it.
+          description: 'The ID as the tax authority issued it. It must match the type''s format and check digit: an EU VAT number starts with its member state''s prefix (`EL` for Greece, `XI` for Northern Ireland). Spaces, dots, dashes and slashes are ignored, and Paid stores the ID in its standard form, so the value you read back can differ in spacing from the one you sent. An EU or UK VAT number is also checked with the tax authority (VIES or HMRC) when it is added or changed: one the authority says isn''t registered is refused.'
           example: 12-3456789
       required:
         - type
@@ -29557,6 +29575,31 @@ components:
         - state
       title: Address
       description: The contact's postal address, or null.
+    CustomerTaxIdVerification:
+      type:
+        - object
+      properties:
+        checkedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: When the tax authority was asked, or null for `notChecked`.
+          example: null
+        status:
+          type:
+            - string
+          enum:
+            - verified
+            - unverified
+            - notChecked
+          description: '`verified`: the tax authority (VIES for an EU or Northern Ireland VAT number, HMRC for a UK one) confirmed the number is registered. `unverified`: the authority couldn''t be reached when the ID was added or changed, so it was saved after the format and check-digit check alone. `notChecked`: no authority is asked for this type, or the ID was saved before checks began. More values may be added.'
+          example: notChecked
+      required:
+        - checkedAt
+        - status
+      title: CustomerTaxIdVerification
+      description: Whether the tax authority confirmed the ID is registered.
     CustomerTaxIdStored:
       type:
         - object
@@ -29585,9 +29628,12 @@ components:
             - string
           description: The ID as the tax authority issued it.
           example: 12-3456789
+        verification:
+          $ref: '#/components/schemas/CustomerTaxIdVerification'
       required:
         - type
         - value
+        - verification
       title: CustomerTaxIdStored
       description: A tax ID shown on the customer's invoices.
     Customer:
