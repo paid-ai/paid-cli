@@ -23,6 +23,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BetaList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -36,6 +43,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -87,6 +100,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiVersionState'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -100,6 +120,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -157,6 +183,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiVersionState'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -182,6 +215,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -250,6 +289,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Customer'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -281,6 +327,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -432,6 +484,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -457,6 +516,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -548,6 +613,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -579,6 +651,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -748,6 +826,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Customer'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -779,6 +864,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -874,6 +965,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Customer'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -911,6 +1009,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1007,6 +1111,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Customer'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1044,6 +1155,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1146,6 +1263,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerUnit'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1183,6 +1307,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1307,6 +1437,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerUnitList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1338,6 +1475,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1431,6 +1574,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerUnit'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -1456,6 +1606,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1548,6 +1704,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerUnit'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1585,6 +1748,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1678,6 +1847,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerUnit'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1715,6 +1891,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1803,6 +1985,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerAlias'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1840,6 +2029,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -1960,6 +2155,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerAliasList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -1991,6 +2193,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2082,6 +2290,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerAlias'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -2107,6 +2322,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2197,6 +2418,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerAlias'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -2234,6 +2462,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2324,6 +2558,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeletedResource'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -2361,6 +2602,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2440,6 +2687,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerAlias'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -2477,6 +2731,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2567,6 +2827,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CustomerAlias'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -2604,6 +2871,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2680,6 +2953,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contact'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -2717,6 +2997,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2848,6 +3134,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ContactList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -2885,6 +3178,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -2971,6 +3270,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contact'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -3008,6 +3314,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -3095,6 +3407,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contact'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -3132,6 +3451,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -3220,6 +3545,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Contact'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -3257,6 +3589,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -3340,6 +3678,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -3383,6 +3728,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -3646,6 +3997,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvoiceList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -3689,6 +4047,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -3813,6 +4177,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvoiceList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -3844,6 +4215,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -4033,6 +4410,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvoicePreview'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -4076,6 +4460,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -4474,6 +4864,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvoicePreviewList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -4517,6 +4914,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -4989,6 +5392,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvoiceLineageList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -5032,6 +5442,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -5265,6 +5681,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -5308,6 +5731,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -5436,6 +5865,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -5479,6 +5915,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -5642,6 +6084,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/InvoiceLineList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -5685,6 +6134,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -5925,6 +6380,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -5968,6 +6430,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -6102,6 +6570,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -6145,6 +6620,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -6279,6 +6760,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -6322,6 +6810,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -6450,6 +6944,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -6493,6 +6994,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -6620,6 +7127,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -6663,6 +7177,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -6790,6 +7310,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Invoice'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -6833,6 +7360,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -7017,6 +7550,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OrderList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -7042,6 +7582,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -7172,6 +7718,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -7209,6 +7762,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -7363,6 +7922,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OrderList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -7394,6 +7960,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -7590,6 +8162,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -7615,6 +8194,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -7751,6 +8336,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -7788,6 +8380,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -7924,6 +8522,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeletedResource'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -7961,6 +8566,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -8034,6 +8645,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -8071,6 +8689,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -8208,6 +8832,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -8245,6 +8876,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -8381,12 +9018,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '202':
           description: '202'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -8424,6 +9075,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -8560,6 +9217,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -8597,6 +9261,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -8748,6 +9418,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AmendmentList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -8785,6 +9462,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -8885,6 +9568,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Amendment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -8922,6 +9612,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9044,6 +9740,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Amendment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -9081,6 +9784,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9176,6 +9885,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AmendmentPreview'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -9213,6 +9929,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9377,6 +10099,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Amendment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -9414,6 +10143,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9505,6 +10240,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -9542,6 +10284,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9650,6 +10398,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProductList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -9675,6 +10430,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9748,6 +10509,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProductList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -9779,6 +10547,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -9905,6 +10679,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -9930,6 +10711,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10007,6 +10794,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10044,6 +10838,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10122,6 +10922,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Product'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10159,6 +10966,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10233,6 +11046,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Segment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10264,6 +11084,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10354,6 +11180,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SegmentList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10379,6 +11212,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10453,6 +11292,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Segment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -10478,6 +11324,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10553,6 +11405,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Segment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10590,6 +11449,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10666,6 +11531,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Segment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10703,6 +11575,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10782,6 +11660,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alert'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -10813,6 +11698,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -10980,6 +11871,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AlertList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11005,6 +11903,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11097,6 +12001,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alert'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11128,6 +12039,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11221,6 +12138,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alert'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11258,6 +12182,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11352,6 +12282,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Alert'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11389,6 +12326,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11471,6 +12414,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditCurrency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11502,6 +12452,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11592,6 +12548,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditCurrencyList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11617,6 +12580,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11691,6 +12660,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditCurrency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -11716,6 +12692,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11791,6 +12773,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditCurrency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11828,6 +12817,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -11904,6 +12899,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditCurrency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -11941,6 +12943,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12016,6 +13024,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditCurrency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12053,6 +13068,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12203,6 +13224,13 @@ paths:
                   - data
                   - hasMore
                   - nextCursor
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12228,6 +13256,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12306,6 +13340,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditGrant'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12337,6 +13378,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12486,6 +13533,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditGrantList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12511,6 +13565,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12605,6 +13665,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditGrant'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12636,6 +13703,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12732,6 +13805,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditGrant'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12769,6 +13849,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -12921,6 +14007,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditTransactionList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -12946,6 +14039,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13024,6 +14123,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditTransaction'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -13049,6 +14155,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13120,6 +14232,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEndpointWithSecret'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -13151,6 +14270,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13255,6 +14380,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEndpointList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -13280,6 +14412,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13362,6 +14500,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEndpoint'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -13387,6 +14532,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13470,6 +14621,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEndpoint'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -13501,6 +14659,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13584,6 +14748,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeletedResource'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -13609,6 +14780,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13675,6 +14852,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEndpointWithSecret'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -13706,6 +14890,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13790,6 +14980,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEndpointTest'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -13821,6 +15018,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -13962,6 +15165,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEventList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -13993,6 +15203,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -14077,6 +15293,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEvent'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -14102,6 +15325,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -14188,6 +15417,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/WebhookEvent'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -14225,6 +15461,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -14310,12 +15552,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreatedEvent'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '201':
           description: '201'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreatedEvent'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -14347,6 +15603,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -14526,6 +15788,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EventList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -14551,6 +15820,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -14639,6 +15914,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EventBatch'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -14670,6 +15952,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -14906,6 +16194,13 @@ paths:
                   - hasMore
                   - nextCursor
                   - summary
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -14931,6 +16226,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -15182,6 +16483,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Event'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -15213,6 +16521,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -15312,6 +16626,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EventLineage'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -15343,6 +16664,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -15510,6 +16837,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AdjustmentList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -15535,6 +16869,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -15630,6 +16970,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Adjustment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -15661,6 +17008,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -15793,6 +17146,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditNoteList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -15818,6 +17178,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -15913,6 +17279,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreditNote'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -15944,6 +17317,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16032,6 +17411,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentAllocation'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16069,6 +17455,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16196,6 +17588,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentAllocationList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16233,6 +17632,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16326,6 +17731,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentAllocation'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16363,6 +17775,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16445,6 +17863,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentAllocation'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16482,6 +17907,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16565,6 +17996,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentAllocation'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16602,6 +18040,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16681,6 +18125,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethodSetup'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16718,6 +18169,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16807,6 +18264,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethodSetup'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16844,6 +18308,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -16928,6 +18398,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethodSetup'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -16965,6 +18442,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17051,12 +18534,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethod'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '201':
           description: '201'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethod'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -17094,6 +18591,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17229,6 +18732,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethodList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -17266,6 +18776,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17357,6 +18873,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethod'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -17394,6 +18917,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17477,6 +19006,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentMethod'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -17514,6 +19050,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17599,6 +19141,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Payment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -17636,6 +19185,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17832,6 +19387,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PaymentList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -17869,6 +19431,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -17964,6 +19532,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Payment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18001,6 +19576,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -18097,6 +19678,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Payment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18134,6 +19722,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -18231,6 +19825,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Payment'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18268,6 +19869,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -18361,6 +19968,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Migration'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18398,6 +20012,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -18564,6 +20184,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MigrationList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18601,6 +20228,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -18723,6 +20356,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Migration'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18760,6 +20400,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -18883,6 +20529,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Migration'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -18920,6 +20573,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19043,6 +20702,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeletedResource'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -19080,6 +20746,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19153,6 +20825,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Migration'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -19190,6 +20869,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19331,6 +21016,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MigrationPreview'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -19368,6 +21060,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19500,6 +21198,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Migration'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -19537,6 +21242,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19670,6 +21381,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MigrationCancelResult'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -19707,6 +21425,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19871,6 +21595,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MigrationOrderList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -19908,6 +21639,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -19993,6 +21730,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MetricsResult'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -20024,6 +21768,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -20135,6 +21885,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MetricsViewList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -20160,6 +21917,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -20264,6 +22027,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -20301,6 +22071,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -20478,6 +22254,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MeterList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -20515,6 +22298,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -20643,6 +22432,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -20680,6 +22476,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -20809,6 +22611,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -20846,6 +22655,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -20982,6 +22797,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -21019,6 +22841,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -21202,6 +23030,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MeterVersionList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -21239,6 +23074,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -21380,6 +23221,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -21417,6 +23265,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -21558,6 +23412,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -21595,6 +23456,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -21729,6 +23596,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Meter'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -21766,6 +23640,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -21908,6 +23788,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -21939,6 +23826,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22017,6 +23910,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCard'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22054,6 +23954,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22148,6 +24054,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCard'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22179,6 +24092,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22262,6 +24181,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCard'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22293,6 +24219,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22379,6 +24311,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCard'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22410,6 +24349,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22527,6 +24472,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersionList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22558,6 +24510,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22693,6 +24651,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersion'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22730,6 +24695,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -22867,6 +24838,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersion'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -22898,6 +24876,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -23036,6 +25020,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersion'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -23073,6 +25064,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -23211,6 +25208,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeletedResource'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -23248,6 +25252,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -23331,6 +25341,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersion'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -23368,6 +25385,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -23524,6 +25547,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersionPreview'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -23561,6 +25591,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -23707,6 +25743,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersion'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -23744,6 +25787,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -23891,6 +25940,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RateCardVersion'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -23928,6 +25984,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -24073,6 +26135,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Backtest'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -24110,6 +26179,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -24223,6 +26298,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BacktestList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -24260,6 +26342,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -24361,6 +26449,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Backtest'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -24392,6 +26487,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -24502,6 +26603,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BacktestResultList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -24539,6 +26647,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -24698,6 +26812,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/BacktestCustomerList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -24735,6 +26856,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -24854,6 +26981,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UnpricedUsageList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -24885,6 +27019,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25040,6 +27180,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UnpricedUsageOrderList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25071,6 +27218,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25238,6 +27391,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RequestLogList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25263,6 +27423,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25363,6 +27529,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RequestLog'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25394,6 +27567,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25521,6 +27700,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TaxCodeList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25552,6 +27738,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25628,6 +27820,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TaxCode'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25659,6 +27858,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25736,6 +27941,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TaxCode'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25773,6 +27985,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25843,6 +28061,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TaxSettings'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25868,6 +28093,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -25925,6 +28156,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TaxSettings'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -25950,6 +28188,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -26038,6 +28282,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CurrencyList'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -26069,6 +28320,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -26137,6 +28394,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Currency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -26168,6 +28432,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -26237,6 +28507,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Currency'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -26274,6 +28551,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -26341,6 +28624,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TestAdvance'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '400':
           description: '400'
           content:
@@ -26366,6 +28656,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -26450,6 +28746,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TestAdvance'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
         '401':
           description: '401'
           content:
@@ -26475,6 +28778,12 @@ paths:
               description: Seconds to wait before retrying the request
               schema:
                 type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
           content:
             application/json:
               schema:
@@ -44476,7 +46785,7 @@ components:
           additionalProperties:
             type:
               - string
-          description: 'The response headers Paid keeps, by lower-case name: `paid-version`, `paid-beta`, `paid-beta-deprecated`, `paid-warning`, `request-id`, `idempotent-replayed`, `retry-after` and `content-type`.'
+          description: 'The response headers Paid keeps, by lower-case name: `paid-version`, `paid-beta`, `paid-beta-deprecated`, `paid-warning`, `request-id`, `idempotent-replayed`, `retry-after`, `ratelimit-limit`, `ratelimit-remaining`, `ratelimit-reset` and `content-type`.'
           example:
             paid-version: '2026-11-01'
       required:
@@ -49981,6 +52290,19 @@ components:
         - op
         - value
       additionalProperties: false
+  headers:
+    RateLimit-Limit:
+      description: The most requests (events, on event ingest) the budget this request drew on allows in a burst. Sent while rate limits are enforced on the account.
+      schema:
+        type: integer
+    RateLimit-Remaining:
+      description: What is left of that budget after this request. When a request draws on two budgets, the one closer to empty.
+      schema:
+        type: integer
+    RateLimit-Reset:
+      description: Seconds until the budget is full again. On a 429 it equals `Retry-After`.
+      schema:
+        type: integer
 x-fern-version:
   header: Paid-Version
   default: '2026-12-16'
