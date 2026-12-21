@@ -2355,6 +2355,31 @@ components:
           type:
             - string
       title: CustomerBillingAddressInput
+    CustomerShippingAddressInput:
+      type:
+        - object
+        - 'null'
+      properties:
+        line1:
+          type:
+            - string
+        line2:
+          type:
+            - string
+        city:
+          type:
+            - string
+        state:
+          type:
+            - string
+        zipCode:
+          type:
+            - string
+        country:
+          type:
+            - string
+      title: CustomerShippingAddressInput
+      description: 'Where the customer receives what it buys, when that differs from the billing address. An order whose `shipTo` is `shipping` prints it on its invoices as Ship to, beside Bill to, and has its tax calculated on it. It must be complete: line1, city and country, plus state where the country needs one and zipCode when you collect tax. Send null to remove it; orders that used it then invoice with Bill to only.'
     CustomerCreationState:
       type:
         - string
@@ -2390,6 +2415,8 @@ components:
             - 'null'
         billingAddress:
           $ref: '#/components/schemas/CustomerBillingAddressInput'
+        shippingAddress:
+          $ref: '#/components/schemas/CustomerShippingAddressInput'
         creationState:
           $ref: '#/components/schemas/CustomerCreationState'
         vatNumber:
@@ -2432,6 +2459,31 @@ components:
             - string
       title: CustomerBillingAddressResponse
       description: Customer billing address, or null when no address is set.
+    CustomerShippingAddressResponse:
+      type:
+        - object
+        - 'null'
+      properties:
+        line1:
+          type:
+            - string
+        line2:
+          type:
+            - string
+        city:
+          type:
+            - string
+        state:
+          type:
+            - string
+        zipCode:
+          type:
+            - string
+        country:
+          type:
+            - string
+      title: CustomerShippingAddressResponse
+      description: Where the customer receives what it buys, when that differs from the billing address. An order whose `shipTo` is `shipping` prints it on its invoices as Ship to, beside Bill to, and has its tax calculated on it. Null when the customer has none.
     CurrencyCode:
       type:
         - string
@@ -2493,6 +2545,8 @@ components:
             - 'null'
         billingAddress:
           $ref: '#/components/schemas/CustomerBillingAddressResponse'
+        shippingAddress:
+          $ref: '#/components/schemas/CustomerShippingAddressResponse'
         creationState:
           $ref: '#/components/schemas/CustomerCreationState'
         status:
@@ -2978,6 +3032,8 @@ components:
             - 'null'
         billingAddress:
           $ref: '#/components/schemas/CustomerBillingAddressInput'
+        shippingAddress:
+          $ref: '#/components/schemas/CustomerShippingAddressInput'
         creationState:
           $ref: '#/components/schemas/CustomerCreationState'
         churnDate:
@@ -5415,6 +5471,14 @@ components:
           type:
             - boolean
           description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
+        shipTo:
+          type:
+            - string
+            - 'null'
+          enum:
+            - shipping
+            - billing
+          description: 'Which of the billed customer''s addresses the order''s invoices show as Ship to, beside Bill to: `shipping` for its shipping address, which tax is then calculated on, `billing` for its billing address, or null for no Ship to. Null when omitted. `shipping` needs a shipping address on the customer the order bills (`400 SHIPPING_ADDRESS_MISSING` otherwise).'
         lines:
           type:
             - array
@@ -5538,6 +5602,14 @@ components:
             - boolean
             - 'null'
           description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Null means the account's default setting applies. Present only for organizations with virtual bank accounts enabled.
+        shipTo:
+          type:
+            - string
+            - 'null'
+          enum:
+            - shipping
+            - billing
+          description: 'Which of the billed customer''s addresses the order''s invoices show as Ship to, beside Bill to: `shipping` for its shipping address, which tax is then calculated on, `billing` for its billing address, or null for no Ship to.'
         autoPostInvoices:
           type:
             - boolean
@@ -5680,6 +5752,14 @@ components:
           type:
             - boolean
           description: Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged. Needs virtual bank accounts enabled for your organization (`403 FEATURE_NOT_ENABLED` otherwise).
+        shipTo:
+          type:
+            - string
+            - 'null'
+          enum:
+            - shipping
+            - billing
+          description: 'Which of the billed customer''s addresses the order''s invoices show as Ship to, beside Bill to: `shipping` for its shipping address, which tax is then calculated on, `billing` for its billing address, or null for no Ship to. Omitted, the setting is unchanged. `shipping` needs a shipping address on the customer the order bills (`400 SHIPPING_ADDRESS_MISSING` otherwise). Invoices already generated do not change.'
         purchaseOrderReference:
           type:
             - string

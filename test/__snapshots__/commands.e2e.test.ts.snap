@@ -27230,7 +27230,7 @@ exports[`the CLI's commands > paid legacy customer create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"billingAddress":{"city":"7","k":"v","n":1},"creationState":"draft","defaultCurrency":"v_default-currency","email":"v_email","externalId":"v_external-id","legalName":"v_legal-name","metadata":{"k":"v","n":1},"name":"v_name","phone":"v_phone","vatNumber":"v_vat-number","website":"v_website"}",
+      "body": "{"billingAddress":{"city":"7","k":"v","n":1},"creationState":"draft","defaultCurrency":"v_default-currency","email":"v_email","externalId":"v_external-id","legalName":"v_legal-name","metadata":{"k":"v","n":1},"name":"v_name","phone":"v_phone","shippingAddress":{"k":"v","n":1},"vatNumber":"v_vat-number","website":"v_website"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -27287,6 +27287,16 @@ Body:
   --legal-name <value>
   --metadata <json>           object JSON, or set its fields with -d.
   --phone <value>
+  --shipping-address <json>   Where the customer receives what it buys, when
+                              that differs from the billing address. An order
+                              whose \`shipTo\` is \`shipping\` prints it on its
+                              invoices as Ship to, beside Bill to, and has its
+                              tax calculated on it. It must be complete: line1,
+                              city and country, plus state where the country
+                              needs one and zipCode when you collect tax. Send
+                              null to remove it; orders that used it then
+                              invoice with Bill to only. JSON, or set its fields
+                              with -d.
   --vat-number <value>
   --website <value>
 
@@ -27300,12 +27310,18 @@ Options:
   -h, --help                  Show help
 
 Nested fields (set with -d):
-  billingAddress[city]     string
-  billingAddress[country]  string
-  billingAddress[line1]    string
-  billingAddress[line2]    string
-  billingAddress[state]    string
-  billingAddress[zipCode]  string
+  billingAddress[city]      string
+  billingAddress[country]   string
+  billingAddress[line1]     string
+  billingAddress[line2]     string
+  billingAddress[state]     string
+  billingAddress[zipCode]   string
+  shippingAddress[city]     string
+  shippingAddress[country]  string
+  shippingAddress[line1]    string
+  shippingAddress[line2]    string
+  shippingAddress[state]    string
+  shippingAddress[zipCode]  string
 
 Example:
   $ paid legacy customer create --name … -d billingAddress[city]=…
@@ -30683,7 +30699,7 @@ exports[`the CLI's commands > paid legacy customer update > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"billingAddress":{"city":"7","k":"v","n":1},"churnDate":"v_churn-date","creationState":"draft","email":"v_email","externalId":"v_external-id","legalName":"v_legal-name","metadata":{"k":"v","n":1},"name":"v_name","phone":"v_phone","vatNumber":"v_vat-number","website":"v_website"}",
+      "body": "{"billingAddress":{"city":"7","k":"v","n":1},"churnDate":"v_churn-date","creationState":"draft","email":"v_email","externalId":"v_external-id","legalName":"v_legal-name","metadata":{"k":"v","n":1},"name":"v_name","phone":"v_phone","shippingAddress":{"k":"v","n":1},"vatNumber":"v_vat-number","website":"v_website"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -30728,39 +30744,54 @@ exports[`the CLI's commands > paid legacy customer update > help 1`] = `
 Update customer
 
 Arguments:
-  id                        The id (or --id)
-  body                      key=value pairs (same as -d)
+  id                         The id (or --id)
+  body                       key=value pairs (same as -d)
 
 Options:
-  --id <value>              path parameter. Required.
-  -h, --help                Show help
+  --id <value>               path parameter. Required.
+  -h, --help                 Show help
 
 Body:
-  --billing-address <json>  object JSON, or set its fields with -d.
-  --churn-date <value>      (date-time)
-  --creation-state <value>  One of: draft, active.
-  --email <value>           (email)
+  --billing-address <json>   object JSON, or set its fields with -d.
+  --churn-date <value>       (date-time)
+  --creation-state <value>   One of: draft, active.
+  --email <value>            (email)
   --external-id <value>
   --legal-name <value>
-  --metadata <json>         object JSON, or set its fields with -d.
+  --metadata <json>          object JSON, or set its fields with -d.
   --name <value>
   --phone <value>
+  --shipping-address <json>  Where the customer receives what it buys, when that
+                             differs from the billing address. An order whose
+                             \`shipTo\` is \`shipping\` prints it on its invoices as
+                             Ship to, beside Bill to, and has its tax calculated
+                             on it. It must be complete: line1, city and
+                             country, plus state where the country needs one and
+                             zipCode when you collect tax. Send null to remove
+                             it; orders that used it then invoice with Bill to
+                             only. JSON, or set its fields with -d.
   --vat-number <value>
   --website <value>
 
 More ways to send the body:
-  -d, --data <key=value>    Set any field; nested as a[b]=value, lists as
-                            a[]=value. Repeatable.
-  --file <path>             Read the JSON body from a file
-  --stdin                   Read the JSON body from stdin
+  -d, --data <key=value>     Set any field; nested as a[b]=value, lists as
+                             a[]=value. Repeatable.
+  --file <path>              Read the JSON body from a file
+  --stdin                    Read the JSON body from stdin
 
 Nested fields (set with -d):
-  billingAddress[city]     string
-  billingAddress[country]  string
-  billingAddress[line1]    string
-  billingAddress[line2]    string
-  billingAddress[state]    string
-  billingAddress[zipCode]  string
+  billingAddress[city]      string
+  billingAddress[country]   string
+  billingAddress[line1]     string
+  billingAddress[line2]     string
+  billingAddress[state]     string
+  billingAddress[zipCode]   string
+  shippingAddress[city]     string
+  shippingAddress[country]  string
+  shippingAddress[line1]    string
+  shippingAddress[line2]    string
+  shippingAddress[state]    string
+  shippingAddress[zipCode]  string
 
 Example:
   $ paid legacy customer update -d billingAddress[city]=…
@@ -30890,7 +30921,7 @@ exports[`the CLI's commands > paid legacy customer update-external > everything 
   "exit": 0,
   "requests": [
     {
-      "body": "{"billingAddress":{"city":"7","k":"v","n":1},"churnDate":"v_churn-date","creationState":"draft","email":"v_email","legalName":"v_legal-name","metadata":{"k":"v","n":1},"name":"v_name","phone":"v_phone","vatNumber":"v_vat-number","website":"v_website"}",
+      "body": "{"billingAddress":{"city":"7","k":"v","n":1},"churnDate":"v_churn-date","creationState":"draft","email":"v_email","legalName":"v_legal-name","metadata":{"k":"v","n":1},"name":"v_name","phone":"v_phone","shippingAddress":{"k":"v","n":1},"vatNumber":"v_vat-number","website":"v_website"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -30935,38 +30966,53 @@ exports[`the CLI's commands > paid legacy customer update-external > help 1`] = 
 Update customer by external ID
 
 Arguments:
-  external-id               The external id (or --external-id)
-  body                      key=value pairs (same as -d)
+  external-id                The external id (or --external-id)
+  body                       key=value pairs (same as -d)
 
 Options:
-  --external-id <value>     path parameter. Required.
-  -h, --help                Show help
+  --external-id <value>      path parameter. Required.
+  -h, --help                 Show help
 
 Body:
-  --billing-address <json>  object JSON, or set its fields with -d.
-  --churn-date <value>      (date-time)
-  --creation-state <value>  One of: draft, active.
-  --email <value>           (email)
+  --billing-address <json>   object JSON, or set its fields with -d.
+  --churn-date <value>       (date-time)
+  --creation-state <value>   One of: draft, active.
+  --email <value>            (email)
   --legal-name <value>
-  --metadata <json>         object JSON, or set its fields with -d.
+  --metadata <json>          object JSON, or set its fields with -d.
   --name <value>
   --phone <value>
+  --shipping-address <json>  Where the customer receives what it buys, when that
+                             differs from the billing address. An order whose
+                             \`shipTo\` is \`shipping\` prints it on its invoices as
+                             Ship to, beside Bill to, and has its tax calculated
+                             on it. It must be complete: line1, city and
+                             country, plus state where the country needs one and
+                             zipCode when you collect tax. Send null to remove
+                             it; orders that used it then invoice with Bill to
+                             only. JSON, or set its fields with -d.
   --vat-number <value>
   --website <value>
 
 More ways to send the body:
-  -d, --data <key=value>    Set any field; nested as a[b]=value, lists as
-                            a[]=value. Repeatable.
-  --file <path>             Read the JSON body from a file
-  --stdin                   Read the JSON body from stdin
+  -d, --data <key=value>     Set any field; nested as a[b]=value, lists as
+                             a[]=value. Repeatable.
+  --file <path>              Read the JSON body from a file
+  --stdin                    Read the JSON body from stdin
 
 Nested fields (set with -d):
-  billingAddress[city]     string
-  billingAddress[country]  string
-  billingAddress[line1]    string
-  billingAddress[line2]    string
-  billingAddress[state]    string
-  billingAddress[zipCode]  string
+  billingAddress[city]      string
+  billingAddress[country]   string
+  billingAddress[line1]     string
+  billingAddress[line2]     string
+  billingAddress[state]     string
+  billingAddress[zipCode]   string
+  shippingAddress[city]     string
+  shippingAddress[country]  string
+  shippingAddress[line1]    string
+  shippingAddress[line2]    string
+  shippingAddress[state]    string
+  shippingAddress[zipCode]  string
 
 Example:
   $ paid legacy customer update-external -d billingAddress[city]=…
@@ -38432,7 +38478,7 @@ exports[`the CLI's commands > paid legacy order create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"billingFrequencyOverride":{"customMonths":7,"k":"v","n":1},"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","currency":"v_currency","customerId":"v_customer-id","endDate":"v_end-date","externalId":"v_external-id","lines":{"k":"v","n":1},"metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","showBankDetails":false,"showVirtualBankAccount":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
+      "body": "{"billingFrequencyOverride":{"customMonths":7,"k":"v","n":1},"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","currency":"v_currency","customerId":"v_customer-id","endDate":"v_end-date","externalId":"v_external-id","lines":{"k":"v","n":1},"metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","shipTo":"shipping","showBankDetails":false,"showVirtualBankAccount":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -38497,6 +38543,7 @@ Body:
   --name <value>
   --payment-terms <value>                   One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
   --purchase-order-reference <value>        Purchase order number printed on invoices generated from this order.
+  --ship-to <value>                         Which of the billed customer's addresses the order's invoices show as Ship to, beside Bill to: \`shipping\` for its shipping address, which tax is then calculated on, \`billing\` for its billing address, or null for no Ship to. Null when omitted. \`shipping\` needs a shipping address on the customer the order bills (\`400 SHIPPING_ADDRESS_MISSING\` otherwise). One of: shipping, billing.
   --show-bank-details [true|false]          Whether the order's invoices include your account's payment instructions. Omitted, the order takes your account's default setting. The customer's virtual bank account is set separately, by showVirtualBankAccount.
   --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the order takes your account's default setting. Needs virtual bank accounts enabled for your organization (\`403 FEATURE_NOT_ENABLED\` otherwise).
   --start-date <value>                      (date-time)
@@ -39408,7 +39455,7 @@ exports[`the CLI's commands > paid legacy order update > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","endDate":"v_end-date","externalId":"v_external-id","metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","showBankDetails":false,"showVirtualBankAccount":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
+      "body": "{"autoPostInvoices":false,"autoSendBillingEmails":false,"autoSendPaymentEmails":false,"billingAnchor":42.5,"billingContactIds":["a b","c"],"billingCustomerId":"v_billing-customer-id","creationState":"draft","endDate":"v_end-date","externalId":"v_external-id","metadata":{"k":"v","n":1},"name":"v_name","paymentTerms":"DueOnReceipt","purchaseOrderReference":"v_purchase-order-reference","shipTo":"shipping","showBankDetails":false,"showVirtualBankAccount":false,"startDate":"v_start-date","subscriptionTerms":42.5}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -39474,6 +39521,7 @@ Body:
   --name <value>
   --payment-terms <value>                   One of: DueOnReceipt, Net15, Net30, Net45, Net60, Net90.
   --purchase-order-reference <value>        Purchase order number printed on invoices generated from this order.
+  --ship-to <value>                         Which of the billed customer's addresses the order's invoices show as Ship to, beside Bill to: \`shipping\` for its shipping address, which tax is then calculated on, \`billing\` for its billing address, or null for no Ship to. Omitted, the setting is unchanged. \`shipping\` needs a shipping address on the customer the order bills (\`400 SHIPPING_ADDRESS_MISSING\` otherwise). Invoices already generated do not change. One of: shipping, billing.
   --show-bank-details [true|false]          Whether the order's invoices include your account's payment instructions. Omitted, the setting is unchanged. The customer's virtual bank account is set separately, by showVirtualBankAccount.
   --show-virtual-bank-account [true|false]  Whether the order's invoices include the customer's virtual bank account, when they have one in the invoice's currency. Omitted, the setting is unchanged. Needs virtual bank accounts enabled for your organization (\`403 FEATURE_NOT_ENABLED\` otherwise).
   --start-date <value>                      (date-time)
