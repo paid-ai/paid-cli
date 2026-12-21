@@ -13795,7 +13795,7 @@ paths:
                 });
   /credit-grants/{creditGrant}/void:
     post:
-      description: Voids a manual credit grant early and forfeits its remaining balance. Credits already spent stay spent. Only single-customer manual grants can be voided. `{creditGrant}` takes the grant's `cgr_` ID.
+      description: Voids a manual credit grant early and forfeits its remaining balance, or takes back part of it with `amount`. Credits already spent stay spent. Only single-customer manual grants can be voided. `{creditGrant}` takes the grant's `cgr_` ID.
       summary: Void a credit grant
       tags:
         - credit-grants
@@ -13900,7 +13900,8 @@ paths:
       x-fern-examples:
         - path-parameters:
             creditGrant: cgr_9xT1aB
-          request: {}
+          request:
+            forfeitRemaining: true
           response:
             body:
               id: cgr_9xT1aB
@@ -13931,7 +13932,7 @@ paths:
           code-samples:
             - language: cli
               install: npm install -g @paid-ai/cli
-              code: paid credit-grants void cgr_9xT1aB
+              code: paid credit-grants void cgr_9xT1aB --forfeit-remaining true
             - sdk: typescript
               code: |-
                 import { randomUUID } from "node:crypto";
@@ -13944,6 +13945,7 @@ paths:
 
                 await client.creditGrants.void({
                   creditGrant: "cgr_9xT1aB",
+                  forfeitRemaining: true,
                 }, { idempotencyKey });
   /credit-transactions:
     get:
@@ -14104,6 +14106,7 @@ paths:
                   order: ord_wab2026
                   eventName: video_minutes
                   voids: null
+                  note: null
                   occurredAt: '2026-10-31T23:58:00Z'
               hasMore: true
               nextCursor: cur_9Vb3Lm
@@ -14216,6 +14219,7 @@ paths:
               order: ord_wab2026
               eventName: video_minutes
               voids: null
+              note: null
               occurredAt: '2026-10-31T23:58:00Z'
           code-samples:
             - language: cli
@@ -37194,14 +37198,29 @@ components:
       type:
         - object
       properties:
+        amount:
+          type:
+            - string
+          pattern: '[1-9]'
+          description: Unspent credits to take back, leaving the rest of the grant spendable until the same `endsAt`. Taking back everything that is left makes the grant `voided`; more than it has left is refused and takes nothing. An unlimited grant has no amount to take back. Usage from before the void that arrives after it can still use the credits taken back. Requires `note` and an `Idempotency-Key` header.
+          example: '200'
         forfeitRemaining:
           type:
             - boolean
-          description: Must be `true` to confirm voiding the grant and forfeiting any remaining credits. Always required on every void, whether or not credits remain.
+          description: Must be `true` to confirm voiding the whole grant and forfeiting any remaining credits, whether or not credits remain. Required unless you send `amount`, and refused with it.
           example: true
+        note:
+          type:
+            - string
+          minLength: 1
+          maxLength: 300
+          description: 'Why the credits are taken back, in plain text: letters, digits, spaces and punctuation, 1 to 300 characters after trimming. Required with `amount`, and refused without it. It becomes the `note` of the `grantVoid` credit transaction, whose `reason` is `manual`.'
+          example: Granted 500 credits instead of 300
       additionalProperties: false
       title: VoidCreditGrantRequest
-      description: 'Confirmation to void a credit grant. Pass `{ "forfeitRemaining": true }` on every void.'
+      description: 'What to void: `{ "forfeitRemaining": true }` for the whole grant, or `amount` and `note` to take back some of its unspent credits.'
+      example:
+        forfeitRemaining: true
     CreditTransaction:
       type:
         - object
@@ -37261,6 +37280,12 @@ components:
           type:
             - boolean
           description: '`true` for an object on a live account, `false` on a test account.'
+        note:
+          type:
+            - string
+            - 'null'
+          description: Why the credits were taken back, as written in the void's `note`, on a `grantVoid` whose `reason` is `manual`. Null on every other entry.
+          example: null
         occurredAt:
           type:
             - string
@@ -37303,7 +37328,7 @@ components:
             - periodEnd
             - windowEnd
             - pastDatedPrice
-          description: 'Why the entry was written; never null. A `grant` is `purchased`, `promotion` or `manual`, or `lateUsage` for a grant that pays for usage that arrived late. A `grantVoid` is `orderDeactivated`, `seatRemoved`, `invoiceVoided`, `amendment`, `promotion`, `migrated` (taken back before the account moved to Paid''s current ledger, with no cause recorded) or `lateUsage` when a late-usage grant is taken back. A `spend` is `usage`, `overage` for usage beyond the customer''s grants, or `migrated` for usage from before the account''s migration, which names no order, event or unit. A `spendVoid` is `eventVoided` when the event behind the usage was voided, or `coveredByGrant` when a later grant paid for overage; whether the spend it undid was overage is that spend''s reason, through `voids`. An `expiry` is `periodEnd`, `windowEnd` or `migrated`. `pastDatedPrice`, on a `grant`, `grantVoid`, `spend` or `spendVoid`, settles a past-dated change to a prepaid price''s credit cost: a `grant` gives back what past usage burned beyond the new cost, a `spend` draws what it burned short of it, and a `grantVoid` or `spendVoid` undoes those when a newer change replaces it; a spend the customer''s grants could not cover is `overage`. A positive `grantVoid` or `expiry` with `voids` set is usage dated before the ending taking part of it back, and keeps the reason of the ending it takes back. More reasons may be added.'
+          description: 'Why the entry was written; never null. A `grant` is `purchased`, `promotion` or `manual`, or `lateUsage` for a grant that pays for usage that arrived late. A `grantVoid` is `orderDeactivated`, `seatRemoved`, `invoiceVoided`, `amendment`, `promotion`, `manual` (credits taken back by hand with a void''s `amount`, its `note` saying why), `migrated` (taken back before the account moved to Paid''s current ledger, with no cause recorded) or `lateUsage` when a late-usage grant is taken back. A `spend` is `usage`, `overage` for usage beyond the customer''s grants, or `migrated` for usage from before the account''s migration, which names no order, event or unit. A `spendVoid` is `eventVoided` when the event behind the usage was voided, or `coveredByGrant` when a later grant paid for overage; whether the spend it undid was overage is that spend''s reason, through `voids`. An `expiry` is `periodEnd`, `windowEnd` or `migrated`. `pastDatedPrice`, on a `grant`, `grantVoid`, `spend` or `spendVoid`, settles a past-dated change to a prepaid price''s credit cost: a `grant` gives back what past usage burned beyond the new cost, a `spend` draws what it burned short of it, and a `grantVoid` or `spendVoid` undoes those when a newer change replaces it; a spend the customer''s grants could not cover is `overage`. A positive `grantVoid` or `expiry` with `voids` set is usage dated before the ending taking part of it back, and keeps the reason of the ending it takes back. More reasons may be added.'
           example: usage
         type:
           type:
@@ -37342,6 +37367,7 @@ components:
         - customerUnit
         - eventName
         - livemode
+        - note
         - occurredAt
         - order
         - product
@@ -47947,7 +47973,7 @@ components:
             - `unit_already_has_seat`: The unit already holds an active seat for this product.
             - `refill_rollover_conflict`: The grant sets both `refill` and `rollover`.
             - `credit_currency_key_reserved`: The credit currency `key` is an ISO 4217 currency code.
-            - `insufficient_credits`: The customer's spendable balance in the credit currency doesn't cover the hold. Nothing was reserved.
+            - `insufficient_credits`: The customer's spendable balance in the credit currency doesn't cover the hold, or a credit grant has fewer credits left than a void's `amount`. Nothing was reserved or taken back.
             - `price_not_one_time`: The auto top-up's `price` isn't a one-time price.
             - `price_grants_mismatch`: The auto top-up's `price` doesn't grant the rule's credit currency.
             - `payment_method_required`: `collection: "chargeAutomatically"` was set, but there is no card to charge: the customer has no payment method on file, or the one named (or the default) is a bank transfer account.

@@ -8100,7 +8100,7 @@ exports[`the CLI's commands > paid credit-grants void > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"forfeitRemaining":false}",
+      "body": "{"amount":"v_amount","forfeitRemaining":false,"note":"v_note"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -8157,10 +8157,28 @@ Options:
   -h, --help                        Show help
 
 Body:
-  --forfeit-remaining [true|false]  Must be \`true\` to confirm voiding the grant
-                                    and forfeiting any remaining credits. Always
-                                    required on every void, whether or not
-                                    credits remain.
+  --amount <value>                  Unspent credits to take back, leaving the
+                                    rest of the grant spendable until the same
+                                    \`endsAt\`. Taking back everything that is
+                                    left makes the grant \`voided\`; more than it
+                                    has left is refused and takes nothing. An
+                                    unlimited grant has no amount to take back.
+                                    Usage from before the void that arrives
+                                    after it can still use the credits taken
+                                    back. Requires \`note\` and an
+                                    \`Idempotency-Key\` header.
+  --forfeit-remaining [true|false]  Must be \`true\` to confirm voiding the whole
+                                    grant and forfeiting any remaining credits,
+                                    whether or not credits remain. Required
+                                    unless you send \`amount\`, and refused with
+                                    it.
+  --note <value>                    Why the credits are taken back, in plain
+                                    text: letters, digits, spaces and
+                                    punctuation, 1 to 300 characters after
+                                    trimming. Required with \`amount\`, and
+                                    refused without it. It becomes the \`note\` of
+                                    the \`grantVoid\` credit transaction, whose
+                                    \`reason\` is \`manual\`.
 
 More ways to send the body:
   -d, --data <key=value>            Set any field; nested as a[b]=value, lists
