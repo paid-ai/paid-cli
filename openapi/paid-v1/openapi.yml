@@ -43479,7 +43479,7 @@ components:
           example: workflow
       additionalProperties: false
       title: MetricsElapsed
-      description: 'The duration the field `elapsed` measures on `metadata`, between two of an entity''s events by name. Only with `view: "metadata"`. Naming `from` or `to` needs `key.from`, holding the name. `{}` measures each entity from its first event to its last. A raw read (`readFrom: "events"`) bounds a run''s duration by the request''s window, and a rollup read (`entities`, `hourly`) gives its whole duration within retention, so the same run can have a duration on one read and none, or a shorter one, on the other.'
+      description: 'The duration the field `elapsed` measures on `metadata`, between two of an entity''s events by name. Only with `view: "metadata"`. Naming `from` or `to` needs `key.from`, holding the name. `{}` measures each entity from its first event to its last. It is in seconds, from one event `timestamp` to another: the `timestamp` an event was sent with counts to the whole second, and the time Paid received an event sent without one to the millisecond, so a duration between two events both sent with a `timestamp` is whole seconds. A raw read (`readFrom: "events"`) bounds a run''s duration by the request''s window, and a rollup read (`entities`, `hourly`) gives its whole duration within retention, so the same run can have a duration on one read and none, or a shorter one, on the other.'
       example:
         from: workflow_step_completed
         to: workflow
