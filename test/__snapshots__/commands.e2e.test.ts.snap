@@ -53661,7 +53661,12 @@ Body:
                            name. Only with \`view: "metadata"\`. Naming \`from\` or
                            \`to\` needs \`key.from\`, holding the name. \`{}\`
                            measures each entity from its first event to its
-                           last. JSON, or set its fields with -d.
+                           last. A raw read (\`readFrom: "events"\`) bounds a
+                           run's duration by the request's window, and a rollup
+                           read (\`entities\`, \`hourly\`) gives its whole duration
+                           within retention, so the same run can have a duration
+                           on one read and none, or a shorter one, on the other.
+                           JSON, or set its fields with -d.
   --ends-at <value>        Exclusive end of the window, on a whole UTC hour and
                            after \`startsAt\`. Leave it out to end at the first
                            whole UTC hour after \`asOf\`, so the hour in progress
@@ -53669,14 +53674,23 @@ Body:
   --filters <json>         Conditions every counted event or credit movement
                            meets, up to 20, all of which must hold. Any field of
                            the view can be filtered on. On \`credits\`, no \`type\`
-                           filter reads spends, grants and expiry together.
-                           JSON, or set its fields with -d.
+                           filter reads spends, grants and expiry together. On
+                           \`metadata\`, a declared key's \`payload.<key.field>\`
+                           filtered with \`eq\` or \`in\`, beside a \`customer\` or
+                           \`customer.externalId\` filter with \`eq\` or \`in\` and no
+                           \`""\` value, reads only the entities named, with no
+                           entity cap and no \`startsAt\` needed: the way to look
+                           up named runs. JSON, or set its fields with -d.
   --granularity <value>    The length of each period. Leave it out to treat the
                            whole window as one period. With it, the window holds
                            at most 250 periods. One of: hour, day, week, month.
   --group-by <value>       Fields to split the rows by, up to 20, each once. Any
                            field of the view can be grouped by. Defaults to
-                           \`[]\`: one row per period. Repeat it for more.
+                           \`[]\`: one row per period. On \`metadata\`, a declared
+                           key's \`payload.<key.field>\` gives one row per entity
+                           within one customer; group by \`customer\` too to split
+                           entities of two customers sharing a key value. Repeat
+                           it for more.
   --group-limit <number>   How many groups to keep, 1 to 10,000 without
                            \`granularity\` and 1 to 1,000 with it (over is
                            \`invalid_request\` naming \`groupLimit\`), ranked by
@@ -53710,7 +53724,17 @@ Body:
                            happened; credit movements by when billing places
                            them. Leave it out to start at the first hour the
                            view holds data for the account; with \`endsAt\` left
-                           out too, the window is all time. The result's
+                           out too, the window is all time. On \`metadata\`, a
+                           read a declared key's rollup answers starts at the
+                           retention cutoff, the start of the UTC month twelve
+                           months before the current one, when read from the
+                           entity rollup (\`entities\`), and at the key's earliest
+                           hour in the hourly summary, never before the cutoff,
+                           when read from it (\`hourly\`); an explicit \`startsAt\`
+                           before the cutoff reads raw events, with their window
+                           cap, except on a read naming \`payload.<key.field>\`,
+                           which raw events can't answer and which is refused,
+                           \`range_too_large\` naming \`startsAt\`. The result's
                            \`window\` says where it started.
 
 More ways to send the body:
