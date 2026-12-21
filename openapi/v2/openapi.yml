@@ -15078,7 +15078,7 @@ components:
           type:
             - string
           format: date-time
-          description: 'When the amendment takes effect, read as a UTC day. Omitted or today: now. A later day up to the order end schedules it for that day''s UTC midnight (early access). An earlier day returns 400 `EFFECTIVE_DATE_IN_PAST`, and a day that has already begun in the organisation''s billing timezone 400 `EFFECTIVE_DATE_ALREADY_STARTED`.'
+          description: 'When the amendment takes effect. A UTC midnight is that day: omitted or today, now; a later day up to the order end schedules it for that day''s UTC midnight (early access). Any other time is that exact time: a later one schedules the amendment for it, an earlier one returns 400 `EFFECTIVE_DATE_IN_PAST`. An earlier day returns 400 `EFFECTIVE_DATE_IN_PAST`, and a day that has already begun in the organisation''s billing timezone 400 `EFFECTIVE_DATE_ALREADY_STARTED`.'
       required:
         - orderVersion
         - intents
@@ -15665,7 +15665,7 @@ components:
           type:
             - string
           format: date-time
-          description: 'When the amendment takes effect, read as a UTC day. Omitted or today: now. A later day up to the order end schedules it for that day''s UTC midnight (early access). An earlier day returns 400 `EFFECTIVE_DATE_IN_PAST`, and a day that has already begun in the organisation''s billing timezone 400 `EFFECTIVE_DATE_ALREADY_STARTED`.'
+          description: 'When the amendment takes effect. A UTC midnight is that day: omitted or today, now; a later day up to the order end schedules it for that day''s UTC midnight (early access). Any other time is that exact time: a later one schedules the amendment for it, an earlier one returns 400 `EFFECTIVE_DATE_IN_PAST`. An earlier day returns 400 `EFFECTIVE_DATE_IN_PAST`, and a day that has already begun in the organisation''s billing timezone 400 `EFFECTIVE_DATE_ALREADY_STARTED`.'
         planHash:
           type:
             - string

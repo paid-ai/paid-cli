@@ -3179,16 +3179,22 @@ Body:
   --commits <json>             Commits to add with the amendment. Not taken yet:
                                any is \`amendment_change_not_supported\`. JSON, or
                                set its fields with -d.
-  --effective-at <value>       When the amendment takes effect: midnight UTC of
-                               a day from today to the order's \`endsAt\`. Any
-                               other time of day is refused, never rounded.
-                               Leave it out to apply the changes now. A later
-                               day schedules the amendment, which can be
-                               canceled until then. An amendment of negotiated
-                               pricing alone applies when it is created, each
-                               entry from its own dates: \`effectiveAt\` dates it,
-                               and may be any day from the start of the order's
-                               open billing period.
+  --effective-at <value>       When the amendment takes effect, up to the
+                               order's \`endsAt\`. Midnight UTC means that day
+                               (from the start of the day in the account's
+                               billing timezone); any other time is that exact
+                               instant, which must be later than now, not on a
+                               day one of the order's fees bills, and on an
+                               order without prepaid credits, credit-priced,
+                               credit-granting or revenue share prices. Leave it
+                               out to apply the changes now. A later day or
+                               instant schedules the amendment, which can be
+                               canceled until then. Recurring fees are prorated
+                               by whole days either way. An amendment of
+                               negotiated pricing alone applies when it is
+                               created, each entry from its own dates:
+                               \`effectiveAt\` dates it, and may be any day from
+                               the start of the order's open billing period.
   --expected-version <number>  The order \`version\` you read; a different current
                                version is \`order_version_mismatch\`. Leave it out
                                to amend whatever the version.
@@ -3656,16 +3662,22 @@ Body:
   --commits <json>             Commits to add with the amendment. Not taken yet:
                                any is \`amendment_change_not_supported\`. JSON, or
                                set its fields with -d.
-  --effective-at <value>       When the amendment takes effect: midnight UTC of
-                               a day from today to the order's \`endsAt\`. Any
-                               other time of day is refused, never rounded.
-                               Leave it out to apply the changes now. A later
-                               day schedules the amendment, which can be
-                               canceled until then. An amendment of negotiated
-                               pricing alone applies when it is created, each
-                               entry from its own dates: \`effectiveAt\` dates it,
-                               and may be any day from the start of the order's
-                               open billing period.
+  --effective-at <value>       When the amendment takes effect, up to the
+                               order's \`endsAt\`. Midnight UTC means that day
+                               (from the start of the day in the account's
+                               billing timezone); any other time is that exact
+                               instant, which must be later than now, not on a
+                               day one of the order's fees bills, and on an
+                               order without prepaid credits, credit-priced,
+                               credit-granting or revenue share prices. Leave it
+                               out to apply the changes now. A later day or
+                               instant schedules the amendment, which can be
+                               canceled until then. Recurring fees are prorated
+                               by whole days either way. An amendment of
+                               negotiated pricing alone applies when it is
+                               created, each entry from its own dates:
+                               \`effectiveAt\` dates it, and may be any day from
+                               the start of the order's open billing period.
   --expected-version <number>  The order \`version\` you read; a different current
                                version is \`order_version_mismatch\`. Leave it out
                                to amend whatever the version.
@@ -18753,10 +18765,13 @@ Body:
                                Usage price changes pick new usage only vs the
                                whole current period. One of: none, prorate,
                                signalsFromAmendment, allSignalsInPeriod.
-  --effective-date <value>     When the amendment takes effect, read as a UTC
-                               day. Omitted or today: now. A later day up to the
-                               order end schedules it for that day's UTC
-                               midnight (early access). An earlier day returns
+  --effective-date <value>     When the amendment takes effect. A UTC midnight
+                               is that day: omitted or today, now; a later day
+                               up to the order end schedules it for that day's
+                               UTC midnight (early access). Any other time is
+                               that exact time: a later one schedules the
+                               amendment for it, an earlier one returns 400
+                               \`EFFECTIVE_DATE_IN_PAST\`. An earlier day returns
                                400 \`EFFECTIVE_DATE_IN_PAST\`, and a day that has
                                already begun in the organisation's billing
                                timezone 400 \`EFFECTIVE_DATE_ALREADY_STARTED\`.
@@ -19124,10 +19139,13 @@ Body:
                                Usage price changes pick new usage only vs the
                                whole current period. One of: none, prorate,
                                signalsFromAmendment, allSignalsInPeriod.
-  --effective-date <value>     When the amendment takes effect, read as a UTC
-                               day. Omitted or today: now. A later day up to the
-                               order end schedules it for that day's UTC
-                               midnight (early access). An earlier day returns
+  --effective-date <value>     When the amendment takes effect. A UTC midnight
+                               is that day: omitted or today, now; a later day
+                               up to the order end schedules it for that day's
+                               UTC midnight (early access). Any other time is
+                               that exact time: a later one schedules the
+                               amendment for it, an earlier one returns 400
+                               \`EFFECTIVE_DATE_IN_PAST\`. An earlier day returns
                                400 \`EFFECTIVE_DATE_IN_PAST\`, and a day that has
                                already begun in the organisation's billing
                                timezone 400 \`EFFECTIVE_DATE_ALREADY_STARTED\`.
