@@ -42173,6 +42173,14 @@ components:
             - boolean
           description: Whether orders that can't move with their timing are left on their version, each listed with its reason, instead of needing an `orderTimings` entry or an exclusion. Defaults to `false`.
           example: false
+        tierCounting:
+          type:
+            - string
+          enum:
+            - restart
+            - continue
+          description: 'How the move counts usage tiers in the billing period it falls inside: `restart`, the default, or `continue`. Requires `past_dated_amendments=v1`.'
+          example: continue
       required:
         - orders
         - pricing
@@ -42600,6 +42608,14 @@ components:
             - boolean
           description: Whether orders that can't move with their timing are left on their version, each listed with its reason, instead of needing an `orderTimings` entry or an exclusion. Defaults to `false`.
           example: false
+        tierCounting:
+          type:
+            - string
+          enum:
+            - restart
+            - continue
+          description: 'How the move counts usage tiers in the billing period it falls inside: `restart`, the default, or `continue`. Requires `past_dated_amendments=v1`.'
+          example: continue
         timing:
           $ref: '#/components/schemas/MigrationTiming'
         toVersion:

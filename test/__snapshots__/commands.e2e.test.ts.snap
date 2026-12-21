@@ -54670,7 +54670,7 @@ exports[`the CLI's commands > paid migrations create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"choices":{"k":"v","n":1},"dealCollisions":"flag","invoiceTiming":"nextScheduledInvoice","metadata":{"k":"v","n":1},"name":"v_name","orders":{"k":"v","n":1},"orderTimings":{"k":"v","n":1},"pricing":{"k":"v","n":1},"rateMap":{"k":"v","n":1},"skipBlocked":false,"timing":{"k":"v","n":1},"toVersion":42.5}",
+      "body": "{"choices":{"k":"v","n":1},"dealCollisions":"flag","invoiceTiming":"nextScheduledInvoice","metadata":{"k":"v","n":1},"name":"v_name","orders":{"k":"v","n":1},"orderTimings":{"k":"v","n":1},"pricing":{"k":"v","n":1},"rateMap":{"k":"v","n":1},"skipBlocked":false,"tierCounting":"restart","timing":{"k":"v","n":1},"toVersion":42.5}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -54773,6 +54773,11 @@ Body:
                                are left on their version, each listed with its
                                reason, instead of needing an \`orderTimings\`
                                entry or an exclusion. Defaults to \`false\`.
+  --tier-counting <value>      How the move counts usage tiers in the billing
+                               period it falls inside: \`restart\`, the default,
+                               or \`continue\`. Requires
+                               \`past_dated_amendments=v1\`. One of: restart,
+                               continue.
   --timing <json>              When an order moves to the target version:
                                \`immediate\`, \`date\`, \`nextBillingPeriod\` or
                                \`earliestAllowed\`. Only \`date\` is built today;
@@ -56186,7 +56191,7 @@ exports[`the CLI's commands > paid migrations update > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"choices":{"k":"v","n":1},"dealCollisions":"flag","invoiceTiming":"nextScheduledInvoice","metadata":{"k":"v","n":1},"name":"v_name","orders":{"k":"v","n":1},"orderTimings":{"k":"v","n":1},"pricing":{"k":"v","n":1},"rateMap":{"k":"v","n":1},"skipBlocked":false,"timing":{"k":"v","n":1},"toVersion":42.5}",
+      "body": "{"choices":{"k":"v","n":1},"dealCollisions":"flag","invoiceTiming":"nextScheduledInvoice","metadata":{"k":"v","n":1},"name":"v_name","orders":{"k":"v","n":1},"orderTimings":{"k":"v","n":1},"pricing":{"k":"v","n":1},"rateMap":{"k":"v","n":1},"skipBlocked":false,"tierCounting":"restart","timing":{"k":"v","n":1},"toVersion":42.5}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -56288,6 +56293,11 @@ Body:
                                are left on their version, each listed with its
                                reason, instead of needing an \`orderTimings\`
                                entry or an exclusion. Defaults to \`false\`.
+  --tier-counting <value>      How the move counts usage tiers in the billing
+                               period it falls inside: \`restart\`, the default,
+                               or \`continue\`. Requires
+                               \`past_dated_amendments=v1\`. One of: restart,
+                               continue.
   --timing <json>              When an order moves to the target version:
                                \`immediate\`, \`date\`, \`nextBillingPeriod\` or
                                \`earliestAllowed\`. Only \`date\` is built today;
