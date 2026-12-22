@@ -27368,7 +27368,8 @@ Arguments:
 Body:
   --name <value>              Required.
   --billing-address <json>    object JSON, or set its fields with -d.
-  --creation-state <value>    One of: draft, active.
+  --creation-state <value>    Deprecated. A value sent is accepted and stored as
+                              \`active\`. One of: draft, active.
   --default-currency <value>
   --email <value>             (email)
   --external-id <value>
@@ -30842,7 +30843,8 @@ Options:
 Body:
   --billing-address <json>   object JSON, or set its fields with -d.
   --churn-date <value>       (date-time)
-  --creation-state <value>   One of: draft, active.
+  --creation-state <value>   Deprecated. A value sent is accepted and stored as
+                             \`active\`. One of: draft, active.
   --email <value>            (email)
   --external-id <value>
   --legal-name <value>
@@ -31064,7 +31066,8 @@ Options:
 Body:
   --billing-address <json>   object JSON, or set its fields with -d.
   --churn-date <value>       (date-time)
-  --creation-state <value>   One of: draft, active.
+  --creation-state <value>   Deprecated. A value sent is accepted and stored as
+                             \`active\`. One of: draft, active.
   --email <value>            (email)
   --legal-name <value>
   --metadata <json>          object JSON, or set its fields with -d.

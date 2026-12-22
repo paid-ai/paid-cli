@@ -2387,6 +2387,8 @@ components:
         - draft
         - active
       title: CustomerCreationState
+      deprecated: true
+      description: Deprecated. A value sent is accepted and stored as `active`.
     CreateCustomerRequest:
       type:
         - object
@@ -15994,7 +15996,8 @@ components:
           enum:
             - draft
             - active
-          description: The customer state, `draft` or `active`. Defaults to `active`.
+          deprecated: true
+          description: Deprecated. A value sent is accepted and stored as `active`.
         vatNumber:
           type:
             - string
@@ -18148,13 +18151,14 @@ paths:
               - churned
         - name: creationState
           in: query
-          description: 'Filter by creation state: draft or active.'
+          description: Deprecated. Customers are no longer created or updated as `draft`; `draft` finds only older ones.
           schema:
             type:
               - string
             enum:
               - draft
               - active
+            deprecated: true
         - name: createdAtFrom
           in: query
           description: Only customers created on or after this date. Accepts an ISO 8601 date or date-time. Date-only values (e.g. 2026-06-30) are treated as UTC; date-times without an explicit timezone offset are ambiguous, so include one (e.g. 2026-06-30T00:00:00-05:00) when precision matters.
