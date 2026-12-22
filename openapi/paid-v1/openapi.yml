@@ -15111,6 +15111,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
         '429':
           description: Too many requests. Retry after the `Retry-After` seconds.
           headers:
@@ -48254,6 +48260,7 @@ components:
             - `invalid_idempotency_key`: `Idempotency-Key` is empty, longer than 255 characters, or not printable ASCII.
             - `idempotency_key_reused`: The `Idempotency-Key` was already used with a different request.
             - `idempotency_request_in_progress`: A request with this `Idempotency-Key` is still running.
+            - `idempotency_replay_unavailable`: The first request with this `Idempotency-Key` succeeded, but its response held a secret that has since been replaced or deleted, so it can't be returned again: a webhook endpoint's create or roll secret, after the endpoint's secret was rolled again or the endpoint was deleted.
             - `validation_error`: The request body or parameters failed validation.
             - `invalid_json`: The request body is not valid JSON.
             - `payload_too_large`: The request body exceeds 10 MB.
