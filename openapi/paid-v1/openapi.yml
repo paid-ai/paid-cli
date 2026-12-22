@@ -48117,7 +48117,6 @@ components:
             - `payment_processor_rejected`: The payment processor refused the request, for the reason in the message. Sending the same request again gets the same answer.
             - `payment_from_processor`: The payment came through the payment processor, so it can't be voided: only a payment you recorded can.
             - `invoice_empty`: The draft has no lines, so there is nothing to finalize.
-            - `invoice_out_of_order`: An earlier draft for the same order and currency hasn't been finalized, and invoices are issued in order.
             - `invoice_has_payments`: Payments or credit notes are applied to the invoice, so it can't be voided or edited.
             - `newer_invoice_exists`: A newer invoice exists for the same order and currency, so voiding this one would rewind billing under it.
             - `invoice_not_from_order`: Only an invoice built from an order can be regenerated; this one is manual.
