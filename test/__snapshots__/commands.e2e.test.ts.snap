@@ -3186,8 +3186,7 @@ Body:
                                instant, which must be later than now, on an
                                order without prepaid credits, credit-granting or
                                revenue share prices, and, when the account bills
-                               in a timezone other than UTC, without
-                               credit-priced rate cards and not on a day one of
+                               in a timezone other than UTC, not on a day one of
                                the order's fees bills there. Leave it out to
                                apply the changes now. A later day or instant
                                schedules the amendment, which can be canceled
@@ -3674,8 +3673,7 @@ Body:
                                instant, which must be later than now, on an
                                order without prepaid credits, credit-granting or
                                revenue share prices, and, when the account bills
-                               in a timezone other than UTC, without
-                               credit-priced rate cards and not on a day one of
+                               in a timezone other than UTC, not on a day one of
                                the order's fees bills there. Leave it out to
                                apply the changes now. A later day or instant
                                schedules the amendment, which can be canceled
