@@ -1105,7 +1105,7 @@ paths:
                 }, { idempotencyKey });
   /customers/{customer}/archive:
     post:
-      description: Archives the customer. It stays readable and on its invoices, can't be put on new orders, and keeps its `externalId` reserved. Paid refuses it while the customer has an activating, active or paused order. Archiving an archived customer changes nothing.
+      description: 'Archives the customer. It stays readable and on its invoices, can''t be put on new orders, and keeps its `externalId` reserved. Paid refuses it while the customer has an activating, active or paused order, unless `endOrders` is `true`: Paid then ends those orders now and archives the customer. Archiving an archived customer changes nothing.'
       summary: Archive a customer
       tags:
         - customers
@@ -1119,6 +1119,12 @@ paths:
             minLength: 1
             example: cus_8HqL2xT
           description: The customer's `cus_` ID, your `externalId`, or one of its aliases. A value starting `cus_` is tried as a Paid ID first.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArchiveCustomerRequest'
       responses:
         '200':
           description: '200'
@@ -1186,6 +1192,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
       operationId: archiveCustomer
       x-paid-required-scopes:
         - customers:write
@@ -1197,6 +1209,7 @@ paths:
       x-fern-examples:
         - path-parameters:
             customer: cus_8HqL2xT
+          request: {}
           response:
             body:
               id: cus_8HqL2xT
@@ -30316,6 +30329,18 @@ components:
       additionalProperties: false
       title: UpdateCustomerRequest
       description: The fields to change. Fields left out are kept.
+    ArchiveCustomerRequest:
+      type:
+        - object
+      properties:
+        endOrders:
+          type:
+            - boolean
+          description: 'When `true`, Paid first ends each of the customer''s activating, active or paused orders now, as `POST /v1/orders/{order}/end` with no body does, then archives the customer. A paused order ends without resuming, so the bills its pause held are not issued. Draft orders are left alone. If an order can''t be ended, the customer is not archived and the error names the orders that were ended and the one that wasn''t; orders already ended stay ended and are skipped, so a retry is safe. The error says whether to retry with the same `Idempotency-Key` or a new one. Defaults to `false`: Paid refuses the archive while the customer has such an order.'
+          example: true
+      additionalProperties: false
+      title: ArchiveCustomerRequest
+      description: ArchiveCustomer request.
     CreateCustomerUnitRequest:
       type:
         - object

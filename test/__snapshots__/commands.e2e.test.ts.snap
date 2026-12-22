@@ -12723,10 +12723,11 @@ exports[`the CLI's commands > paid customers archive > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "",
+      "body": "{"endOrders":false}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
+        "content-type": "application/json",
         "idempotency-key": "idem_1",
         "paid-version": "2026-12-16",
       },
@@ -12764,18 +12765,45 @@ exports[`the CLI's commands > paid customers archive > help 1`] = `
   "exit": 0,
   "requests": [],
   "stderr": "",
-  "stdout": "Usage: paid customers archive [options] [customer]
+  "stdout": "Usage: paid customers archive [options] [customer] [body...]
 
 Archive a customer
 
 Arguments:
-  customer                 The customer (or --customer)
+  customer                   The customer (or --customer)
+  body                       key=value pairs (same as -d)
 
 Options:
-  --customer <value>       path parameter. Required.
-  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
-                           request; reuse one to retry safely.
-  -h, --help               Show help
+  --customer <value>         path parameter. Required.
+  --idempotency-key <key>    Idempotency-Key header. Defaults to a new UUID per
+                             request; reuse one to retry safely.
+  -h, --help                 Show help
+
+Body:
+  --end-orders [true|false]  When \`true\`, Paid first ends each of the customer's
+                             activating, active or paused orders now, as \`POST
+                             /v1/orders/{order}/end\` with no body does, then
+                             archives the customer. A paused order ends without
+                             resuming, so the bills its pause held are not
+                             issued. Draft orders are left alone. If an order
+                             can't be ended, the customer is not archived and
+                             the error names the orders that were ended and the
+                             one that wasn't; orders already ended stay ended
+                             and are skipped, so a retry is safe. The error says
+                             whether to retry with the same \`Idempotency-Key\` or
+                             a new one. Defaults to \`false\`: Paid refuses the
+                             archive while the customer has such an order.
+
+More ways to send the body:
+  -d, --data <key=value>     Set any field; nested as a[b]=value, lists as
+                             a[]=value. Repeatable.
+  --file <path>              Read the JSON body from a file
+  --stdin                    Read the JSON body from stdin
+
+Example:
+  $ paid customers archive
+
+paid describe customers archive shows the full schema.
 ",
 }
 `;
@@ -12827,6 +12855,48 @@ exports[`the CLI's commands > paid customers archive > required 1`] = `
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/customers/id_1/archive",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid customers archive > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
         "idempotency-key": "<uuid>",
         "paid-version": "2026-12-16",
       },
