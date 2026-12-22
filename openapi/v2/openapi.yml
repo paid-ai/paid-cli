@@ -17582,6 +17582,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: '500'
           content:
@@ -17675,6 +17681,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: '500'
           content:
@@ -17718,6 +17730,12 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: '409'
           content:
             application/json:
               schema:
@@ -17932,6 +17950,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: '500'
           content:
@@ -18021,6 +18045,12 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: '409'
           content:
             application/json:
               schema:
@@ -25646,6 +25676,12 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: '409'
           content:
             application/json:
               schema:
