@@ -38460,7 +38460,7 @@ components:
           type:
             - object
           additionalProperties: {}
-          description: 'Your event data. Keys Paid writes, and the cost keys `costData` and `total_cost`, are refused with `invalid_request`: the top-level keys `_derived`, `_dims`, `_billing`, `historicalTimestamp`, `costData` and `total_cost`; `rawExternalCustomerId` and `rawExternalCustomerUnitId` inside `paid` or `paidMetadata`; and any key starting with one of these and a dot.'
+          description: 'Your event data. Keys Paid writes, and the cost keys `costData` and `total_cost`, are refused with `invalid_request`: the top-level keys `_derived`, `_dims`, `_billing`, `historicalTimestamp`, `costData` and `total_cost`; `rawExternalCustomerId` and `rawExternalCustomerUnitId` inside `paid` or `paidMetadata`; and any key starting with one of these and a dot. A dot in a key reads as nesting, so a payload that gives one path two values, such as `{"usage.input": 7, "usage": {"input": 12}}`, is refused with `invalid_request` too.'
           example:
             model: gpt-4o
             tokens: 350

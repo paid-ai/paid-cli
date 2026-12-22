@@ -14416,7 +14416,11 @@ Body:
                            \`costData\` and \`total_cost\`; \`rawExternalCustomerId\`
                            and \`rawExternalCustomerUnitId\` inside \`paid\` or
                            \`paidMetadata\`; and any key starting with one of
-                           these and a dot. JSON, or set its fields with -d.
+                           these and a dot. A dot in a key reads as nesting, so
+                           a payload that gives one path two values, such as
+                           \`{"usage.input": 7, "usage": {"input": 12}}\`, is
+                           refused with \`invalid_request\` too. JSON, or set its
+                           fields with -d.
   --timestamp <value>      When the event occurred, as an ISO 8601 time with \`Z\`
                            or an offset (\`2026-12-02T10:00:00+01:00\`). It is
                            stored and returned in UTC
