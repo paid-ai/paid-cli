@@ -48281,6 +48281,8 @@ components:
             - `order_not_started`: The order hasn't started, so it can't be ended: billing can't end an order before it has served any time.
             - `billing_address_missing`: The customer who pays for the order has no complete billing address, so the order can't be created or activated. `param` is `billTo` when the payer isn't the order's customer, and `customer` otherwise.
             - `order_version_mismatch`: The order changed since the `expectedVersion` sent.
+            - `adjustment_version_mismatch`: Billing worked the adjustment out again since the `expectedVersion` sent, so its numbers may have changed. Nothing was approved or dismissed.
+            - `adjustment_already_decided`: The adjustment's version already has the other decision: approving a dismissed one, or dismissing an approved one. A decision can't be changed.
             - `preview_stale`: What you reviewed changed before the request applied it: the order changed after the amendment was previewed, or a rate card draft changed after the revision you sent.
             - `preview_not_ready`: The plan of a migration that selects many orders is still being worked out, so there is no preview to read yet.
             - `scheduled_amendment_conflict`: The change conflicts with the order's schedule. Most often a scheduled amendment dated after this one's `effectiveAt` changes the same lines or the order's end; a cancel also fails this way when the order's end date changed after the amendment was scheduled. The message names the amendment or date in the way.
