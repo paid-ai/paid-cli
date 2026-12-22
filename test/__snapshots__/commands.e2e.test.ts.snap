@@ -1067,7 +1067,7 @@ Resources:
   meters                   list · create · update · archive · +5
   metrics                  query · views
   migrations               list · create · update · delete · cancel · +5
-  orders                   list · create · update · delete · activate · +5
+  orders                   list · create · update · delete · activate · +6
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
   payment-methods          list · create · archive · retrieve
@@ -1211,7 +1211,7 @@ Resources:
   meters                   list · create · update · archive · +5
   metrics                  query · views
   migrations               list · create · update · delete · cancel · +5
-  orders                   list · create · update · delete · activate · +5
+  orders                   list · create · update · delete · activate · +6
   payment-allocations      list · create · update · retrieve · void
   payment-method-setups    create · cancel · retrieve
   payment-methods          list · create · archive · retrieve
@@ -57322,6 +57322,256 @@ exports[`the CLI's commands > paid orders delete > required 1`] = `
       },
       "method": "DELETE",
       "url": "/v1/orders/id_1",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > betas and version 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-beta": "orders=v1,widgets=v2",
+        "paid-version": "2026-01-01",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/end",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > everything 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"endsAt":"v_ends-at","proration":"prorate"}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "idem_1",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/end",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > help 1`] = `
+{
+  "exit": 0,
+  "requests": [],
+  "stderr": "",
+  "stdout": "Usage: paid orders end [options] [order] [body...]
+
+End an order
+
+Arguments:
+  order                    The order (or --order)
+  body                     key=value pairs (same as -d)
+
+Options:
+  --order <value>          path parameter. Required.
+  --idempotency-key <key>  Idempotency-Key header. Defaults to a new UUID per
+                           request; reuse one to retry safely.
+  -h, --help               Show help
+
+Body:
+  --ends-at <value>        The order's new end, exclusive: the first instant it
+                           no longer runs. Leave it out to end the order now.
+                           Midnight UTC ends it after the day before; any other
+                           time is that exact instant. A day before today, a
+                           time at or before the order's start, and a time at or
+                           after its current end are refused.
+  --proration <value>      \`prorate\` credits recurring fees billed in advance
+                           for the whole days after the day the order ends; that
+                           day is billed in full. \`none\` ends them with no
+                           credit. One of: prorate, none.
+
+More ways to send the body:
+  -d, --data <key=value>   Set any field; nested as a[b]=value, lists as
+                           a[]=value. Repeatable.
+  --file <path>            Read the JSON body from a file
+  --stdin                  Read the JSON body from stdin
+
+Example:
+  $ paid orders end
+
+paid describe orders end shows the full schema.
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > not found, --json 1`] = `
+{
+  "exit": 1,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/orders/missing_1/end",
+    },
+  ],
+  "stderr": "Paid API request failed with 404
+",
+  "stdout": "{
+  "code": "NOT_FOUND",
+  "message": "No such thing"
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > nothing 1`] = `
+{
+  "exit": 1,
+  "requests": [],
+  "stderr": "Error: Missing <order>
+  paid orders end <order>
+  paid orders end --help shows every option
+",
+  "stdout": "",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > required 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/end",
+    },
+  ],
+  "stderr": "",
+  "stdout": "{
+  "id": "obj_1",
+  "amount": 10,
+  "big": 12345678901234567000,
+  "tiny": 1e-7,
+  "huge": 1e+21,
+  "neg": 0,
+  "text": "é ✓ \\u0001 \\"q\\" /",
+  "b": {
+    "2": 2,
+    "10": 1,
+    "a": [],
+    "z": {}
+  },
+  "list": [
+    1.5,
+    true,
+    null
+  ]
+}
+",
+}
+`;
+
+exports[`the CLI's commands > paid orders end > shorthand and -d 1`] = `
+{
+  "exit": 0,
+  "requests": [
+    {
+      "body": "{"extra":{"flag":true},"meta":{"tags":["x"],"count":3}}",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer <key>",
+        "content-type": "application/json",
+        "idempotency-key": "<uuid>",
+        "paid-version": "2026-12-16",
+      },
+      "method": "POST",
+      "url": "/v1/orders/id_1/end",
     },
   ],
   "stderr": "",

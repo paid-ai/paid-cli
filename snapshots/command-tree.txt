@@ -102,6 +102,7 @@ paid orders activate  POST /orders/{order}/activate
 paid orders create  POST /orders
 paid orders deactivate  POST /orders/{order}/deactivate
 paid orders delete  DELETE /orders/{order}
+paid orders end  POST /orders/{order}/end
 paid orders list  GET /orders
 paid orders pause  POST /orders/{order}/pause
 paid orders resume  POST /orders/{order}/resume

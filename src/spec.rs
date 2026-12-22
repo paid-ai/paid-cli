@@ -11,7 +11,7 @@ const HTTP_METHODS: [&str; 8] = [
 ];
 pub const FALLBACK_LEGACY_BASE_URL: &str = "https://api.agentpaid.io/api/v2";
 const DATED_FALLBACK_SERVER: &str = "https://api.paid.ai/v1";
-const OPERATION_VERBS: [&str; 37] = [
+const OPERATION_VERBS: [&str; 38] = [
     "activate",
     "archive",
     "backfill",
@@ -21,6 +21,7 @@ const OPERATION_VERBS: [&str; 37] = [
     "create",
     "deactivate",
     "delete",
+    "end",
     "finalize",
     "get",
     "grant",
@@ -1008,6 +1009,7 @@ mod tests {
                 "/orders/{order}/deactivate",
                 "deactivate",
             ),
+            ("endOrder", "orders", "post", "/orders/{order}/end", "end"),
             (
                 "finalizeInvoice",
                 "invoices",

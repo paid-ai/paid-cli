@@ -9397,6 +9397,199 @@ paths:
                 await client.orders.deactivate({
                   order: "ord_5Kp2Wz",
                 }, { idempotencyKey });
+  /orders/{order}/end:
+    post:
+      description: 'Ends an active or paused order at `endsAt`, now by default, and returns the order. The order bills what it owes up to the end, then stops. A paused order ends without resuming, so the invoices its pause held are never issued: resume it first to issue them. Paid makes the change as an `updateTerm` amendment, which the order''s amendments list. Requires an `Idempotency-Key`. A draft, `activating` or ended order is `status_conflict`, and one that hasn''t started is `order_not_started`. The order reads `active` until the UTC day after `endsAt`. After `order_change_unconfirmed`, retrieve the order before you retry with a new key.'
+      summary: End an order
+      tags:
+        - orders
+      parameters:
+        - name: order
+          in: path
+          required: true
+          schema:
+            type:
+              - string
+            minLength: 1
+            maxLength: 255
+            example: ord_5Kp2Wz
+          description: The order's `ord_` ID.
+      requestBody:
+        description: Body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EndOrderRequest'
+      responses:
+        '200':
+          description: '200'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+        '400':
+          description: '400'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: '401'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '403':
+          description: '403'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: '404'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: '409'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '429':
+          description: '429'
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying the request
+              schema:
+                type: integer
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: '500'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: '503'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      operationId: endOrder
+      x-paid-required-scopes:
+        - orders:write
+      x-paid-stability: ga
+      x-paid-graduated-beta: orders=v1
+      x-fern-sdk-group-name: orders
+      x-fern-sdk-method-name: end
+      x-fern-idempotent: true
+      x-fern-examples:
+        - path-parameters:
+            order: ord_5Kp2Wz
+          request: {}
+          response:
+            body:
+              id: ord_5Kp2Wz
+              object: order
+              livemode: true
+              createdAt: '2027-01-01T00:00:00Z'
+              updatedAt: '2027-01-01T00:00:00Z'
+              customer: cus_9Aa2Bc
+              billTo: cus_9Aa2Bc
+              externalId: sf-opp-0061x00000AbCdE
+              name: Halberd 2027
+              currency: usd
+              startsAt: '2027-01-01T00:00:00Z'
+              endsAt: '2028-01-01T00:00:00Z'
+              billingCycle:
+                interval: month
+                intervalCount: 1
+                anchorDay: 1
+              paymentTerms: net45
+              invoiceSettings:
+                autoFinalize: true
+                autoSend: true
+                sendPaymentConfirmations: true
+                includePaymentInstructions: true
+                includePaymentLink: true
+                includeVirtualBankAccount: true
+              purchaseOrderNumber: PO-88213
+              billingContacts: []
+              metadata:
+                crmId: 0015g00000XyZ
+              status: draft
+              activatedAt: '2027-01-01T00:00:00Z'
+              version: 1
+              lines:
+                - id: ordl_3Hq8Ta
+                  object: orderLine
+                  type: price
+                  price:
+                    price: prc_pages_graduated
+                  name: Pages reviewed
+                  displayName: Contract review pages (2027 MSA)
+                  startsAt: '2027-01-01T00:00:00Z'
+                  endsAt: null
+                  endedByAmendment: null
+                  charged: null
+                  invoice: null
+              negotiatedPricing:
+                - key: large_model_rate
+                  type: contractedPrice
+                  contractedPrice:
+                    pricing:
+                      type: perUnit
+                      perUnit:
+                        unitAmount: '0.8'
+                        per: '1'
+                  target:
+                    type: rate
+                    rate:
+                      rateCard: lumen_api
+                      rate: large_model
+                  startsAt: '2027-01-01T00:00:00Z'
+                  endsAt: null
+                  displayName: Contracted rate
+                  reportAs: discount
+                  source:
+                    type: manual
+                  addedByAmendment: null
+                  endedByAmendment: null
+          code-samples:
+            - language: cli
+              install: npm install -g @paid-ai/cli
+              code: paid orders end ord_5Kp2Wz
+            - sdk: typescript
+              code: |-
+                import { randomUUID } from "node:crypto";
+                import { PaidClient } from "@paid-ai/paid-node";
+
+                const client = new PaidClient({ token: "YOUR_TOKEN_HERE" });
+
+                // Send the same key again when you retry this request.
+                const idempotencyKey = randomUUID();
+
+                await client.orders.end({
+                  order: "ord_5Kp2Wz",
+                }, { idempotencyKey });
   /orders/{order}/amendments:
     get:
       description: 'Lists the order''s amendments, newest first, scheduled and canceled ones included. A canceled amendment is listed once, with `status: "canceled"` and its `canceledAt`. An amendment made outside the Date Versioned API is listed with `source.type: "other"` and no `changes`. `{order}` takes the order''s `ord_` ID or your `externalId`.'
@@ -35061,6 +35254,27 @@ components:
       additionalProperties: false
       title: PauseOrderRequest
       description: PauseOrder request.
+    EndOrderRequest:
+      type:
+        - object
+      properties:
+        endsAt:
+          type:
+            - string
+          format: date-time
+          description: 'The order''s new end, exclusive: the first instant it no longer runs. Leave it out to end the order now. Midnight UTC ends it after the day before; any other time is that exact instant. A day before today, a time at or before the order''s start, and a time at or after its current end are refused.'
+          example: '2027-01-01T00:00:00Z'
+        proration:
+          default: prorate
+          type:
+            - string
+          enum:
+            - prorate
+            - none
+          description: '`prorate` credits recurring fees billed in advance for the whole days after the day the order ends; that day is billed in full. `none` ends them with no credit.'
+      additionalProperties: false
+      title: EndOrderRequest
+      description: EndOrder request.
     OrderLineInput:
       discriminator:
         propertyName: type
@@ -48064,6 +48278,7 @@ components:
             - `order_ambiguous`: Several orders share this `externalId`, so it can't name one of them.
             - `order_already_billed`: The order has started, has recorded usage or has an invoice, so it can't return to draft. The message says which.
             - `order_has_rate_card_fee`: The order has a fee priced by a rate card, so it can't return to draft.
+            - `order_not_started`: The order hasn't started, so it can't be ended: billing can't end an order before it has served any time.
             - `billing_address_missing`: The customer who pays for the order has no complete billing address, so the order can't be created or activated. `param` is `billTo` when the payer isn't the order's customer, and `customer` otherwise.
             - `order_version_mismatch`: The order changed since the `expectedVersion` sent.
             - `preview_stale`: What you reviewed changed before the request applied it: the order changed after the amendment was previewed, or a rate card draft changed after the revision you sent.
