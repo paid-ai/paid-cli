@@ -3242,7 +3242,7 @@ Nested fields (set with -d):
   changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]]  object
   changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][flatAmount]  integer
   changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][unitAmount]  string
-  … 126 more: paid describe amendments create
+  … 128 more: paid describe amendments create
 
 Example:
   $ paid amendments create --changes '{…}' --preview-token … -d changes[][addLine]=…
@@ -3724,7 +3724,7 @@ Nested fields (set with -d):
   changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]]  object
   changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][flatAmount]  integer
   changes[][addNegotiatedPricing][contractedPrice][pricing][graduated][tiers[]][unitAmount]  string
-  … 126 more: paid describe amendments preview
+  … 128 more: paid describe amendments preview
 
 Example:
   $ paid amendments preview --changes '{…}' -d changes[][addLine]=…
@@ -56841,7 +56841,7 @@ Nested fields (set with -d):
   negotiatedPricing[][contractedPrice][pricing][graduated][tiers]  list<object>
   negotiatedPricing[][contractedPrice][pricing][graduated][tiers[]]  object
   negotiatedPricing[][contractedPrice][pricing][graduated][tiers[]][flatAmount]  integer
-  … 84 more: paid describe orders create
+  … 86 more: paid describe orders create
 
 Example:
   $ paid orders create --currency … --customer … --lines … --starts-at … -d billingCycle[anchorDay]=…

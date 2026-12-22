@@ -34101,11 +34101,13 @@ components:
         mapping:
           quantity: '#/components/schemas/NegotiatedPricingBasisQuantity'
           listAmount: '#/components/schemas/NegotiatedPricingBasisListAmount'
+          listCredits: '#/components/schemas/NegotiatedPricingBasisListCredits'
       oneOf:
         - $ref: '#/components/schemas/NegotiatedPricingBasisQuantity'
         - $ref: '#/components/schemas/NegotiatedPricingBasisListAmount'
+        - $ref: '#/components/schemas/NegotiatedPricingBasisListCredits'
       title: NegotiatedPricingBasis
-      description: 'The total that selects a band: a quantity of one meter''s measure, or spend at list price, counted over the rates it names in each billing period or each `window`. It only decides what counts: the bands decide which rates are discounted. More types may be added.'
+      description: 'The total that selects a band: a quantity of one meter''s measure, spend at list price in money, or credits at list price, counted over the rates it names in each billing period or each `window`. It only decides what counts: the bands decide which rates are discounted. More types may be added.'
       example:
         type: listAmount
         listAmount:
@@ -34150,7 +34152,7 @@ components:
             - string
             - 'null'
           pattern: ^\d+(\.\d{1,15})?$
-          description: The band's inclusive upper limit on the basis total, as a decimal string, or null for the last band. It is in the measure's unit for a `quantity` basis, and in minor units of the currency for a `listAmount` basis.
+          description: The band's inclusive upper limit on the basis total, as a decimal string, or null for the last band. It is in the measure's unit for a `quantity` basis, in minor units of the currency for a `listAmount` basis, and in credits for a `listCredits` basis.
           example: '1000000'
       required:
         - targets
@@ -49072,6 +49074,45 @@ components:
           $ref: '#/components/schemas/NegotiatedPricingWindow'
       required:
         - listAmount
+        - rates
+        - type
+      additionalProperties: false
+    NegotiatedPricingBasisListCredits:
+      type:
+        - object
+      properties:
+        listCredits:
+          type:
+            - object
+          properties:
+            creditCurrency:
+              type:
+                - string
+              minLength: 1
+              maxLength: 255
+              description: 'The credit currency of the counted rates, by key or `cc_` ID. A band''s `upTo` is in credits of it, not minor units: 100,000 credits is `"100000"`.'
+              example: lumen_credits
+          required:
+            - creditCurrency
+          additionalProperties: false
+          description: The credit currency counted.
+        rates:
+          type:
+            - array
+          items:
+            $ref: '#/components/schemas/NegotiatedPricingBasisRate'
+          minItems: 1
+          description: 'The rates whose credits count, on any rate card of the order: a rate, or every rate of a rate card. At least one, each priced in `listCredits.creditCurrency`.'
+        type:
+          type:
+            - string
+          enum:
+            - listCredits
+          description: 'Credits at list price, on rates priced in credits: each counted rate''s quantity times its list rate in credits, before any negotiated pricing, including credits billed as overage once the balance runs out.'
+        window:
+          $ref: '#/components/schemas/NegotiatedPricingWindow'
+      required:
+        - listCredits
         - rates
         - type
       additionalProperties: false
