@@ -33394,7 +33394,8 @@ components:
           enum:
             - lateUsage
             - voidedUsage
-          description: '`lateUsage` when the line bills usage that arrived after its period was invoiced, `voidedUsage` when it takes back usage voided after its period was invoiced. More values may be added.'
+            - priceChange
+          description: '`lateUsage` when the line bills usage that arrived after its period was invoiced, `voidedUsage` when it takes back usage voided after its period was invoiced, `priceChange` when the price of its period changed from a day already invoiced. More values may be added.'
         signals:
           type:
             - array
@@ -41000,8 +41001,9 @@ components:
             - goodwill
             - orderChange
             - usageCorrection
+            - priceChange
             - other
-          description: 'Why it was issued, as printed on the document. `orderChange` and `usageCorrection` are billing''s own: an order change that left an invoice below zero, and usage of an invoiced period that went down (late usage taken back, or usage voided after the period was invoiced). Expect new values.'
+          description: 'Why it was issued, as printed on the document. `orderChange`, `usageCorrection` and `priceChange` are billing''s own: an order change that left an invoice below zero, usage of an invoiced period that went down (late usage taken back, or usage voided after the period was invoiced), and a price changed from a day already invoiced. Expect new values.'
           example: serviceIssue
         source:
           type:
@@ -41011,7 +41013,7 @@ components:
             - negativeInvoice
             - adjustment
             - manual
-          description: 'What issued it. `invoice`: created against an issued invoice. `negativeInvoice`: billing turned an invoice that came to less than zero into this credit note, with no invoice of its own. `adjustment`: billing credited an already invoiced period when its usage went down, whether late usage was taken back or usage billed on time was voided after the period was invoiced. A line names the `adj_` adjustment when the period it credits had late usage; a correction that only takes back voided usage names none. `manual`: created in the dashboard with no invoice. Expect new values.'
+          description: 'What issued it. `invoice`: created against an issued invoice. `negativeInvoice`: billing turned an invoice that came to less than zero into this credit note, with no invoice of its own. `adjustment`: billing credited an already invoiced period when its usage went down, whether late usage was taken back or usage billed on time was voided after the period was invoiced, or when its price changed from a past day. A line names the `adj_` adjustment when the period it credits had late usage; a correction that only takes back voided usage names none. One that credits a price change names it with `Paid-Beta: past_dated_amendments=v1`. `manual`: created in the dashboard with no invoice. Expect new values.'
           example: invoice
         status:
           type:
