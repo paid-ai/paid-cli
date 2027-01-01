@@ -50281,7 +50281,7 @@ components:
             - string
           enum:
             - addNegotiatedPricing
-          description: '`addNegotiatedPricing`: adds a negotiated pricing entry. The entry must send `startsAt`, no earlier than the start of the order''s open billing period, and no earlier than now on a rate card priced in credits. Made in an amendment of its own or with `endNegotiatedPricing` only.'
+          description: '`addNegotiatedPricing`: adds a negotiated pricing entry. The entry must send `startsAt`, no earlier than the start of the order''s open billing period, and no earlier than now on a rate card priced in credits. With `Paid-Beta: past_dated_amendments=v1`, a percentage discount or a contracted price can start in an invoiced billing period, no more than 12 months back: billing re-prices each invoiced period it reaches, and on a rate card priced in credits every credit spent since. Made in an amendment of its own or with `endNegotiatedPricing` only.'
       required:
         - addNegotiatedPricing
         - type
