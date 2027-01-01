@@ -3114,7 +3114,7 @@ exports[`the CLI's commands > paid amendments create > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"changes":{"k":"v","n":1},"commits":{"k":"v","n":1},"effectiveAt":"v_effective-at","expectedVersion":42.5,"metadata":{"k":"v","n":1},"previewToken":"v_preview-token","proration":"prorate"}",
+      "body": "{"changes":{"k":"v","n":1},"commits":{"k":"v","n":1},"effectiveAt":"v_effective-at","expectedVersion":42.5,"metadata":{"k":"v","n":1},"previewToken":"v_preview-token","proration":"prorate","tierCounting":"restart"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -3211,6 +3211,11 @@ Body:
                                change covers; \`none\` changes them from
                                \`effectiveAt\` with no credit or charge. One of:
                                prorate, none.
+  --tier-counting <value>      How a price that starts inside a billing period
+                               counts its tiers there: \`restart\`, the default,
+                               or \`continue\`. Requires
+                               \`past_dated_amendments=v1\`. One of: restart,
+                               continue.
 
 More ways to send the body:
   -d, --data <key=value>       Set any field; nested as a[b]=value, lists as
@@ -3603,7 +3608,7 @@ exports[`the CLI's commands > paid amendments preview > everything 1`] = `
   "exit": 0,
   "requests": [
     {
-      "body": "{"changes":{"k":"v","n":1},"commits":{"k":"v","n":1},"effectiveAt":"v_effective-at","expectedVersion":42.5,"proration":"prorate"}",
+      "body": "{"changes":{"k":"v","n":1},"commits":{"k":"v","n":1},"effectiveAt":"v_effective-at","expectedVersion":42.5,"proration":"prorate","tierCounting":"restart"}",
       "headers": {
         "accept": "application/json",
         "authorization": "Bearer <key>",
@@ -3694,6 +3699,11 @@ Body:
                                change covers; \`none\` changes them from
                                \`effectiveAt\` with no credit or charge. One of:
                                prorate, none.
+  --tier-counting <value>      How a price that starts inside a billing period
+                               counts its tiers there: \`restart\`, the default,
+                               or \`continue\`. Requires
+                               \`past_dated_amendments=v1\`. One of: restart,
+                               continue.
 
 More ways to send the body:
   -d, --data <key=value>       Set any field; nested as a[b]=value, lists as

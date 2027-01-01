@@ -35854,6 +35854,13 @@ components:
             - prorate
             - none
           description: '`prorate` credits and charges recurring fees billed in advance for the part of the period the change covers; `none` changes them from `effectiveAt` with no credit or charge.'
+        tierCounting:
+          type:
+            - string
+          enum:
+            - restart
+            - continue
+          description: 'How a price that starts inside a billing period counts its tiers there: `restart`, the default, or `continue`. Requires `past_dated_amendments=v1`.'
       required:
         - changes
       additionalProperties: false
@@ -36126,6 +36133,13 @@ components:
             - prorate
             - none
           description: '`prorate` credits and charges recurring fees billed in advance for the part of the period the change covers; `none` changes them from `effectiveAt` with no credit or charge.'
+        tierCounting:
+          type:
+            - string
+          enum:
+            - restart
+            - continue
+          description: 'How a price that starts inside a billing period counts its tiers there: `restart`, the default, or `continue`. Requires `past_dated_amendments=v1`.'
       required:
         - changes
         - previewToken
